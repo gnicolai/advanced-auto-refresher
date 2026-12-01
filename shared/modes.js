@@ -24,6 +24,8 @@
     const URL_LOCK_MODES = ['exact', 'path', 'origin'];
     const ALERT_DURATIONS = ['5s', '30s', 'manual'];
     const ALERT_ROUTING_MODES = ['shared', 'separate'];
+    // Product/result cards on common shops and listing pages.
+    const DEFAULT_NOISE_FILTER_SELECTOR = '#vvp-items-grid .vvp-item-tile, .vvp-item-tile, [data-component-type="s-search-result"], [data-testid*="product"], [class*="product-card"], article';
 
     // i18n key + English fallback used to describe each text source.
     const TEXT_SOURCE_LABELS = {
@@ -77,6 +79,22 @@
     }
 
     /**
+     * Visual noise filter: hides the page cards (selector) whose text
+     * contains one of the keywords. Always returns a complete object.
+     */
+    function normalizeNoiseFilter(settings) {
+        const source = settings && typeof settings === 'object' ? settings : {};
+        const keywords = Array.isArray(source.keywords)
+            ? source.keywords.map((keyword) => String(keyword ?? '').trim()).filter(Boolean)
+            : [];
+        return {
+            enabled: Boolean(source.enabled),
+            selector: String(source.selector || '').trim() || DEFAULT_NOISE_FILTER_SELECTOR,
+            keywords
+        };
+    }
+
+    /**
      * Returns the localized label of a text source.
      * @param {string} sourceMode
      * @param {(key: string, fallback: string) => string} translate
@@ -95,6 +113,8 @@
         URL_LOCK_MODES,
         ALERT_DURATIONS,
         ALERT_ROUTING_MODES,
+        DEFAULT_NOISE_FILTER_SELECTOR,
+        normalizeNoiseFilter,
         normalizeTextSourceMode,
         isSelectorBasedTextSourceMode,
         isMediaSourceMode,

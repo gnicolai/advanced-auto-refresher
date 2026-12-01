@@ -14,6 +14,7 @@ function applyStopInteractionState(state = {}) {
     stopOnClickEnabled = Boolean(state.stopOnClickEnabled);
     stopOnShortcutEnabled = Boolean(state.stopOnShortcutEnabled);
     stopShortcutCombo = normalizeStopShortcutCombo(state.stopShortcutCombo);
+    applyNoiseFilterState(state.noiseFilter || {});
 
     if (!isActive || (!stopOnClickEnabled && !stopOnShortcutEnabled)) {
         pauseSignalSent = false;

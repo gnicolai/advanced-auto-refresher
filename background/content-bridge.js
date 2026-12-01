@@ -4,15 +4,16 @@
 import '../shared/modes.js';
 import { getRuntimeI18nContext } from './i18n.js';
 
-const { normalizeStopShortcutCombo, DEFAULT_STOP_SHORTCUT_COMBO } = globalThis.AARModes;
+const { normalizeNoiseFilter, normalizeStopShortcutCombo, DEFAULT_STOP_SHORTCUT_COMBO } = globalThis.AARModes;
 
-/** Subset of the tab state the content script needs for stop-on-click/shortcut. */
+/** Subset of the tab state the content script needs (stop controls, noise filter). */
 export function buildContentScriptState(state) {
     return {
         isActive: Boolean(state?.isActive),
         stopOnClickEnabled: Boolean(state?.isActive && state?.stopOnClick),
         stopOnShortcutEnabled: Boolean(state?.stopOnShortcut),
-        stopShortcutCombo: normalizeStopShortcutCombo(state?.stopShortcutCombo)
+        stopShortcutCombo: normalizeStopShortcutCombo(state?.stopShortcutCombo),
+        noiseFilter: normalizeNoiseFilter(state?.noiseFilter)
     };
 }
 
@@ -22,6 +23,7 @@ export const INACTIVE_CONTENT_SCRIPT_STATE = Object.freeze({
     stopOnClickEnabled: false,
     stopOnShortcutEnabled: false,
     stopShortcutCombo: DEFAULT_STOP_SHORTCUT_COMBO,
+    noiseFilter: Object.freeze(normalizeNoiseFilter({})),
     pendingRefresh: false
 });
 

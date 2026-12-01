@@ -12,6 +12,7 @@ const {
     ALERT_ROUTING_MODES,
     isSelectorBasedTextSourceMode,
     normalizeStopShortcutCombo,
+    normalizeNoiseFilter,
     normalizeTextDetectMode,
     normalizeTextSourceMode,
     normalizeUrlLockMode
@@ -66,6 +67,7 @@ export function getDefaultTabSettings(tabUrl = '') {
         stopOnShortcut: false,
         stopShortcutCombo: 'primaryShiftX',
         stopOnAlert: false,
+        noiseFilter: normalizeNoiseFilter({}),
         schedule: {
             nextRefreshAt: null,
             lastScheduledIntervalMs: null,
@@ -246,6 +248,7 @@ export function normalizeSettings(settings = {}, tabUrl = settings.tabUrl || '')
     normalized.stopOnShortcut = Boolean(normalized.stopOnShortcut);
     normalized.stopShortcutCombo = normalizeStopShortcutCombo(normalized.stopShortcutCombo);
     normalized.stopOnAlert = Boolean(normalized.stopOnAlert);
+    normalized.noiseFilter = normalizeNoiseFilter(settings.noiseFilter);
     normalized.isActive = Boolean(normalized.isActive);
 
     return normalized;
