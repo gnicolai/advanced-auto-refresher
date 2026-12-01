@@ -47,3 +47,8 @@ export async function getRuntimeI18nContext() {
         }
     };
 }
+
+/** The whole message catalog of the selected language (for content scripts). */
+export async function getRuntimeMessages() {
+    return loadTranslations(await getSelectedLanguage());
+}

@@ -51,12 +51,36 @@ export function updateUI() {
 }
 
 export function updateStatusUI() {
-    const active = Boolean(popupState.settings.isActive);
+    const settings = popupState.settings;
+    const active = Boolean(settings.isActive);
+    const pausedByUrl = !active && Boolean(settings.urlLock?.pausedByMismatch);
     elements.statusIndicator.classList.toggle('active', active);
-    elements.statusText.textContent = active ? t('status.active') : t('status.inactive');
+    elements.statusIndicator.classList.toggle('paused', pausedByUrl);
+    elements.statusText.textContent = active
+        ? t('status.active')
+        : (pausedByUrl ? t('status.pausedUrl', 'Paused: different page') : t('status.inactive'));
     elements.toggleRefresh.classList.toggle('active', active);
     elements.toggleRefresh.querySelector('.btn-text').textContent = active ? t('timer.stop') : t('timer.start');
-    elements.toggleRefresh.querySelector('.btn-icon').textContent = active ? '||' : '>';
+    updateNextRefreshUI();
+}
+
+/** "Next refresh in 12 s" while active, a short hint otherwise. */
+export function updateNextRefreshUI(now = Date.now()) {
+    const settings = popupState.settings;
+    const nextAt = Number(settings.schedule?.nextRefreshAt);
+    if (!settings.isActive) {
+        elements.nextRefreshText.textContent = '';
+        return;
+    }
+    if (settings.pendingRefresh || !Number.isFinite(nextAt) || nextAt <= 0) {
+        elements.nextRefreshText.textContent = t('timer.refreshing', 'Refreshing...');
+        return;
+    }
+    const seconds = Math.max(0, Math.ceil((nextAt - now) / 1000));
+    const label = seconds >= 60
+        ? `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+        : `${seconds} s`;
+    elements.nextRefreshText.textContent = `${t('timer.nextRefresh', 'Next refresh in')} ${label}`;
 }
 
 export function updateTimerUI() {
@@ -70,6 +94,7 @@ export function updateTimerUI() {
     });
     setIfNotEditing(elements.stopOnClick, (el) => { el.checked = Boolean(settings.stopOnClick); });
     setIfNotEditing(elements.stopOnShortcut, (el) => { el.checked = Boolean(settings.stopOnShortcut); });
+    setIfNotEditing(elements.stopOnAlert, (el) => { el.checked = Boolean(settings.stopOnAlert); });
     setIfNotEditing(elements.stopShortcutCombo, (el) => { el.value = normalizeStopShortcutCombo(settings.stopShortcutCombo); });
     elements.stopShortcutComboGroup.classList.toggle('hidden', !elements.stopOnShortcut.checked);
     setIfNotEditing(elements.urlLockEnabled, (el) => { el.checked = settings.urlLock?.enabled !== false; });
@@ -308,6 +333,7 @@ export function getSettingsFromUI() {
         },
         stopOnClick: elements.stopOnClick.checked,
         stopOnShortcut: elements.stopOnShortcut.checked,
-        stopShortcutCombo: normalizeStopShortcutCombo(elements.stopShortcutCombo.value)
+        stopShortcutCombo: normalizeStopShortcutCombo(elements.stopShortcutCombo.value),
+        stopOnAlert: elements.stopOnAlert.checked
     };
 }

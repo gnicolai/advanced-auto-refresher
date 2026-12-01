@@ -6,6 +6,7 @@
  *   settings-view.js  settings <-> form rendering
  *   url-lists.js      blacklist / whitelist
  *   telegram.js       Telegram configuration
+ *   backup.js         settings export / import
  *   i18n.js           runtime language switching
  */
 import '../shared/modes.js';
@@ -23,16 +24,20 @@ import {
     updateStatusUI,
     updateTextSourceControls,
     updateThresholdVisibility,
+    updateNextRefreshUI,
     updateTimerUI,
     updateUI,
     updateVisualFeedbackUI
 } from './settings-view.js';
+import { setupBackupEvents } from './backup.js';
 import { loadTelegramSettings, setupTelegramEvents } from './telegram.js';
 import { loadUrlLists, setupUrlListEvents } from './url-lists.js';
 
 const { normalizeStopShortcutCombo, normalizeTextSourceMode } = globalThis.AARModes;
 
 const STATE_POLL_INTERVAL_MS = 1500;
+const COUNTDOWN_TICK_MS = 1000;
+const TOGGLE_COMMAND = 'toggle-refresh';
 const SAVE_DEBOUNCE_MS = 300;
 
 let refreshStatePoll = null;
@@ -46,9 +51,16 @@ async function init() {
         console.error('i18n initialization failed:', error);
     }
 
-    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    // The popup page can also be opened in a normal tab for a given target tab
+    // (used by the import, because a file picker may close the popup).
+    const targetTabId = Number(new URLSearchParams(location.search).get('tabId'));
+    const tab = targetTabId
+        ? await chrome.tabs.get(targetTabId)
+        : (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
     popupState.tabId = tab.id;
     popupState.tabUrl = tab.url;
+    popupState.openedInTab = Boolean(targetTabId);
+    document.body.classList.toggle('in-tab', popupState.openedInTab);
 
     await loadTabSettings();
     setupEventListeners();
@@ -56,6 +68,8 @@ async function init() {
     await loadTelegramSettings();
     updateUI();
     startStatePolling();
+    window.setInterval(() => updateNextRefreshUI(), COUNTDOWN_TICK_MS);
+    await showCommandShortcut();
 
     const versionEl = document.getElementById('versionText');
     if (versionEl) {
@@ -71,6 +85,17 @@ function sendToPage(message) {
     return chrome.tabs.sendMessage(popupState.tabId, message);
 }
 
+/** Shows the global start/stop shortcut (users can change it in Chrome). */
+async function showCommandShortcut() {
+    try {
+        const commands = await chrome.commands.getAll();
+        const shortcut = commands.find((command) => command.name === TOGGLE_COMMAND)?.shortcut;
+        elements.commandShortcut.textContent = shortcut || i18n.t('command.notSet', 'not set');
+    } catch {
+        elements.commandHint.classList.add('hidden');
+    }
+}
+
 async function loadTabSettings() {
     const response = await sendToBackground('GET_TAB_SETTINGS');
     popupState.settings = normalizeSettings(response || {}, response?.tabUrl || '');
@@ -78,14 +103,34 @@ async function loadTabSettings() {
 
 // ─── Settings persistence ──────────────────────────────────
 
-async function saveSettings() {
-    const settings = getSettingsFromUI();
-    popupState.settings = {
-        ...popupState.settings,
-        ...settings
-    };
+// Writes to the service worker run one after the other: a debounced save
+// still in flight must not overwrite a later Start/Stop (or the reverse).
+let writeQueue = Promise.resolve();
 
-    await sendToBackground('UPDATE_SETTINGS', { tabUrl: popupState.tabUrl, settings });
+function enqueueWrite(task) {
+    const run = writeQueue.then(task, task);
+    writeQueue = run.catch(() => { });
+    return run;
+}
+
+function saveSettings() {
+    return enqueueWrite(async () => {
+        const settings = getSettingsFromUI();
+        popupState.settings = {
+            ...popupState.settings,
+            ...settings
+        };
+
+        await sendToBackground('UPDATE_SETTINGS', { tabUrl: popupState.tabUrl, settings });
+    });
+}
+
+function flushPendingSave() {
+    if (saveSettingsDebounce) {
+        clearTimeout(saveSettingsDebounce);
+        saveSettingsDebounce = null;
+        saveSettings().catch(() => { });
+    }
 }
 
 function scheduleSaveSettings() {
@@ -94,14 +139,16 @@ function scheduleSaveSettings() {
     }
 
     saveSettingsDebounce = window.setTimeout(() => {
+        saveSettingsDebounce = null;
         saveSettings().catch(() => { });
     }, SAVE_DEBOUNCE_MS);
 }
 
 async function toggleRefresh() {
+    flushPendingSave();
     popupState.settings.isActive = !popupState.settings.isActive;
-    await sendToBackground('TOGGLE_REFRESH', { tabUrl: popupState.tabUrl, settings: getSettingsFromUI() });
     updateUI();
+    await enqueueWrite(() => sendToBackground('TOGGLE_REFRESH', { tabUrl: popupState.tabUrl, settings: getSettingsFromUI() }));
 }
 
 /**
@@ -170,6 +217,16 @@ function applyPolledState(response) {
     }
     if ('stopOnShortcut' in response) {
         settings.stopOnShortcut = Boolean(response.stopOnShortcut);
+    }
+    if ('stopOnAlert' in response) {
+        settings.stopOnAlert = Boolean(response.stopOnAlert);
+    }
+    settings.pendingRefresh = response.pendingRefresh || null;
+    if (response.schedule) {
+        settings.schedule = {
+            ...settings.schedule,
+            ...response.schedule
+        };
     }
     if ('stopShortcutCombo' in response) {
         settings.stopShortcutCombo = normalizeStopShortcutCombo(response.stopShortcutCombo);
@@ -394,6 +451,7 @@ function setupTextWatchEvents() {
 
 function setupPageControlEvents() {
     saveOnChange(elements.stopOnClick);
+    saveOnChange(elements.stopOnAlert);
     bindToggle(elements.stopOnShortcut, elements.stopShortcutComboGroup, 'hidden');
     saveOnChange(elements.stopShortcutCombo);
     bindToggle(elements.urlLockEnabled, elements.urlLockModeGroup, 'hidden');
@@ -425,6 +483,18 @@ function setupEventListeners() {
     setupPageControlEvents();
     setupUrlListEvents();
     setupTelegramEvents();
+    setupBackupEvents({
+        sendToBackground,
+        async reload() {
+            await loadTabSettings();
+            updateUI();
+            await loadUrlLists();
+            await loadTelegramSettings();
+        }
+    });
+    elements.editShortcut.addEventListener('click', () => {
+        chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });
+    });
     elements.stopAlert.addEventListener('click', stopAlert);
     setupRuntimeMessages();
 }

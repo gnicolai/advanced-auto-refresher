@@ -147,6 +147,17 @@ function truncate(str, n) {
     return (str && str.length > n) ? str.substring(0, n - 1) + '...' : str;
 }
 
+/** The title names what triggered the alert: the number, the text, or both. */
+function getTelegramTitle(evaluation, t) {
+    if (evaluation.textTriggered && evaluation.numericTriggered) {
+        return t('telegram_messageTitleBoth', 'Alert: monitored value and text changed!');
+    }
+    if (evaluation.textTriggered) {
+        return t('telegram_messageTitleText', 'Alert: monitored text changed!');
+    }
+    return t('telegram_messageTitle', 'Alert: monitored value changed!');
+}
+
 /**
  * Builds the HTML (Telegram flavour) alert message.
  * @param {{ url: string, evaluation: object, state: object, postSnapshot: object, i18n: object, date?: Date }} params
@@ -158,7 +169,7 @@ export function buildTelegramMessage({ url, evaluation, state, postSnapshot, i18
     const safeUrl = escapeTelegramHtml(url);
     const formattedTime = escapeTelegramHtml(date.toLocaleString(i18n.locale || 'en'));
 
-    const title = `🔔 <b>${t('telegram_messageTitle', 'Alert: monitored value changed!')}</b>`;
+    const title = `🔔 <b>${getTelegramTitle(evaluation, t)}</b>`;
     const valueLine = `📊 <b>${t('telegram_messageValue', 'Value')}:</b> ${safeOld || 'N/A'} → ${safeNew || 'N/A'}`;
     const urlLine = `🔗 <b>${t('telegram_messageUrl', 'URL')}:</b> ${safeUrl || t('telegram_messageUnknownUrl', 'Unknown')}`;
     const timeLine = `⏰ <b>${t('telegram_messageTime', 'Time')}:</b> ${formattedTime}`;

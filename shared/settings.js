@@ -65,6 +65,7 @@ export function getDefaultTabSettings(tabUrl = '') {
         stopOnClick: false,
         stopOnShortcut: false,
         stopShortcutCombo: 'primaryShiftX',
+        stopOnAlert: false,
         schedule: {
             nextRefreshAt: null,
             lastScheduledIntervalMs: null,
@@ -244,6 +245,7 @@ export function normalizeSettings(settings = {}, tabUrl = settings.tabUrl || '')
     normalized.stopOnClick = Boolean(normalized.stopOnClick);
     normalized.stopOnShortcut = Boolean(normalized.stopOnShortcut);
     normalized.stopShortcutCombo = normalizeStopShortcutCombo(normalized.stopShortcutCombo);
+    normalized.stopOnAlert = Boolean(normalized.stopOnAlert);
     normalized.isActive = Boolean(normalized.isActive);
 
     return normalized;

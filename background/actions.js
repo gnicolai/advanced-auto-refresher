@@ -40,6 +40,23 @@ export async function toggleRefresh(tabId, tabUrl, settings) {
     return { success: true };
 }
 
+/** Global keyboard command (chrome.commands): start or stop the active tab. */
+export async function toggleRefreshFromCommand(tab) {
+    if (!tab?.id || !/^(https?|file):/.test(tab.url || '')) {
+        return { success: false };
+    }
+
+    const existing = await getTabSettings(tab.id);
+    const isActive = !existing.isActive;
+    await toggleRefresh(tab.id, tab.url, { ...existing, isActive });
+    await showLocalizedPageSummary(
+        tab.id,
+        isActive ? 'command_startedToast' : 'command_stoppedToast',
+        isActive ? 'Auto-refresh started.' : 'Auto-refresh stopped.'
+    );
+    return { success: true, isActive };
+}
+
 /** Any settings change made in the popup. */
 export async function updateSettings(tabId, tabUrl, settings) {
     const existing = await getTabSettings(tabId);

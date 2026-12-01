@@ -251,8 +251,13 @@ async function finalizeRefreshCycle(tabId, state) {
     } catch (error) {
         console.error('Refresh-cycle post-processing failed:', error);
     } finally {
-        await scheduleNextRefresh(tabId, nextState, { resetAlarm: true });
-        await syncContentScriptState(tabId, nextState);
+        if (evaluation.shouldNotify && nextState.stopOnAlert) {
+            // "Stop after an alert": keep the page as it is so the change stays visible.
+            await pauseTimer(tabId, { keepState: true, reason: 'alert' });
+        } else {
+            await scheduleNextRefresh(tabId, nextState, { resetAlarm: true });
+            await syncContentScriptState(tabId, nextState);
+        }
     }
 }
 

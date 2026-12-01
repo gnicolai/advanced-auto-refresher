@@ -27,6 +27,14 @@
       "128": "assets/icon128.png"
     }
   },
+  "commands": {
+    "toggle-refresh": {
+      "suggested_key": {
+        "default": "Alt+Shift+R"
+      },
+      "description": "__MSG_command_toggleRefresh__"
+    }
+  },
   "icons": {
     "16": "assets/icon16.png",
     "48": "assets/icon48.png",

@@ -22,6 +22,7 @@ import {
     handleUserPageClick,
     handleUserPageShortcut,
     toggleRefresh,
+    toggleRefreshFromCommand,
     updateSettings
 } from './actions.js';
 import {
@@ -31,6 +32,7 @@ import {
     stopAlertSound
 } from './notifications.js';
 import { handleAlarm, handleTabRemoved, handleTabUpdated } from './refresh-cycle.js';
+import { getRuntimeMessages } from './i18n.js';
 import { getTabSettings } from './state.js';
 import { restoreTimers } from './timers.js';
 
@@ -73,6 +75,13 @@ chrome.tabs.onUpdated.addListener(handleTabUpdated);
 chrome.tabs.onRemoved.addListener(handleTabRemoved);
 chrome.notifications.onClicked.addListener(handleNotificationClicked);
 chrome.notifications.onClosed.addListener(handleNotificationClosed);
+chrome.commands.onCommand.addListener(async (command, tab) => {
+    if (command !== 'toggle-refresh') {
+        return;
+    }
+    const target = tab?.id ? tab : (await chrome.tabs.query({ active: true, currentWindow: true }))[0];
+    await toggleRefreshFromCommand(target);
+});
 
 const messageHandlers = {
     // From the popup.
@@ -102,7 +111,8 @@ const messageHandlers = {
     }),
     USER_PAGE_CLICK: (message, sender) => handleUserPageClick(sender.tab?.id),
     USER_PAGE_SHORTCUT: (message, sender) => handleUserPageShortcut(sender.tab?.id, sender.tab?.url),
-    GET_CONTENT_SCRIPT_STATE: (message, sender) => getContentScriptState(sender.tab?.id)
+    GET_CONTENT_SCRIPT_STATE: (message, sender) => getContentScriptState(sender.tab?.id),
+    GET_UI_MESSAGES: async () => ({ success: true, messages: await getRuntimeMessages() })
 };
 
 async function handleMessage(message, sender) {

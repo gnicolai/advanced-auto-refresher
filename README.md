@@ -120,6 +120,13 @@ Pick a target -> refresh on schedule -> detect a change -> highlight it -> alert
 - Optional keyboard shortcut to pause or resume refresh on the monitored page
 - Shortcut ignores typing inside inputs, selects, textareas, and editors
 - Useful for time-sensitive interactions where refresh should pause immediately
+- Optional "Stop refreshing after an alert": the page stays as it is so the change remains visible
+- Global shortcut (default `Alt+Shift+R`, editable in `chrome://extensions/shortcuts`) to start or stop the current tab from any page
+
+#### Backup
+
+- Export the tab settings, URL lists and Telegram chat to a JSON file, and import them back
+- The Telegram bot token is never exported
 
 #### Scope control
 
@@ -369,6 +376,13 @@ Scegli il target -> fai refresh -> rileva il cambio -> evidenzialo -> avvisa -> 
 - Opzione con scorciatoia da tastiera per mettere in pausa o riavviare il refresh nella pagina monitorata
 - La scorciatoia ignora la digitazione dentro input, select, textarea ed editor
 - Utile quando devi interagire velocemente senza rischiare un refresh immediato
+- Opzione `Ferma il refresh dopo un avviso`: la pagina resta com'è e la modifica rimane visibile
+- Scorciatoia globale (predefinita `Alt+Shift+R`, modificabile in `chrome://extensions/shortcuts`) per avviare o fermare la scheda corrente da qualsiasi pagina
+
+#### Backup
+
+- Esporta in un file JSON le impostazioni della scheda, le liste URL e la chat Telegram, e reimportale
+- Il token del bot Telegram non viene mai esportato
 
 #### Controllo scope
 

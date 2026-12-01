@@ -53,3 +53,17 @@ test('Telegram message escapes HTML and lists keywords', () => {
     assert.match(text, /🏷️ <b>Keywords found:<\/b> new/);
     assert.match(text, /https:\/\/a\.test\/\?a=1&amp;b=&lt;2&gt;/);
 });
+
+test('Telegram title names what triggered the alert', () => {
+    const build = (evaluation) => buildTelegramMessage({
+        url: 'https://a.test/',
+        evaluation,
+        state: {},
+        postSnapshot: {},
+        i18n: { locale: 'en', t: (key, fallback) => fallback },
+        date: new Date(0)
+    }).split('\n')[0];
+    assert.match(build({ numericTriggered: true, textTriggered: false }), /monitored value changed!/);
+    assert.match(build({ numericTriggered: false, textTriggered: true }), /monitored text changed!/);
+    assert.match(build({ numericTriggered: true, textTriggered: true }), /value and text changed!/);
+});

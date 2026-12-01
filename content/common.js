@@ -14,10 +14,41 @@ const {
     normalizeTextSourceMode
 } = globalThis.AARModes;
 
-/** chrome.i18n lookup with an English fallback (browser UI language). */
+// Catalog of the language selected in the popup, when it differs from the
+// browser UI language (null otherwise: chrome.i18n already has the right one).
+let selectedLanguageMessages = null;
+
+/** Translation in the popup language, then the browser UI language, then English. */
 function getMessage(key, fallback) {
-    return chrome.i18n.getMessage(key) || fallback;
+    return selectedLanguageMessages?.[key] || chrome.i18n.getMessage(key) || fallback;
 }
+
+function getLanguageBase(lang) {
+    return String(lang || '').toLowerCase().split(/[-_]/)[0];
+}
+
+/** Loads the popup language catalog from the service worker only when needed. */
+async function loadSelectedLanguageMessages() {
+    try {
+        const { selectedLanguage } = await chrome.storage.sync.get(['selectedLanguage']);
+        if (!selectedLanguage || getLanguageBase(selectedLanguage) === getLanguageBase(chrome.i18n.getUILanguage())) {
+            selectedLanguageMessages = null;
+            return;
+        }
+
+        const response = await chrome.runtime.sendMessage({ type: 'GET_UI_MESSAGES' });
+        selectedLanguageMessages = response?.messages || null;
+    } catch {
+        selectedLanguageMessages = null;
+    }
+}
+
+loadSelectedLanguageMessages();
+chrome.storage.onChanged.addListener((changes, area) => {
+    if (area === 'sync' && changes.selectedLanguage) {
+        loadSelectedLanguageMessages();
+    }
+});
 
 function getTextSourceLabel(sourceMode) {
     return getSharedTextSourceLabel(sourceMode, getMessage);

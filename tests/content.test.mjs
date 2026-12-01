@@ -12,7 +12,14 @@ const context = vm.createContext({
     document: { addEventListener: noop },
     window: { addEventListener: noop, location: { href: 'https://a.test/dir/page' } },
     navigator: { platform: 'Linux' },
-    chrome: { runtime: { onMessage: { addListener: noop }, sendMessage: () => Promise.resolve() }, i18n: { getMessage: () => '' } },
+    chrome: {
+        runtime: {
+            onMessage: { addListener: noop },
+            sendMessage: (message) => Promise.resolve(message.type === 'GET_UI_MESSAGES' ? { messages: { toast_close: 'Chiudi' } } : undefined)
+        },
+        storage: { sync: { get: () => Promise.resolve({ selectedLanguage: 'it' }) }, onChanged: { addListener: noop } },
+        i18n: { getMessage: (key) => (key === 'picker_hint' ? 'Press ESC to cancel' : ''), getUILanguage: () => 'en-US' }
+    },
     console: { log: noop },
     URL
 });
@@ -38,4 +45,11 @@ test('stop shortcut matching (non-mac)', () => {
     assert.equal(matches({ key: 'X', ctrlKey: true, shiftKey: true }, 'primaryShiftX'), true);
     assert.equal(matches({ key: 'x', ctrlKey: true, shiftKey: true, altKey: true }, 'primaryShiftX'), false);
     assert.equal(matches({ key: 's', altKey: true, shiftKey: true }, 'altShiftS'), true);
+});
+
+test('in-page texts follow the language selected in the popup', async () => {
+    await run('loadSelectedLanguageMessages()');
+    assert.equal(run('getMessage("toast_close", "Close")'), 'Chiudi', 'popup language first');
+    assert.equal(run('getMessage("picker_hint", "x")'), 'Press ESC to cancel', 'then the browser language');
+    assert.equal(run('getMessage("missing_key", "Fallback")'), 'Fallback', 'then the English fallback');
 });

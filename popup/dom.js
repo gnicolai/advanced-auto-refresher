@@ -69,6 +69,7 @@ export const elements = {
 
     stopOnClick: document.getElementById('stopOnClick'),
     stopOnShortcut: document.getElementById('stopOnShortcut'),
+    stopOnAlert: document.getElementById('stopOnAlert'),
     stopShortcutComboGroup: document.getElementById('stopShortcutComboGroup'),
     stopShortcutCombo: document.getElementById('stopShortcutCombo'),
     urlLockEnabled: document.getElementById('urlLockEnabled'),
@@ -92,6 +93,17 @@ export const elements = {
     testTelegram: document.getElementById('testTelegram'),
     telegramStatus: document.getElementById('telegramStatus'),
     telegramToggleLabel: document.getElementById('telegramToggleLabel'),
+
+    nextRefreshText: document.getElementById('nextRefreshText'),
+    commandHint: document.getElementById('commandHint'),
+    commandShortcut: document.getElementById('commandShortcut'),
+    editShortcut: document.getElementById('editShortcut'),
+
+    backupToggle: document.getElementById('backupToggle'),
+    exportSettings: document.getElementById('exportSettings'),
+    importSettings: document.getElementById('importSettings'),
+    importFile: document.getElementById('importFile'),
+    backupStatus: document.getElementById('backupStatus'),
 
     alertOverlay: document.getElementById('alertOverlay'),
     alertMessage: document.getElementById('alertMessage'),
