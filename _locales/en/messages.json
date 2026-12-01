@@ -592,5 +592,101 @@
   },
   "clickStop_shortcutResumedToast": {
     "message": "Auto-refresh resumed after keyboard shortcut."
+  },
+  "status_pausedUrl": {
+    "message": "Paused: different page"
+  },
+  "timer_every": {
+    "message": "Refresh every"
+  },
+  "timer_seconds": {
+    "message": "seconds"
+  },
+  "timer_nextRefresh": {
+    "message": "Next refresh in"
+  },
+  "timer_refreshing": {
+    "message": "Refreshing..."
+  },
+  "command_toggleRefresh": {
+    "message": "Start or stop auto-refresh on the current tab"
+  },
+  "command_hint": {
+    "message": "Start or stop from any page:"
+  },
+  "command_change": {
+    "message": "Change"
+  },
+  "command_notSet": {
+    "message": "not set"
+  },
+  "command_startedToast": {
+    "message": "Auto-refresh started."
+  },
+  "command_stoppedToast": {
+    "message": "Auto-refresh stopped."
+  },
+  "section_watchTitle": {
+    "message": "What to watch"
+  },
+  "section_watchDesc": {
+    "message": "Choose what has to change on the page to alert you. With no monitor on, the page is only refreshed."
+  },
+  "section_alertTitle": {
+    "message": "How to alert you"
+  },
+  "section_alertDesc": {
+    "message": "Sound, on-page highlight and, if you want, a Telegram message on your phone."
+  },
+  "section_stopTitle": {
+    "message": "When to stop"
+  },
+  "section_stopDesc": {
+    "message": "Pause the refresh by itself, so it never gets in the way while you use the page."
+  },
+  "numericWatch_desc": {
+    "message": "Alerts you when a number changes, for example a price or the available stock."
+  },
+  "textWatch_desc": {
+    "message": "Alerts you when a word appears or disappears, or when part of the page changes."
+  },
+  "stopOnAlert_enable": {
+    "message": "Stop refreshing after an alert"
+  },
+  "stopOnAlert_help": {
+    "message": "The page stays as it is so you can see what changed. Press Start to resume."
+  },
+  "backup_title": {
+    "message": "Backup and restore"
+  },
+  "backup_desc": {
+    "message": "Save these settings and the URL lists to a file, or load them from a backup. The Telegram bot token is not included."
+  },
+  "backup_export": {
+    "message": "Export settings"
+  },
+  "backup_import": {
+    "message": "Import settings"
+  },
+  "backup_exported": {
+    "message": "Settings exported."
+  },
+  "backup_imported": {
+    "message": "Settings imported."
+  },
+  "backup_invalid": {
+    "message": "This file is not a valid settings backup."
+  },
+  "telegram_messageTitleText": {
+    "message": "Alert: monitored text changed!"
+  },
+  "telegram_messageTitleBoth": {
+    "message": "Alert: monitored value and text changed!"
+  },
+  "textWatch_sourceAreaMedia": {
+    "message": "Area media (images/videos)"
+  },
+  "textWatch_alertModeMediaAdded": {
+    "message": "Only new images/videos added"
   }
 }

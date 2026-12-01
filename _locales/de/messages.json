@@ -336,7 +336,7 @@
     "message": "Beliebiges Erscheinen, Verschwinden oder Ändern von Inhalt"
   },
   "textWatch_alertModeKeywords": {
-    "message": "Keyword state changes"
+    "message": "Statusänderungen der Schlüsselwörter"
   },
   "textWatch_alertModeChangeOrKeywords": {
     "message": "Textaenderung oder Schluesselwoerter"
@@ -372,49 +372,49 @@
     "message": "Der ueberwachte Text hat sich nach dem Refresh geaendert."
   },
   "textWatch_keywordsHelp": {
-    "message": "Insert one keyword or phrase per line."
+    "message": "Ein Schlüsselwort oder eine Phrase pro Zeile eingeben."
   },
   "textWatch_debug": {
-    "message": "Debug: show captured content after each refresh"
+    "message": "Debug: erfassten Inhalt nach jedem Neuladen anzeigen"
   },
   "textWatch_debugHelp": {
-    "message": "Shows the captured text or HTML sample on the page so you can verify what is being monitored."
+    "message": "Zeigt den erfassten Text- oder HTML-Ausschnitt auf der Seite, damit du prüfen kannst, was überwacht wird."
   },
   "textWatch_debugTitle": {
-    "message": "Text monitor debug"
+    "message": "Debug des Textmonitors"
   },
   "textWatch_debugSource": {
-    "message": "Source"
+    "message": "Quelle"
   },
   "textWatch_debugSelector": {
-    "message": "Selector"
+    "message": "Selektor"
   },
   "textWatch_debugMatches": {
-    "message": "Matched keywords"
+    "message": "Gefundene Schlüsselwörter"
   },
   "textWatch_debugPreview": {
-    "message": "Preview"
+    "message": "Vorschau"
   },
   "toast_actionNumber": {
-    "message": "Go to number"
+    "message": "Zur Zahl"
   },
   "toast_actionText": {
-    "message": "Go to text"
+    "message": "Zum Text"
   },
   "toast_actionDebug": {
-    "message": "Open debug"
+    "message": "Debug öffnen"
   },
   "textWatch_debugClose": {
-    "message": "Close"
+    "message": "Schließen"
   },
   "textWatch_debugEmpty": {
-    "message": "No captured content available."
+    "message": "Kein erfasster Inhalt verfügbar."
   },
   "textWatch_alertModeKeywordState": {
     "message": "Auftauchen oder Verschwinden von Schlusselwortern"
   },
   "notification_keywordsGone": {
-    "message": "Keywords disappeared:"
+    "message": "Verschwundene Schlüsselwörter:"
   },
   "telegram_testMissingCredentials": {
     "message": "Bot-Token und Chat-ID eingeben"
@@ -592,5 +592,101 @@
   },
   "clickStop_shortcutResumedToast": {
     "message": "Auto-Refresh nach der Tastenkombination fortgesetzt."
+  },
+  "status_pausedUrl": {
+    "message": "Pausiert: andere Seite"
+  },
+  "timer_every": {
+    "message": "Neu laden alle"
+  },
+  "timer_seconds": {
+    "message": "Sekunden"
+  },
+  "timer_nextRefresh": {
+    "message": "Nächstes Neuladen in"
+  },
+  "timer_refreshing": {
+    "message": "Wird neu geladen..."
+  },
+  "command_toggleRefresh": {
+    "message": "Automatisches Neuladen im aktuellen Tab starten oder stoppen"
+  },
+  "command_hint": {
+    "message": "Auf jeder Seite starten oder stoppen:"
+  },
+  "command_change": {
+    "message": "Ändern"
+  },
+  "command_notSet": {
+    "message": "nicht festgelegt"
+  },
+  "command_startedToast": {
+    "message": "Automatisches Neuladen gestartet."
+  },
+  "command_stoppedToast": {
+    "message": "Automatisches Neuladen gestoppt."
+  },
+  "section_watchTitle": {
+    "message": "Was überwacht wird"
+  },
+  "section_watchDesc": {
+    "message": "Wähle, was sich auf der Seite ändern muss, damit du benachrichtigt wirst. Ohne aktiven Monitor wird die Seite nur neu geladen."
+  },
+  "section_alertTitle": {
+    "message": "Wie du benachrichtigt wirst"
+  },
+  "section_alertDesc": {
+    "message": "Ton, Hervorhebung auf der Seite und auf Wunsch eine Telegram-Nachricht aufs Handy."
+  },
+  "section_stopTitle": {
+    "message": "Wann gestoppt wird"
+  },
+  "section_stopDesc": {
+    "message": "Das Neuladen pausiert von selbst, damit es dich bei der Nutzung der Seite nicht stört."
+  },
+  "numericWatch_desc": {
+    "message": "Benachrichtigt dich, wenn sich eine Zahl ändert, zum Beispiel ein Preis oder der Lagerbestand."
+  },
+  "textWatch_desc": {
+    "message": "Benachrichtigt dich, wenn ein Wort erscheint oder verschwindet oder sich ein Teil der Seite ändert."
+  },
+  "stopOnAlert_enable": {
+    "message": "Neuladen nach einer Benachrichtigung stoppen"
+  },
+  "stopOnAlert_help": {
+    "message": "Die Seite bleibt so, wie sie ist, damit du siehst, was sich geändert hat. Drücke Start zum Fortsetzen."
+  },
+  "backup_title": {
+    "message": "Sichern und wiederherstellen"
+  },
+  "backup_desc": {
+    "message": "Speichere diese Einstellungen und die URL-Listen in einer Datei oder lade sie aus einer Sicherung. Das Telegram-Bot-Token ist nicht enthalten."
+  },
+  "backup_export": {
+    "message": "Einstellungen exportieren"
+  },
+  "backup_import": {
+    "message": "Einstellungen importieren"
+  },
+  "backup_exported": {
+    "message": "Einstellungen exportiert."
+  },
+  "backup_imported": {
+    "message": "Einstellungen importiert."
+  },
+  "backup_invalid": {
+    "message": "Diese Datei ist keine gültige Einstellungssicherung."
+  },
+  "telegram_messageTitleText": {
+    "message": "Alarm: überwachter Text hat sich geändert!"
+  },
+  "telegram_messageTitleBoth": {
+    "message": "Alarm: überwachter Wert und Text haben sich geändert!"
+  },
+  "textWatch_sourceAreaMedia": {
+    "message": "Medien im Bereich (Bilder/Videos)"
+  },
+  "textWatch_alertModeMediaAdded": {
+    "message": "Nur neu hinzugefügte Bilder/Videos"
   }
 }

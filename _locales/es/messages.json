@@ -336,7 +336,7 @@
     "message": "Cualquier aparición, desaparición o cambio del contenido"
   },
   "textWatch_alertModeKeywords": {
-    "message": "Keyword state changes"
+    "message": "Cambios de estado de palabras clave"
   },
   "textWatch_alertModeChangeOrKeywords": {
     "message": "Cambio de texto o palabras clave"
@@ -372,49 +372,49 @@
     "message": "El texto monitoreado cambio despues del refresh."
   },
   "textWatch_keywordsHelp": {
-    "message": "Insert one keyword or phrase per line."
+    "message": "Escribe una palabra clave o frase por línea."
   },
   "textWatch_debug": {
-    "message": "Debug: show captured content after each refresh"
+    "message": "Depuración: mostrar el contenido capturado tras cada recarga"
   },
   "textWatch_debugHelp": {
-    "message": "Shows the captured text or HTML sample on the page so you can verify what is being monitored."
+    "message": "Muestra en la página la muestra de texto o HTML capturada para comprobar qué se está vigilando."
   },
   "textWatch_debugTitle": {
-    "message": "Text monitor debug"
+    "message": "Depuración del monitor de texto"
   },
   "textWatch_debugSource": {
-    "message": "Source"
+    "message": "Fuente"
   },
   "textWatch_debugSelector": {
     "message": "Selector"
   },
   "textWatch_debugMatches": {
-    "message": "Matched keywords"
+    "message": "Palabras clave encontradas"
   },
   "textWatch_debugPreview": {
-    "message": "Preview"
+    "message": "Vista previa"
   },
   "toast_actionNumber": {
-    "message": "Go to number"
+    "message": "Ir al número"
   },
   "toast_actionText": {
-    "message": "Go to text"
+    "message": "Ir al texto"
   },
   "toast_actionDebug": {
-    "message": "Open debug"
+    "message": "Abrir depuración"
   },
   "textWatch_debugClose": {
-    "message": "Close"
+    "message": "Cerrar"
   },
   "textWatch_debugEmpty": {
-    "message": "No captured content available."
+    "message": "No hay contenido capturado."
   },
   "textWatch_alertModeKeywordState": {
     "message": "Aparicion o desaparicion de palabras clave"
   },
   "notification_keywordsGone": {
-    "message": "Keywords disappeared:"
+    "message": "Palabras clave desaparecidas:"
   },
   "telegram_testMissingCredentials": {
     "message": "Introduce Bot Token y Chat ID"
@@ -592,5 +592,101 @@
   },
   "clickStop_shortcutResumedToast": {
     "message": "Auto-refresh reanudado despues del atajo de teclado."
+  },
+  "status_pausedUrl": {
+    "message": "En pausa: otra página"
+  },
+  "timer_every": {
+    "message": "Recargar cada"
+  },
+  "timer_seconds": {
+    "message": "segundos"
+  },
+  "timer_nextRefresh": {
+    "message": "Próxima recarga en"
+  },
+  "timer_refreshing": {
+    "message": "Recargando..."
+  },
+  "command_toggleRefresh": {
+    "message": "Iniciar o detener la recarga automática en la pestaña actual"
+  },
+  "command_hint": {
+    "message": "Iniciar o detener desde cualquier página:"
+  },
+  "command_change": {
+    "message": "Cambiar"
+  },
+  "command_notSet": {
+    "message": "no configurado"
+  },
+  "command_startedToast": {
+    "message": "Recarga automática iniciada."
+  },
+  "command_stoppedToast": {
+    "message": "Recarga automática detenida."
+  },
+  "section_watchTitle": {
+    "message": "Qué vigilar"
+  },
+  "section_watchDesc": {
+    "message": "Elige qué tiene que cambiar en la página para avisarte. Sin monitores activos, la página solo se recarga."
+  },
+  "section_alertTitle": {
+    "message": "Cómo avisarte"
+  },
+  "section_alertDesc": {
+    "message": "Sonido, resaltado en la página y, si quieres, un mensaje de Telegram en tu móvil."
+  },
+  "section_stopTitle": {
+    "message": "Cuándo detenerse"
+  },
+  "section_stopDesc": {
+    "message": "Pausa la recarga automáticamente para que no te moleste mientras usas la página."
+  },
+  "numericWatch_desc": {
+    "message": "Te avisa cuando cambia un número, por ejemplo un precio o el stock disponible."
+  },
+  "textWatch_desc": {
+    "message": "Te avisa cuando una palabra aparece o desaparece, o cuando cambia una parte de la página."
+  },
+  "stopOnAlert_enable": {
+    "message": "Detener la recarga tras un aviso"
+  },
+  "stopOnAlert_help": {
+    "message": "La página se queda como está para que veas qué cambió. Pulsa Iniciar para continuar."
+  },
+  "backup_title": {
+    "message": "Copia de seguridad y restauración"
+  },
+  "backup_desc": {
+    "message": "Guarda estos ajustes y las listas de URL en un archivo, o cárgalos desde una copia. El token del bot de Telegram no se incluye."
+  },
+  "backup_export": {
+    "message": "Exportar ajustes"
+  },
+  "backup_import": {
+    "message": "Importar ajustes"
+  },
+  "backup_exported": {
+    "message": "Ajustes exportados."
+  },
+  "backup_imported": {
+    "message": "Ajustes importados."
+  },
+  "backup_invalid": {
+    "message": "Este archivo no es una copia de ajustes válida."
+  },
+  "telegram_messageTitleText": {
+    "message": "Aviso: ¡el texto monitorizado cambió!"
+  },
+  "telegram_messageTitleBoth": {
+    "message": "Aviso: ¡el valor y el texto monitorizados cambiaron!"
+  },
+  "textWatch_sourceAreaMedia": {
+    "message": "Medios del área (imágenes/vídeos)"
+  },
+  "textWatch_alertModeMediaAdded": {
+    "message": "Solo imágenes/vídeos nuevos"
   }
 }

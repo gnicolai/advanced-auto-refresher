@@ -592,5 +592,101 @@
   },
   "clickStop_shortcutResumedToast": {
     "message": "Auto-refresh riavviato dopo la scorciatoia da tastiera."
+  },
+  "status_pausedUrl": {
+    "message": "In pausa: pagina diversa"
+  },
+  "timer_every": {
+    "message": "Ricarica ogni"
+  },
+  "timer_seconds": {
+    "message": "secondi"
+  },
+  "timer_nextRefresh": {
+    "message": "Prossimo refresh tra"
+  },
+  "timer_refreshing": {
+    "message": "Ricarica in corso..."
+  },
+  "command_toggleRefresh": {
+    "message": "Avvia o ferma l'auto-refresh nella scheda corrente"
+  },
+  "command_hint": {
+    "message": "Avvia o ferma da qualsiasi pagina:"
+  },
+  "command_change": {
+    "message": "Modifica"
+  },
+  "command_notSet": {
+    "message": "non impostata"
+  },
+  "command_startedToast": {
+    "message": "Auto-refresh avviato."
+  },
+  "command_stoppedToast": {
+    "message": "Auto-refresh fermato."
+  },
+  "section_watchTitle": {
+    "message": "Cosa controllare"
+  },
+  "section_watchDesc": {
+    "message": "Scegli cosa deve cambiare nella pagina per avvisarti. Senza monitor attivi la pagina viene solo ricaricata."
+  },
+  "section_alertTitle": {
+    "message": "Come avvisarti"
+  },
+  "section_alertDesc": {
+    "message": "Suono, evidenziazione nella pagina e, se vuoi, un messaggio Telegram sul telefono."
+  },
+  "section_stopTitle": {
+    "message": "Quando fermarsi"
+  },
+  "section_stopDesc": {
+    "message": "Metti in pausa il refresh da solo, così non ti disturba mentre usi la pagina."
+  },
+  "numericWatch_desc": {
+    "message": "Ti avvisa quando un numero cambia, per esempio un prezzo o la disponibilità."
+  },
+  "textWatch_desc": {
+    "message": "Ti avvisa quando una parola compare o scompare, o quando cambia una parte della pagina."
+  },
+  "stopOnAlert_enable": {
+    "message": "Ferma il refresh dopo un avviso"
+  },
+  "stopOnAlert_help": {
+    "message": "La pagina resta com'è, così vedi cosa è cambiato. Premi Avvia per ripartire."
+  },
+  "backup_title": {
+    "message": "Backup e ripristino"
+  },
+  "backup_desc": {
+    "message": "Salva queste impostazioni e le liste URL in un file, o caricale da un backup. Il token del bot Telegram non viene incluso."
+  },
+  "backup_export": {
+    "message": "Esporta impostazioni"
+  },
+  "backup_import": {
+    "message": "Importa impostazioni"
+  },
+  "backup_exported": {
+    "message": "Impostazioni esportate."
+  },
+  "backup_imported": {
+    "message": "Impostazioni importate."
+  },
+  "backup_invalid": {
+    "message": "Questo file non è un backup valido delle impostazioni."
+  },
+  "telegram_messageTitleText": {
+    "message": "Avviso: il testo monitorato è cambiato!"
+  },
+  "telegram_messageTitleBoth": {
+    "message": "Avviso: valore e testo monitorati sono cambiati!"
+  },
+  "textWatch_sourceAreaMedia": {
+    "message": "Media dell'area (immagini/video)"
+  },
+  "textWatch_alertModeMediaAdded": {
+    "message": "Solo nuove immagini/video aggiunti"
   }
 }
