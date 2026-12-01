@@ -17,3 +17,6 @@ Thumbs.db
 # Temporary files
 *.tmp
 *.temp
+
+# Release packages (publish them as GitHub Releases instead)
+*.zip
