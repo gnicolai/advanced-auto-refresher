@@ -99,6 +99,14 @@ export const elements = {
     commandShortcut: document.getElementById('commandShortcut'),
     editShortcut: document.getElementById('editShortcut'),
 
+    noiseFilterEnabled: document.getElementById('noiseFilterEnabled'),
+    noiseFilterOptions: document.getElementById('noiseFilterOptions'),
+    noiseFilterSelector: document.getElementById('noiseFilterSelector'),
+    noiseFilterKeywords: document.getElementById('noiseFilterKeywords'),
+
+    openDashboard: document.getElementById('openDashboard'),
+    generalPresetToggle: document.getElementById('generalPresetToggle'),
+
     backupToggle: document.getElementById('backupToggle'),
     exportSettings: document.getElementById('exportSettings'),
     importSettings: document.getElementById('importSettings'),

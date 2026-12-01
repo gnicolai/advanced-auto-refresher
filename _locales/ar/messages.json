@@ -657,25 +657,13 @@
     "message": "تبقى الصفحة كما هي لترى ما تغيّر. اضغط تشغيل للاستئناف."
   },
   "backup_title": {
-    "message": "النسخ الاحتياطي والاستعادة"
-  },
-  "backup_desc": {
-    "message": "احفظ هذه الإعدادات وقوائم الروابط في ملف، أو حمّلها من نسخة احتياطية. لا يتم تضمين رمز بوت تيليجرام."
+    "message": "نسخ احتياطي للإعدادات"
   },
   "backup_export": {
     "message": "تصدير الإعدادات"
   },
   "backup_import": {
     "message": "استيراد الإعدادات"
-  },
-  "backup_exported": {
-    "message": "تم تصدير الإعدادات."
-  },
-  "backup_imported": {
-    "message": "تم استيراد الإعدادات."
-  },
-  "backup_invalid": {
-    "message": "هذا الملف ليس نسخة احتياطية صالحة للإعدادات."
   },
   "telegram_messageTitleText": {
     "message": "تنبيه: تغيّر النص المراقَب!"
@@ -688,5 +676,341 @@
   },
   "textWatch_alertModeMediaAdded": {
     "message": "فقط الصور/الفيديوهات الجديدة المضافة"
+  },
+  "noiseFilter_title": {
+    "message": "مرشح الضوضاء المرئية"
+  },
+  "noiseFilter_enable": {
+    "message": "إخفاء العناصر التي تحتوي على كلمات مفتاحية"
+  },
+  "noiseFilter_help": {
+    "message": "بالنسبة إلى Amazon Vine، المحدد الموصى به مضمن بالفعل ويستهدف كل بطاقة منتج."
+  },
+  "noiseFilter_groupHelp": {
+    "message": "يخفي عناصر الصفحة المتكررة عندما يحتوي نصها على كلمات مفتاحية غير مرغوب فيها."
+  },
+  "noiseFilter_selector": {
+    "message": "العناصر المراد فحصها"
+  },
+  "noiseFilter_selectorHelp": {
+    "message": "محدد CSS لكل عنصر متكرر يجب إخفاؤه. اجعله على حاوية المنتج أو البطاقة، وليس على العنوان."
+  },
+  "noiseFilter_keywords": {
+    "message": "كلمات / عبارات للإخفاء"
+  },
+  "noiseFilter_placeholder": {
+    "message": "toner\ncartridges\nfilters"
+  },
+  "noiseFilter_keywordsHelp": {
+    "message": "كلمة مفتاحية أو عبارة واحدة في كل سطر. لا يهم حالة الأحرف، ويشمل الفحص النص المخفي ونص إمكانية الوصول."
+  },
+  "presets_generalTitle": {
+    "message": "إعدادات عامة محفوظة"
+  },
+  "presets_keywordTitle": {
+    "message": "قوائم كلمات محفوظة"
+  },
+  "presets_telegramTitle": {
+    "message": "ملفات Telegram"
+  },
+  "presets_namePlaceholder": {
+    "message": "اسم الإعداد"
+  },
+  "presets_save": {
+    "message": "حفظ"
+  },
+  "presets_load": {
+    "message": "تحميل"
+  },
+  "presets_delete": {
+    "message": "حذف"
+  },
+  "presets_generalHelp": {
+    "message": "يحفظ المؤقت والوضع العشوائي والتنبيهات والإيقاف وقفل الرابط."
+  },
+  "presets_keywordHelp": {
+    "message": "يحفظ قائمة الكلمات الحالية المراد إخفاؤها ومحدد العناصر."
+  },
+  "presets_telegramHelp": {
+    "message": "يحفظ Bot Token و Chat ID وحالة تفعيل Telegram."
+  },
+  "presets_emptyKeyword": {
+    "message": "لا توجد قوائم كلمات محفوظة"
+  },
+  "presets_emptyTelegram": {
+    "message": "لا توجد ملفات Telegram محفوظة"
+  },
+  "presets_emptyGeneral": {
+    "message": "لا توجد إعدادات عامة محفوظة"
+  },
+  "presets_keywordMissing": {
+    "message": "أضف كلمة واحدة على الأقل أولاً."
+  },
+  "presets_selectFirst": {
+    "message": "اختر إعداداً محفوظاً أولاً."
+  },
+  "presets_saved": {
+    "message": "تم حفظ الإعداد."
+  },
+  "presets_loaded": {
+    "message": "تم تحميل الإعداد."
+  },
+  "presets_deleted": {
+    "message": "تم حذف الإعداد."
+  },
+  "presets_keywordFallback": {
+    "message": "قائمة كلمات"
+  },
+  "presets_telegramFallback": {
+    "message": "ملف Telegram"
+  },
+  "presets_generalFallback": {
+    "message": "إعداد عام"
+  },
+  "dashboard_openButton": {
+    "message": "لوحة التحكم"
+  },
+  "dashboard_eyebrow": {
+    "message": "مركز المراقبة"
+  },
+  "dashboard_title": {
+    "message": "لوحة التحكم"
+  },
+  "dashboard_refresh": {
+    "message": "تحديث"
+  },
+  "dashboard_statsMonitored": {
+    "message": "الألسنة المراقبة"
+  },
+  "dashboard_statsActive": {
+    "message": "نشطة"
+  },
+  "dashboard_statsPaused": {
+    "message": "متوقفة مؤقتا"
+  },
+  "dashboard_statsEvents": {
+    "message": "الأحداث"
+  },
+  "dashboard_tabsTitle": {
+    "message": "الألسنة المراقبة"
+  },
+  "dashboard_tabsSubtitle": {
+    "message": "تحكم في المراقبة النشطة والحالات المحفوظة من مكان واحد."
+  },
+  "dashboard_eventsTitle": {
+    "message": "سجل الأحداث"
+  },
+  "dashboard_eventsSubtitle": {
+    "message": "أحدث الأحداث المحلية، محفوظة في هذا المتصفح فقط."
+  },
+  "dashboard_clearEvents": {
+    "message": "مسح السجل"
+  },
+  "dashboard_filterAll": {
+    "message": "الكل"
+  },
+  "dashboard_filterAlerts": {
+    "message": "التنبيهات"
+  },
+  "dashboard_filterRefresh": {
+    "message": "Refresh"
+  },
+  "dashboard_filterTelegram": {
+    "message": "Telegram"
+  },
+  "dashboard_filterErrors": {
+    "message": "الأخطاء"
+  },
+  "dashboard_filterPauses": {
+    "message": "الإيقافات"
+  },
+  "dashboard_emptyTabs": {
+    "message": "لا توجد ألسنة مراقبة بعد."
+  },
+  "dashboard_emptyEvents": {
+    "message": "لا توجد أحداث مسجلة."
+  },
+  "dashboard_errorLoad": {
+    "message": "تعذر تحميل لوحة التحكم"
+  },
+  "dashboard_untitledTab": {
+    "message": "لسان بلا عنوان"
+  },
+  "dashboard_noUrl": {
+    "message": "الرابط غير متاح"
+  },
+  "dashboard_closedTab": {
+    "message": "مغلق"
+  },
+  "dashboard_monitoringLabel": {
+    "message": "المراقبة"
+  },
+  "dashboard_nextRefresh": {
+    "message": "التالي"
+  },
+  "dashboard_pendingRefresh": {
+    "message": "جار التحديث..."
+  },
+  "dashboard_monitoring_number": {
+    "message": "رقم"
+  },
+  "dashboard_monitoring_media": {
+    "message": "وسائط"
+  },
+  "dashboard_monitoring_text": {
+    "message": "نص"
+  },
+  "dashboard_monitoring_noise": {
+    "message": "فلتر التشويش"
+  },
+  "dashboard_monitoring_none": {
+    "message": "لا شيء"
+  },
+  "dashboard_actionOpen": {
+    "message": "فتح"
+  },
+  "dashboard_actionPause": {
+    "message": "إيقاف مؤقت"
+  },
+  "dashboard_actionResume": {
+    "message": "استئناف"
+  },
+  "dashboard_actionStop": {
+    "message": "إيقاف"
+  },
+  "dashboard_actionRemove": {
+    "message": "إزالة"
+  },
+  "dashboard_statusRefreshing": {
+    "message": "جار التحديث"
+  },
+  "dashboard_statusActive": {
+    "message": "نشط"
+  },
+  "dashboard_statusUrlLocked": {
+    "message": "قفل الرابط"
+  },
+  "dashboard_statusPaused": {
+    "message": "متوقف مؤقتا"
+  },
+  "dashboard_lastNumber": {
+    "message": "رقم"
+  },
+  "dashboard_lastText": {
+    "message": "نص"
+  },
+  "dashboard_noiseFilter": {
+    "message": "فلتر التشويش"
+  },
+  "dashboard_lastValue": {
+    "message": "آخر قيمة"
+  },
+  "dashboard_unknownTab": {
+    "message": "لسان غير معروف"
+  },
+  "dashboard_category_refresh": {
+    "message": "Refresh"
+  },
+  "dashboard_category_pause": {
+    "message": "إيقاف مؤقت"
+  },
+  "dashboard_category_alert": {
+    "message": "تنبيه"
+  },
+  "dashboard_category_telegram": {
+    "message": "Telegram"
+  },
+  "dashboard_category_error": {
+    "message": "خطأ"
+  },
+  "dashboard_category_info": {
+    "message": "معلومة"
+  },
+  "dashboard_event_monitor_started": {
+    "message": "بدأت المراقبة"
+  },
+  "dashboard_event_monitor_stopped": {
+    "message": "توقفت المراقبة"
+  },
+  "dashboard_event_monitor_paused": {
+    "message": "تم إيقاف المراقبة مؤقتا"
+  },
+  "dashboard_event_monitor_resumed": {
+    "message": "تم استئناف المراقبة"
+  },
+  "dashboard_event_refresh_recovered": {
+    "message": "تم استرداد التحديث"
+  },
+  "dashboard_event_tab_closed": {
+    "message": "تم إغلاق اللسان"
+  },
+  "dashboard_event_refresh_skipped": {
+    "message": "تم تخطي التحديث"
+  },
+  "dashboard_event_refresh_started": {
+    "message": "بدأ التحديث"
+  },
+  "dashboard_event_refresh_failed": {
+    "message": "فشل التحديث"
+  },
+  "dashboard_event_url_lock_paused": {
+    "message": "إيقاف مؤقت بسبب قفل الرابط"
+  },
+  "dashboard_event_url_lock_resumed": {
+    "message": "استئناف بعد قفل الرابط"
+  },
+  "dashboard_event_refresh_completed": {
+    "message": "اكتمل التحديث"
+  },
+  "dashboard_event_alert_triggered": {
+    "message": "تم تشغيل التنبيه"
+  },
+  "dashboard_event_post_processing_failed": {
+    "message": "فشلت المعالجة اللاحقة"
+  },
+  "dashboard_event_snapshot_failed": {
+    "message": "فشل الالتقاط"
+  },
+  "dashboard_event_telegram_skipped": {
+    "message": "تم تخطي Telegram"
+  },
+  "dashboard_event_telegram_failed": {
+    "message": "فشل Telegram"
+  },
+  "dashboard_event_telegram_sent": {
+    "message": "تم إرسال Telegram"
+  },
+  "dashboard_event_tab_state_removed": {
+    "message": "تمت إزالة الحالة المحفوظة"
+  },
+  "dashboard_openHelp": {
+    "message": "افتح لوحة التحكم الكاملة لإدارة الألسنة المراقبة وعرض سجل الأحداث."
+  },
+  "backup_help": {
+    "message": "تصدير أو استيراد الإعدادات المسبقة وقوائم الروابط وبيانات Telegram واللغة والإعدادات العامة. لا يتم تضمين حالات الألسنة المؤقتة أو سجل الأحداث."
+  },
+  "backup_description": {
+    "message": "ينشئ نسخة JSON قابلة للنقل من إعدادات الإضافة. يتم تضمين بيانات Telegram إذا كانت محفوظة."
+  },
+  "backup_exportSuccess": {
+    "message": "تم تصدير الإعدادات."
+  },
+  "backup_exportError": {
+    "message": "فشل التصدير"
+  },
+  "backup_importSuccess": {
+    "message": "تم استيراد الإعدادات."
+  },
+  "backup_importError": {
+    "message": "فشل الاستيراد"
+  },
+  "backup_confirmImport": {
+    "message": "هل تريد استيراد هذه الإعدادات؟ سيتم استبدال الإعدادات المسبقة وقوائم الروابط وإعدادات Telegram واللغة والإعدادات العامة الحالية."
+  },
+  "backup_importCancelled": {
+    "message": "تم إلغاء الاستيراد."
+  },
+  "backup_invalidFile": {
+    "message": "ملف النسخ الاحتياطي غير صالح."
   }
 }

@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-1.1.0-blue.svg" alt="Version">
+<img src="https://img.shields.io/badge/version-1.6.0-blue.svg" alt="Version">
   <img src="https://img.shields.io/badge/manifest-v3-green.svg" alt="Manifest V3">
   <img src="https://img.shields.io/badge/languages-9-orange.svg" alt="Languages">
   <img src="https://img.shields.io/badge/license-MIT-purple.svg" alt="License">
@@ -86,6 +86,24 @@ Pick a target -> refresh on schedule -> detect a change -> highlight it -> alert
 - Keywords and phrases are entered one per line
 - Separate sound and volume for text alerts when using split alert mode
 
+#### Visual noise filter
+
+- Hide repeated product/card elements when their text contains unwanted keywords
+- Built-in Amazon Vine-friendly selector for product tiles
+- Also works with common search result cards, product cards, and articles
+- Matches visible text plus hidden/accessibility labels such as image alt text
+
+#### Presets
+
+- Save and reload visual-noise keyword lists
+- Save and reload Telegram Bot Token / Chat ID profiles
+- Save and reload general timer, alert, pause, and URL-lock settings
+
+#### Dashboard
+
+- One page with every monitored tab: status, next refresh, last value, and open / pause / stop / remove actions
+- Local event log (refreshes, alerts, Telegram messages, pauses, errors) with filters, kept on this browser only
+
 #### Alert routing
 
 - Shared alert mode: one common sound for all triggers
@@ -125,8 +143,8 @@ Pick a target -> refresh on schedule -> detect a change -> highlight it -> alert
 
 #### Backup
 
-- Export the tab settings, URL lists and Telegram chat to a JSON file, and import them back
-- The Telegram bot token is never exported
+- Export to a JSON file the language, URL lists, Telegram settings (credentials included), presets and the current tab settings, and import them back
+- Runtime tab states and the event log are not included
 
 #### Scope control
 
@@ -200,6 +218,12 @@ Built-in UI language switching:
 3. Choose the text detection mode.
 4. Enter keywords or phrases one per line if needed.
 5. Optionally enable debug to show captured content on the page after refresh.
+
+#### Visual noise filter
+
+1. Enable `Visual noise filter` in step 1 of the popup.
+2. Add one unwanted keyword or phrase per line, for example `toner`, `cartucce`, or `filtri`.
+3. Keep the default selector for Amazon Vine, or enter a CSS selector for each repeated card/item.
 
 #### Pause / resume controls
 
@@ -342,6 +366,24 @@ Scegli il target -> fai refresh -> rileva il cambio -> evidenzialo -> avvisa -> 
 - Parole chiave e frasi da inserire una per riga
 - Suono e volume separati per il monitor testuale quando usi gli allarmi separati
 
+#### Filtro disturbo visivo
+
+- Nasconde elementi prodotto/card ripetuti quando il testo contiene parole indesiderate
+- Include un selettore gia pronto per le card prodotto di Amazon Vine
+- Funziona anche con risultati di ricerca, product card comuni e articoli
+- Cerca nel testo visibile e nei label nascosti/accessibili, incluso il testo alt delle immagini
+
+#### Preset
+
+- Salva e ricarica liste keyword per il filtro disturbo visivo
+- Salva e ricarica profili Telegram con Bot Token / Chat ID
+- Salva e ricarica impostazioni generali per timer, allarmi, pausa e blocco URL
+
+#### Dashboard
+
+- Una pagina con tutte le schede monitorate: stato, prossimo refresh, ultimo valore e azioni apri / pausa / ferma / rimuovi
+- Registro eventi locale (refresh, avvisi, messaggi Telegram, pause, errori) con filtri, salvato solo in questo browser
+
 #### Routing allarmi
 
 - Modalita condivisa: un solo suono comune
@@ -381,8 +423,8 @@ Scegli il target -> fai refresh -> rileva il cambio -> evidenzialo -> avvisa -> 
 
 #### Backup
 
-- Esporta in un file JSON le impostazioni della scheda, le liste URL e la chat Telegram, e reimportale
-- Il token del bot Telegram non viene mai esportato
+- Esporta in un file JSON lingua, liste URL, impostazioni Telegram (credenziali incluse), preset e impostazioni della scheda corrente, e reimportali
+- Lo stato runtime delle schede e il registro eventi non sono inclusi
 
 #### Controllo scope
 
@@ -454,6 +496,12 @@ Scegli il target -> fai refresh -> rileva il cambio -> evidenzialo -> avvisa -> 
 3. Scegli la modalita monitor testo.
 4. Inserisci parole chiave o frasi una per riga se ti servono.
 5. Se vuoi, abilita il debug per vedere in pagina il contenuto catturato dopo il refresh.
+
+#### Filtro disturbo visivo
+
+1. Attiva `Filtro disturbo visivo` nel passo 1 del popup.
+2. Aggiungi una parola o frase indesiderata per riga, per esempio `toner`, `cartucce` o `filtri`.
+3. Su Amazon Vine lascia il selettore predefinito, oppure inserisci il CSS selector di ogni card/item ripetuto.
 
 #### Pausa / ripresa
 

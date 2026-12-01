@@ -6,7 +6,8 @@
  *   settings-view.js  settings <-> form rendering
  *   url-lists.js      blacklist / whitelist
  *   telegram.js       Telegram configuration
- *   backup.js         settings export / import
+ *   presets.js        saved presets (general, keyword lists, Telegram)
+ *   backup.js         configuration export / import
  *   i18n.js           runtime language switching
  */
 import '../shared/modes.js';
@@ -30,6 +31,7 @@ import {
     updateVisualFeedbackUI
 } from './settings-view.js';
 import { setupBackupEvents } from './backup.js';
+import { loadPresetLibrary, renderPresetControls, setupPresets } from './presets.js';
 import { loadTelegramSettings, setupTelegramEvents } from './telegram.js';
 import { loadUrlLists, setupUrlListEvents } from './url-lists.js';
 
@@ -64,6 +66,7 @@ async function init() {
 
     await loadTabSettings();
     setupEventListeners();
+    await setupPresets({ saveSettings, loadTelegramSettings });
     await loadUrlLists();
     await loadTelegramSettings();
     updateUI();
@@ -449,6 +452,28 @@ function setupTextWatchEvents() {
     saveOnChange(elements.alertDuration);
 }
 
+function setupNoiseFilterEvents() {
+    bindToggle(elements.noiseFilterEnabled, elements.noiseFilterOptions, 'visible');
+    saveOnChange(elements.noiseFilterSelector, { live: true });
+    saveOnChange(elements.noiseFilterKeywords, { live: true });
+}
+
+/** Opens the dashboard, or focuses it when it is already open. */
+async function openDashboard() {
+    const dashboardUrl = chrome.runtime.getURL('dashboard/dashboard.html');
+    const tabs = await chrome.tabs.query({});
+    const existingTab = tabs.find((tab) => tab.url === dashboardUrl);
+    if (existingTab?.id) {
+        await chrome.tabs.update(existingTab.id, { active: true });
+        await chrome.windows.update(existingTab.windowId, { focused: true }).catch(() => { });
+    } else {
+        await chrome.tabs.create({ url: dashboardUrl });
+    }
+    if (!popupState.openedInTab) {
+        window.close();
+    }
+}
+
 function setupPageControlEvents() {
     saveOnChange(elements.stopOnClick);
     saveOnChange(elements.stopOnAlert);
@@ -480,6 +505,7 @@ function setupEventListeners() {
     setupSoundEvents();
     setupNumericWatchEvents();
     setupTextWatchEvents();
+    setupNoiseFilterEvents();
     setupPageControlEvents();
     setupUrlListEvents();
     setupTelegramEvents();
@@ -490,7 +516,12 @@ function setupEventListeners() {
             updateUI();
             await loadUrlLists();
             await loadTelegramSettings();
+            await loadPresetLibrary();
+            renderPresetControls();
         }
+    });
+    elements.openDashboard.addEventListener('click', () => {
+        openDashboard().catch(() => { });
     });
     elements.editShortcut.addEventListener('click', () => {
         chrome.tabs.create({ url: 'chrome://extensions/shortcuts' });

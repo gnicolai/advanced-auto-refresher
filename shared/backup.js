@@ -1,17 +1,31 @@
 /**
- * Auto Refresh & Page Monitor - Settings export / import.
+ * Auto Refresh & Page Monitor - Configuration export / import.
  *
- * A backup holds the reusable configuration of a tab (timer, monitors,
- * alerts, page controls), the global URL lists and the Telegram chat.
- * Runtime data (current values, schedule, pause flags) and the Telegram bot
- * token are never exported: the token is a secret and stays on this device.
+ * A backup holds the synced configuration (language, global settings, URL
+ * lists, Telegram settings and presets) plus the reusable settings of the
+ * current tab (timer, monitors, alerts, noise filter, page controls).
+ * Runtime data (current values, schedule, pause flags) and the event log are
+ * never exported.
+ *
+ * Version 1 files (synced configuration only) can still be imported.
  */
+import './modes.js';
+import { normalizePresetLibrary, PRESET_LIBRARY_KEY } from './presets.js';
 import { normalizeSettings } from './settings.js';
 
-export const BACKUP_FORMAT = 'advanced-auto-refresher-backup';
-export const BACKUP_VERSION = 1;
+export const BACKUP_APP = 'advanced-auto-refresher';
+export const BACKUP_SCHEMA_VERSION = 2;
+export const BACKUP_SYNC_KEYS = [
+    'selectedLanguage',
+    'globalSettings',
+    'urlBlacklist',
+    'urlWhitelist',
+    'telegramSettings',
+    PRESET_LIBRARY_KEY
+];
 
-function pickTabSettings(settings) {
+/** Reusable part of the tab settings (no runtime values). */
+export function pickTabSettings(settings) {
     const s = normalizeSettings(settings || {});
     return {
         interval: s.interval,
@@ -36,6 +50,7 @@ function pickTabSettings(settings) {
             alertSound: s.textWatch.alertSound,
             alertVolume: s.textWatch.alertVolume
         },
+        noiseFilter: { ...s.noiseFilter, keywords: [...s.noiseFilter.keywords] },
         alertRouting: { ...s.alertRouting },
         visualFeedback: { ...s.visualFeedback },
         urlLock: {
@@ -55,31 +70,57 @@ function toStringList(value) {
         : [];
 }
 
-export function buildBackup({ tabSettings, urlBlacklist, urlWhitelist, telegramSettings, extensionVersion = '', date = new Date() }) {
+export function normalizeTelegramSettings(settings) {
     return {
-        format: BACKUP_FORMAT,
-        version: BACKUP_VERSION,
-        extensionVersion,
-        exportedAt: date.toISOString(),
-        tabSettings: pickTabSettings(tabSettings),
-        urlBlacklist: toStringList(urlBlacklist),
-        urlWhitelist: toStringList(urlWhitelist),
-        telegram: {
-            enabled: Boolean(telegramSettings?.enabled),
-            chatId: String(telegramSettings?.chatId || '')
-        }
+        enabled: Boolean(settings?.enabled),
+        botToken: String(settings?.botToken || '').trim(),
+        chatId: String(settings?.chatId || '').trim()
     };
 }
 
-export function getBackupFileName(date = new Date()) {
-    return `auto-refresh-settings-${date.toISOString().slice(0, 10)}.json`;
+function isPlainObject(value) {
+    return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+function normalizeSyncData(source, { languages = null, fallbackLanguage = 'en' } = {}) {
+    const language = String(source.selectedLanguage || '').trim();
+    return {
+        selectedLanguage: !languages || languages[language] ? (language || fallbackLanguage) : fallbackLanguage,
+        globalSettings: isPlainObject(source.globalSettings) ? source.globalSettings : {},
+        urlBlacklist: toStringList(source.urlBlacklist),
+        urlWhitelist: toStringList(source.urlWhitelist),
+        telegramSettings: normalizeTelegramSettings(source.telegramSettings),
+        [PRESET_LIBRARY_KEY]: normalizePresetLibrary(source[PRESET_LIBRARY_KEY])
+    };
+}
+
+export function buildBackup({ sync = {}, tabSettings = null, extensionVersion = '', date = new Date() }) {
+    const backup = {
+        app: BACKUP_APP,
+        schemaVersion: BACKUP_SCHEMA_VERSION,
+        extensionVersion,
+        exportedAt: date.toISOString(),
+        sync: normalizeSyncData(sync)
+    };
+    if (tabSettings) {
+        backup.tabSettings = pickTabSettings(tabSettings);
+    }
+    return backup;
+}
+
+export function getBackupFileName(extensionVersion = '', date = new Date()) {
+    const pad = (value) => String(value).padStart(2, '0');
+    const stamp = `${date.getFullYear()}${pad(date.getMonth() + 1)}${pad(date.getDate())}-${pad(date.getHours())}${pad(date.getMinutes())}`;
+    const version = extensionVersion ? `-v${extensionVersion}` : '';
+    return `advanced-auto-refresher-config${version}-${stamp}.json`;
 }
 
 /**
- * Validates a backup file. Returns the parts to apply, or throws an Error
- * whose `code` is 'invalid-json' or 'invalid-format'.
+ * Validates a backup file. Returns `{ sync, tabSettings }` (tabSettings is
+ * null for files without it), or throws an Error whose `code` is
+ * 'invalid-json' or 'invalid-format'.
  */
-export function parseBackup(text) {
+export function parseBackup(text, options = {}) {
     let data;
     try {
         data = JSON.parse(text);
@@ -87,17 +128,15 @@ export function parseBackup(text) {
         throw Object.assign(new Error('The file is not valid JSON.'), { code: 'invalid-json' });
     }
 
-    if (!data || data.format !== BACKUP_FORMAT || typeof data.tabSettings !== 'object' || data.tabSettings === null) {
-        throw Object.assign(new Error('The file is not a settings backup of this extension.'), { code: 'invalid-format' });
+    const source = isPlainObject(data?.sync) ? data.sync : data;
+    const looksLikeBackup = isPlainObject(data)
+        && (data.app === BACKUP_APP || BACKUP_SYNC_KEYS.some((key) => key in source));
+    if (!looksLikeBackup) {
+        throw Object.assign(new Error('The file is not a configuration backup of this extension.'), { code: 'invalid-format' });
     }
 
     return {
-        tabSettings: pickTabSettings(data.tabSettings),
-        urlBlacklist: toStringList(data.urlBlacklist),
-        urlWhitelist: toStringList(data.urlWhitelist),
-        telegram: {
-            enabled: Boolean(data.telegram?.enabled),
-            chatId: String(data.telegram?.chatId || '')
-        }
+        sync: normalizeSyncData(source, options),
+        tabSettings: isPlainObject(data.tabSettings) ? pickTabSettings(data.tabSettings) : null
     };
 }

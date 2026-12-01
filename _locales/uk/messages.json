@@ -657,25 +657,13 @@
     "message": "Сторінка залишається як є, щоб ви побачили зміни. Натисніть «Старт», щоб продовжити."
   },
   "backup_title": {
-    "message": "Резервна копія та відновлення"
-  },
-  "backup_desc": {
-    "message": "Збережіть ці налаштування та списки URL у файл або завантажте їх із резервної копії. Токен бота Telegram не включається."
+    "message": "Резервна копія конфігурації"
   },
   "backup_export": {
-    "message": "Експортувати налаштування"
+    "message": "Експортувати конфігурацію"
   },
   "backup_import": {
-    "message": "Імпортувати налаштування"
-  },
-  "backup_exported": {
-    "message": "Налаштування експортовано."
-  },
-  "backup_imported": {
-    "message": "Налаштування імпортовано."
-  },
-  "backup_invalid": {
-    "message": "Цей файл не є дійсною резервною копією налаштувань."
+    "message": "Імпортувати конфігурацію"
   },
   "telegram_messageTitleText": {
     "message": "Сповіщення: відстежуваний текст змінився!"
@@ -688,5 +676,341 @@
   },
   "textWatch_alertModeMediaAdded": {
     "message": "Лише нові додані зображення/відео"
+  },
+  "noiseFilter_title": {
+    "message": "Фільтр візуального шуму"
+  },
+  "noiseFilter_enable": {
+    "message": "Приховувати елементи з ключовими словами"
+  },
+  "noiseFilter_help": {
+    "message": "Для Amazon Vine рекомендований селектор уже додано: він охоплює кожну картку товару."
+  },
+  "noiseFilter_groupHelp": {
+    "message": "Приховує повторювані елементи сторінки, якщо їхній текст містить небажані ключові слова."
+  },
+  "noiseFilter_selector": {
+    "message": "Елементи для перевірки"
+  },
+  "noiseFilter_selectorHelp": {
+    "message": "CSS-селектор для кожного повторюваного елемента, який треба приховати. Вказуйте контейнер товару або картки, а не заголовок."
+  },
+  "noiseFilter_keywords": {
+    "message": "Ключові слова / фрази для приховування"
+  },
+  "noiseFilter_placeholder": {
+    "message": "тонер\nкартриджі\nфільтри"
+  },
+  "noiseFilter_keywordsHelp": {
+    "message": "Одне ключове слово або фраза в рядку. Регістр не враховується, прихований текст і текст доступності також перевіряються."
+  },
+  "presets_generalTitle": {
+    "message": "Загальні пресети"
+  },
+  "presets_keywordTitle": {
+    "message": "Пресети списків ключових слів"
+  },
+  "presets_telegramTitle": {
+    "message": "Профілі Telegram"
+  },
+  "presets_namePlaceholder": {
+    "message": "Назва пресета"
+  },
+  "presets_save": {
+    "message": "Зберегти"
+  },
+  "presets_load": {
+    "message": "Завантажити"
+  },
+  "presets_delete": {
+    "message": "Видалити"
+  },
+  "presets_generalHelp": {
+    "message": "Зберігає таймер, стохастичний режим, сповіщення, паузу та блокування URL."
+  },
+  "presets_keywordHelp": {
+    "message": "Зберігає поточний список слів для приховування та його селектор."
+  },
+  "presets_telegramHelp": {
+    "message": "Зберігає Bot Token, Chat ID і стан Telegram."
+  },
+  "presets_emptyKeyword": {
+    "message": "Немає збережених списків ключових слів"
+  },
+  "presets_emptyTelegram": {
+    "message": "Немає збережених профілів Telegram"
+  },
+  "presets_emptyGeneral": {
+    "message": "Немає збережених загальних пресетів"
+  },
+  "presets_keywordMissing": {
+    "message": "Спочатку додайте хоча б одне ключове слово."
+  },
+  "presets_selectFirst": {
+    "message": "Спочатку виберіть пресет."
+  },
+  "presets_saved": {
+    "message": "Пресет збережено."
+  },
+  "presets_loaded": {
+    "message": "Пресет завантажено."
+  },
+  "presets_deleted": {
+    "message": "Пресет видалено."
+  },
+  "presets_keywordFallback": {
+    "message": "Список ключових слів"
+  },
+  "presets_telegramFallback": {
+    "message": "Профіль Telegram"
+  },
+  "presets_generalFallback": {
+    "message": "Загальний пресет"
+  },
+  "dashboard_openButton": {
+    "message": "Панель"
+  },
+  "dashboard_eyebrow": {
+    "message": "Центр моніторингу"
+  },
+  "dashboard_title": {
+    "message": "Панель"
+  },
+  "dashboard_refresh": {
+    "message": "Оновити"
+  },
+  "dashboard_statsMonitored": {
+    "message": "Відстежувані вкладки"
+  },
+  "dashboard_statsActive": {
+    "message": "Активні"
+  },
+  "dashboard_statsPaused": {
+    "message": "На паузі"
+  },
+  "dashboard_statsEvents": {
+    "message": "Події"
+  },
+  "dashboard_tabsTitle": {
+    "message": "Відстежувані вкладки"
+  },
+  "dashboard_tabsSubtitle": {
+    "message": "Керуйте активним моніторингом і збереженими станами в одному місці."
+  },
+  "dashboard_eventsTitle": {
+    "message": "Журнал подій"
+  },
+  "dashboard_eventsSubtitle": {
+    "message": "Останні локальні події, збережені лише в цьому браузері."
+  },
+  "dashboard_clearEvents": {
+    "message": "Очистити журнал"
+  },
+  "dashboard_filterAll": {
+    "message": "Усі"
+  },
+  "dashboard_filterAlerts": {
+    "message": "Сповіщення"
+  },
+  "dashboard_filterRefresh": {
+    "message": "Refresh"
+  },
+  "dashboard_filterTelegram": {
+    "message": "Telegram"
+  },
+  "dashboard_filterErrors": {
+    "message": "Помилки"
+  },
+  "dashboard_filterPauses": {
+    "message": "Паузи"
+  },
+  "dashboard_emptyTabs": {
+    "message": "Поки немає відстежуваних вкладок."
+  },
+  "dashboard_emptyEvents": {
+    "message": "Подій ще немає."
+  },
+  "dashboard_errorLoad": {
+    "message": "Не вдалося завантажити панель"
+  },
+  "dashboard_untitledTab": {
+    "message": "Вкладка без назви"
+  },
+  "dashboard_noUrl": {
+    "message": "URL недоступний"
+  },
+  "dashboard_closedTab": {
+    "message": "Закрита"
+  },
+  "dashboard_monitoringLabel": {
+    "message": "Моніторинг"
+  },
+  "dashboard_nextRefresh": {
+    "message": "Наступне"
+  },
+  "dashboard_pendingRefresh": {
+    "message": "Оновлення..."
+  },
+  "dashboard_monitoring_number": {
+    "message": "Число"
+  },
+  "dashboard_monitoring_media": {
+    "message": "Медіа"
+  },
+  "dashboard_monitoring_text": {
+    "message": "Текст"
+  },
+  "dashboard_monitoring_noise": {
+    "message": "Фільтр шуму"
+  },
+  "dashboard_monitoring_none": {
+    "message": "Немає"
+  },
+  "dashboard_actionOpen": {
+    "message": "Відкрити"
+  },
+  "dashboard_actionPause": {
+    "message": "Пауза"
+  },
+  "dashboard_actionResume": {
+    "message": "Продовжити"
+  },
+  "dashboard_actionStop": {
+    "message": "Stop"
+  },
+  "dashboard_actionRemove": {
+    "message": "Видалити"
+  },
+  "dashboard_statusRefreshing": {
+    "message": "Оновлення"
+  },
+  "dashboard_statusActive": {
+    "message": "Активна"
+  },
+  "dashboard_statusUrlLocked": {
+    "message": "Блокування URL"
+  },
+  "dashboard_statusPaused": {
+    "message": "На паузі"
+  },
+  "dashboard_lastNumber": {
+    "message": "Число"
+  },
+  "dashboard_lastText": {
+    "message": "Текст"
+  },
+  "dashboard_noiseFilter": {
+    "message": "Фільтр шуму"
+  },
+  "dashboard_lastValue": {
+    "message": "Останнє значення"
+  },
+  "dashboard_unknownTab": {
+    "message": "Невідома вкладка"
+  },
+  "dashboard_category_refresh": {
+    "message": "Refresh"
+  },
+  "dashboard_category_pause": {
+    "message": "Пауза"
+  },
+  "dashboard_category_alert": {
+    "message": "Сповіщення"
+  },
+  "dashboard_category_telegram": {
+    "message": "Telegram"
+  },
+  "dashboard_category_error": {
+    "message": "Помилка"
+  },
+  "dashboard_category_info": {
+    "message": "Info"
+  },
+  "dashboard_event_monitor_started": {
+    "message": "Моніторинг запущено"
+  },
+  "dashboard_event_monitor_stopped": {
+    "message": "Моніторинг зупинено"
+  },
+  "dashboard_event_monitor_paused": {
+    "message": "Моніторинг на паузі"
+  },
+  "dashboard_event_monitor_resumed": {
+    "message": "Моніторинг продовжено"
+  },
+  "dashboard_event_refresh_recovered": {
+    "message": "Refresh відновлено"
+  },
+  "dashboard_event_tab_closed": {
+    "message": "Вкладку закрито"
+  },
+  "dashboard_event_refresh_skipped": {
+    "message": "Refresh пропущено"
+  },
+  "dashboard_event_refresh_started": {
+    "message": "Refresh запущено"
+  },
+  "dashboard_event_refresh_failed": {
+    "message": "Refresh не вдався"
+  },
+  "dashboard_event_url_lock_paused": {
+    "message": "Пауза через блокування URL"
+  },
+  "dashboard_event_url_lock_resumed": {
+    "message": "Продовжено після блокування URL"
+  },
+  "dashboard_event_refresh_completed": {
+    "message": "Refresh завершено"
+  },
+  "dashboard_event_alert_triggered": {
+    "message": "Сповіщення спрацювало"
+  },
+  "dashboard_event_post_processing_failed": {
+    "message": "Post-processing не вдався"
+  },
+  "dashboard_event_snapshot_failed": {
+    "message": "Snapshot не вдався"
+  },
+  "dashboard_event_telegram_skipped": {
+    "message": "Telegram пропущено"
+  },
+  "dashboard_event_telegram_failed": {
+    "message": "Telegram не вдався"
+  },
+  "dashboard_event_telegram_sent": {
+    "message": "Telegram надіслано"
+  },
+  "dashboard_event_tab_state_removed": {
+    "message": "Збережений стан видалено"
+  },
+  "dashboard_openHelp": {
+    "message": "Відкриває повну панель для керування відстежуваними вкладками та перегляду журналу подій."
+  },
+  "backup_help": {
+    "message": "Експортує або імпортує пресети, списки URL, облікові дані Telegram, мову та загальні налаштування. Тимчасові стани вкладок і журнал подій не включаються."
+  },
+  "backup_description": {
+    "message": "Створює переносну JSON-копію конфігурації розширення. Облікові дані Telegram включаються, якщо вони збережені."
+  },
+  "backup_exportSuccess": {
+    "message": "Конфігурацію експортовано."
+  },
+  "backup_exportError": {
+    "message": "Не вдалося експортувати"
+  },
+  "backup_importSuccess": {
+    "message": "Конфігурацію імпортовано."
+  },
+  "backup_importError": {
+    "message": "Не вдалося імпортувати"
+  },
+  "backup_confirmImport": {
+    "message": "Імпортувати цю конфігурацію? Поточні пресети, списки URL, налаштування Telegram, мову та загальні налаштування буде перезаписано."
+  },
+  "backup_importCancelled": {
+    "message": "Імпорт скасовано."
+  },
+  "backup_invalidFile": {
+    "message": "Недійсний файл резервної копії."
   }
 }

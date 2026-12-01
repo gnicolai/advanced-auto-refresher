@@ -7,6 +7,7 @@ import { elements } from './dom.js';
 import { getUiLocale, t } from './i18n.js';
 
 const {
+    DEFAULT_NOISE_FILTER_SELECTOR,
     isMediaSourceMode,
     isSelectorBasedTextSourceMode,
     normalizeStopShortcutCombo,
@@ -46,6 +47,7 @@ export function updateUI() {
     updateTimerUI();
     updateNumericUI();
     updateTextUI();
+    updateNoiseFilterUI();
     updateAlertRoutingUI();
     updateVisualFeedbackUI();
 }
@@ -135,6 +137,14 @@ function updateTextUI() {
     setIfNotEditing(elements.textAlertSound, (el) => { el.value = textWatch.alertSound || 'chime'; });
     setIfNotEditing(elements.textAlertVolume, (el) => setVolumeUI(el, elements.textAlertVolumeValue, textWatch.alertVolume ?? 80));
     updateTextSourceControls();
+}
+
+function updateNoiseFilterUI() {
+    const noiseFilter = popupState.settings.noiseFilter;
+    setIfNotEditing(elements.noiseFilterEnabled, (el) => { el.checked = Boolean(noiseFilter.enabled); });
+    elements.noiseFilterOptions.classList.toggle('visible', Boolean(noiseFilter.enabled));
+    setIfNotEditing(elements.noiseFilterSelector, (el) => { el.value = noiseFilter.selector; });
+    setIfNotEditing(elements.noiseFilterKeywords, (el) => { el.value = noiseFilter.keywords.join('\n'); });
 }
 
 function updateAlertRoutingUI() {
@@ -277,7 +287,7 @@ export function toNumberList(values) {
         : [];
 }
 
-function parseKeywords(rawValue) {
+export function parseKeywords(rawValue) {
     return rawValue
         .split(/\r?\n|,/)
         .map((keyword) => keyword.trim())
@@ -334,6 +344,11 @@ export function getSettingsFromUI() {
         stopOnClick: elements.stopOnClick.checked,
         stopOnShortcut: elements.stopOnShortcut.checked,
         stopShortcutCombo: normalizeStopShortcutCombo(elements.stopShortcutCombo.value),
-        stopOnAlert: elements.stopOnAlert.checked
+        stopOnAlert: elements.stopOnAlert.checked,
+        noiseFilter: {
+            enabled: elements.noiseFilterEnabled.checked,
+            selector: elements.noiseFilterSelector.value.trim() || DEFAULT_NOISE_FILTER_SELECTOR,
+            keywords: parseKeywords(elements.noiseFilterKeywords.value)
+        }
     };
 }

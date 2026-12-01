@@ -1,9 +1,10 @@
 /**
- * Popup: export the current settings to a JSON file and import them back.
+ * Popup: export the configuration to a JSON file and import it back.
  */
-import { buildBackup, getBackupFileName, parseBackup } from '../shared/backup.js';
+import { BACKUP_SYNC_KEYS, buildBackup, getBackupFileName, parseBackup } from '../shared/backup.js';
+import { LANGUAGES } from '../shared/languages.js';
 import { elements } from './dom.js';
-import { t } from './i18n.js';
+import { changeLanguage, getCurrentLang, t } from './i18n.js';
 import { popupState } from './settings-view.js';
 
 const STATUS_HIDE_DELAY_MS = 4000;
@@ -16,24 +17,23 @@ function showBackupStatus(type, message) {
     statusTimer = setTimeout(() => elements.backupStatus.classList.add('hidden'), STATUS_HIDE_DELAY_MS);
 }
 
-async function exportSettings() {
-    const stored = await chrome.storage.sync.get(['urlBlacklist', 'urlWhitelist', 'telegramSettings']);
+async function exportConfiguration() {
+    const stored = await chrome.storage.sync.get(BACKUP_SYNC_KEYS);
+    const extensionVersion = chrome.runtime.getManifest().version;
     const backup = buildBackup({
+        sync: { ...stored, selectedLanguage: stored.selectedLanguage || getCurrentLang() },
         tabSettings: popupState.settings,
-        urlBlacklist: stored.urlBlacklist,
-        urlWhitelist: stored.urlWhitelist,
-        telegramSettings: stored.telegramSettings,
-        extensionVersion: chrome.runtime.getManifest().version
+        extensionVersion
     });
 
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.download = getBackupFileName();
+    link.download = getBackupFileName(extensionVersion);
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
-    showBackupStatus('success', t('backup.exported', 'Settings exported.'));
+    showBackupStatus('success', t('backup.exportSuccess', 'Configuration exported.'));
 }
 
 /** Imported monitors keep their last values only when the selector is unchanged. */
@@ -59,32 +59,40 @@ function mergeImportedTabSettings(current, imported) {
     };
 }
 
-async function importSettings(file, { sendToBackground, reload }) {
+async function importConfiguration(file, { sendToBackground, reload }) {
     let parsed;
     try {
-        parsed = parseBackup(await file.text());
-    } catch {
-        showBackupStatus('error', t('backup.invalid', 'This file is not a valid settings backup.'));
+        parsed = parseBackup(await file.text(), { languages: LANGUAGES, fallbackLanguage: getCurrentLang() });
+    } catch (error) {
+        showBackupStatus('error', `${t('backup.importError', 'Import failed')}: ${t('backup.invalidFile', 'Invalid backup file.')}`);
         return;
     }
 
-    const { telegramSettings } = await chrome.storage.sync.get(['telegramSettings']);
-    await chrome.storage.sync.set({
-        urlBlacklist: parsed.urlBlacklist,
-        urlWhitelist: parsed.urlWhitelist,
-        telegramSettings: {
-            botToken: telegramSettings?.botToken || '',
-            enabled: parsed.telegram.enabled,
-            chatId: parsed.telegram.chatId || telegramSettings?.chatId || ''
-        }
-    });
+    const confirmed = window.confirm(t(
+        'backup.confirmImport',
+        'Import this configuration? Current presets, URL lists, Telegram settings, language, and general settings will be overwritten.'
+    ));
+    if (!confirmed) {
+        showBackupStatus('error', t('backup.importCancelled', 'Import cancelled.'));
+        return;
+    }
 
-    await sendToBackground('UPDATE_SETTINGS', {
-        tabUrl: popupState.tabUrl,
-        settings: mergeImportedTabSettings(popupState.settings, parsed.tabSettings)
-    });
-    await reload();
-    showBackupStatus('success', t('backup.imported', 'Settings imported.'));
+    try {
+        await chrome.storage.sync.set(parsed.sync);
+        if (parsed.sync.selectedLanguage !== getCurrentLang()) {
+            await changeLanguage(parsed.sync.selectedLanguage);
+        }
+        if (parsed.tabSettings) {
+            await sendToBackground('UPDATE_SETTINGS', {
+                tabUrl: popupState.tabUrl,
+                settings: mergeImportedTabSettings(popupState.settings, parsed.tabSettings)
+            });
+        }
+        await reload();
+        showBackupStatus('success', t('backup.importSuccess', 'Configuration imported.'));
+    } catch (error) {
+        showBackupStatus('error', `${t('backup.importError', 'Import failed')}: ${error.message}`);
+    }
 }
 
 export function setupBackupEvents(context) {
@@ -92,7 +100,9 @@ export function setupBackupEvents(context) {
         elements.backupToggle.closest('.collapsible').classList.toggle('collapsed');
     });
     elements.exportSettings.addEventListener('click', () => {
-        exportSettings().catch(() => showBackupStatus('error', t('telegram_statusUnknownError', 'Unknown error')));
+        exportConfiguration().catch((error) => {
+            showBackupStatus('error', `${t('backup.exportError', 'Export failed')}: ${error.message}`);
+        });
     });
     elements.importSettings.addEventListener('click', () => {
         if (popupState.openedInTab) {
@@ -111,7 +121,7 @@ export function setupBackupEvents(context) {
         const [file] = elements.importFile.files;
         elements.importFile.value = '';
         if (file) {
-            await importSettings(file, context);
+            await importConfiguration(file, context);
         }
     });
 }

@@ -113,6 +113,37 @@ button {
     text-overflow: ellipsis;
 }
 
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+    flex-shrink: 0;
+}
+
+.header-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-full);
+    color: var(--text-2);
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: border-color var(--fast), color var(--fast);
+}
+
+.header-btn:hover {
+    border-color: var(--border-strong);
+    color: var(--text);
+}
+
+.header-btn svg {
+    color: var(--accent);
+}
+
 /* Language selector (built by i18n.js) */
 .language-selector {
     position: relative;
@@ -844,6 +875,22 @@ input[type="number"]::-webkit-inner-spin-button {
     width: 100%;
 }
 
+.btn-small {
+    padding: 6px 11px;
+    font-size: 12.5px;
+}
+
+.btn-ghost {
+    background: transparent;
+    border-color: var(--border);
+    color: var(--text-2);
+}
+
+.btn-ghost:hover {
+    border-color: rgba(239, 68, 68, 0.45);
+    color: #fca5a5;
+}
+
 .btn-secondary {
     background: var(--surface-3);
     border-color: var(--border-strong);
@@ -1159,4 +1206,30 @@ input[type="number"]::-webkit-inner-spin-button {
 .interval-input::-webkit-outer-spin-button {
     appearance: none;
     margin: 0;
+}
+
+/* ─── Presets ────────────────────────────── */
+
+.preset-box {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-3);
+    background: var(--surface-2);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-sm);
+}
+
+.preset-box .select-field {
+    flex: 1;
+    min-width: 0;
+}
+
+.preset-box .telegram-status {
+    margin-top: 0;
+}
+
+.input-field.mono {
+    font-family: ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+    font-size: 11.5px;
 }

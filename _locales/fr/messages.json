@@ -657,25 +657,13 @@
     "message": "La page reste telle quelle pour que vous voyiez ce qui a changé. Appuyez sur Démarrer pour reprendre."
   },
   "backup_title": {
-    "message": "Sauvegarde et restauration"
-  },
-  "backup_desc": {
-    "message": "Enregistrez ces réglages et les listes d'URL dans un fichier, ou chargez-les depuis une sauvegarde. Le jeton du bot Telegram n'est pas inclus."
+    "message": "Sauvegarde configuration"
   },
   "backup_export": {
-    "message": "Exporter les réglages"
+    "message": "Exporter la configuration"
   },
   "backup_import": {
-    "message": "Importer des réglages"
-  },
-  "backup_exported": {
-    "message": "Réglages exportés."
-  },
-  "backup_imported": {
-    "message": "Réglages importés."
-  },
-  "backup_invalid": {
-    "message": "Ce fichier n'est pas une sauvegarde de réglages valide."
+    "message": "Importer la configuration"
   },
   "telegram_messageTitleText": {
     "message": "Alerte : le texte surveillé a changé !"
@@ -688,5 +676,341 @@
   },
   "textWatch_alertModeMediaAdded": {
     "message": "Uniquement les nouvelles images/vidéos"
+  },
+  "noiseFilter_title": {
+    "message": "Filtre de bruit visuel"
+  },
+  "noiseFilter_enable": {
+    "message": "Masquer les elements contenant des mots-cles"
+  },
+  "noiseFilter_help": {
+    "message": "Pour Amazon Vine, le selecteur recommande est deja inclus et cible chaque carte produit."
+  },
+  "noiseFilter_groupHelp": {
+    "message": "Masque les elements repetes de la page lorsque leur texte contient des mots indesirables."
+  },
+  "noiseFilter_selector": {
+    "message": "Elements a evaluer"
+  },
+  "noiseFilter_selectorHelp": {
+    "message": "Selecteur CSS de chaque element repete a masquer. Gardez-le sur le conteneur produit/carte, pas sur le titre."
+  },
+  "noiseFilter_keywords": {
+    "message": "Mots / phrases a masquer"
+  },
+  "noiseFilter_placeholder": {
+    "message": "toner\ncartouches\nfiltres"
+  },
+  "noiseFilter_keywordsHelp": {
+    "message": "Un mot ou une phrase par ligne. La recherche ignore la casse et inclut le texte cache/accessibilite."
+  },
+  "presets_generalTitle": {
+    "message": "Préréglages généraux"
+  },
+  "presets_keywordTitle": {
+    "message": "Préréglages de mots-clés"
+  },
+  "presets_telegramTitle": {
+    "message": "Profils Telegram"
+  },
+  "presets_namePlaceholder": {
+    "message": "Nom du préréglage"
+  },
+  "presets_save": {
+    "message": "Enregistrer"
+  },
+  "presets_load": {
+    "message": "Charger"
+  },
+  "presets_delete": {
+    "message": "Supprimer"
+  },
+  "presets_generalHelp": {
+    "message": "Enregistre le minuteur, le mode stochastique, les alertes, la pause et le verrouillage URL."
+  },
+  "presets_keywordHelp": {
+    "message": "Enregistre la liste actuelle de mots-clés à masquer et son sélecteur."
+  },
+  "presets_telegramHelp": {
+    "message": "Enregistre le Bot Token, le Chat ID et l’état Telegram."
+  },
+  "presets_emptyKeyword": {
+    "message": "Aucune liste de mots-clés enregistrée"
+  },
+  "presets_emptyTelegram": {
+    "message": "Aucun profil Telegram enregistré"
+  },
+  "presets_emptyGeneral": {
+    "message": "Aucun préréglage général enregistré"
+  },
+  "presets_keywordMissing": {
+    "message": "Ajoutez d’abord au moins un mot-clé."
+  },
+  "presets_selectFirst": {
+    "message": "Sélectionnez d’abord un préréglage."
+  },
+  "presets_saved": {
+    "message": "Préréglage enregistré."
+  },
+  "presets_loaded": {
+    "message": "Préréglage chargé."
+  },
+  "presets_deleted": {
+    "message": "Préréglage supprimé."
+  },
+  "presets_keywordFallback": {
+    "message": "Liste de mots-clés"
+  },
+  "presets_telegramFallback": {
+    "message": "Profil Telegram"
+  },
+  "presets_generalFallback": {
+    "message": "Préréglage général"
+  },
+  "dashboard_openButton": {
+    "message": "Tableau de bord"
+  },
+  "dashboard_eyebrow": {
+    "message": "Centre de surveillance"
+  },
+  "dashboard_title": {
+    "message": "Tableau de bord"
+  },
+  "dashboard_refresh": {
+    "message": "Actualiser"
+  },
+  "dashboard_statsMonitored": {
+    "message": "Onglets surveillés"
+  },
+  "dashboard_statsActive": {
+    "message": "Actifs"
+  },
+  "dashboard_statsPaused": {
+    "message": "En pause"
+  },
+  "dashboard_statsEvents": {
+    "message": "Événements"
+  },
+  "dashboard_tabsTitle": {
+    "message": "Onglets surveillés"
+  },
+  "dashboard_tabsSubtitle": {
+    "message": "Contrôlez les surveillances actives et les états enregistrés au même endroit."
+  },
+  "dashboard_eventsTitle": {
+    "message": "Journal des événements"
+  },
+  "dashboard_eventsSubtitle": {
+    "message": "Derniers événements locaux, conservés uniquement dans ce navigateur."
+  },
+  "dashboard_clearEvents": {
+    "message": "Vider le journal"
+  },
+  "dashboard_filterAll": {
+    "message": "Tous"
+  },
+  "dashboard_filterAlerts": {
+    "message": "Alertes"
+  },
+  "dashboard_filterRefresh": {
+    "message": "Refresh"
+  },
+  "dashboard_filterTelegram": {
+    "message": "Telegram"
+  },
+  "dashboard_filterErrors": {
+    "message": "Erreurs"
+  },
+  "dashboard_filterPauses": {
+    "message": "Pauses"
+  },
+  "dashboard_emptyTabs": {
+    "message": "Aucun onglet surveillé."
+  },
+  "dashboard_emptyEvents": {
+    "message": "Aucun événement enregistré."
+  },
+  "dashboard_errorLoad": {
+    "message": "Impossible de charger le tableau de bord"
+  },
+  "dashboard_untitledTab": {
+    "message": "Onglet sans titre"
+  },
+  "dashboard_noUrl": {
+    "message": "URL indisponible"
+  },
+  "dashboard_closedTab": {
+    "message": "Fermé"
+  },
+  "dashboard_monitoringLabel": {
+    "message": "Surveillance"
+  },
+  "dashboard_nextRefresh": {
+    "message": "Prochain"
+  },
+  "dashboard_pendingRefresh": {
+    "message": "Actualisation..."
+  },
+  "dashboard_monitoring_number": {
+    "message": "Nombre"
+  },
+  "dashboard_monitoring_media": {
+    "message": "Média"
+  },
+  "dashboard_monitoring_text": {
+    "message": "Texte"
+  },
+  "dashboard_monitoring_noise": {
+    "message": "Filtre de bruit"
+  },
+  "dashboard_monitoring_none": {
+    "message": "Aucune"
+  },
+  "dashboard_actionOpen": {
+    "message": "Ouvrir"
+  },
+  "dashboard_actionPause": {
+    "message": "Pause"
+  },
+  "dashboard_actionResume": {
+    "message": "Reprendre"
+  },
+  "dashboard_actionStop": {
+    "message": "Stop"
+  },
+  "dashboard_actionRemove": {
+    "message": "Retirer"
+  },
+  "dashboard_statusRefreshing": {
+    "message": "Actualisation"
+  },
+  "dashboard_statusActive": {
+    "message": "Actif"
+  },
+  "dashboard_statusUrlLocked": {
+    "message": "Verrou URL"
+  },
+  "dashboard_statusPaused": {
+    "message": "En pause"
+  },
+  "dashboard_lastNumber": {
+    "message": "Nombre"
+  },
+  "dashboard_lastText": {
+    "message": "Texte"
+  },
+  "dashboard_noiseFilter": {
+    "message": "Filtre de bruit"
+  },
+  "dashboard_lastValue": {
+    "message": "Dernière valeur"
+  },
+  "dashboard_unknownTab": {
+    "message": "Onglet inconnu"
+  },
+  "dashboard_category_refresh": {
+    "message": "Refresh"
+  },
+  "dashboard_category_pause": {
+    "message": "Pause"
+  },
+  "dashboard_category_alert": {
+    "message": "Alerte"
+  },
+  "dashboard_category_telegram": {
+    "message": "Telegram"
+  },
+  "dashboard_category_error": {
+    "message": "Erreur"
+  },
+  "dashboard_category_info": {
+    "message": "Info"
+  },
+  "dashboard_event_monitor_started": {
+    "message": "Surveillance démarrée"
+  },
+  "dashboard_event_monitor_stopped": {
+    "message": "Surveillance arrêtée"
+  },
+  "dashboard_event_monitor_paused": {
+    "message": "Surveillance en pause"
+  },
+  "dashboard_event_monitor_resumed": {
+    "message": "Surveillance reprise"
+  },
+  "dashboard_event_refresh_recovered": {
+    "message": "Refresh récupéré"
+  },
+  "dashboard_event_tab_closed": {
+    "message": "Onglet fermé"
+  },
+  "dashboard_event_refresh_skipped": {
+    "message": "Refresh ignoré"
+  },
+  "dashboard_event_refresh_started": {
+    "message": "Refresh lancé"
+  },
+  "dashboard_event_refresh_failed": {
+    "message": "Refresh échoué"
+  },
+  "dashboard_event_url_lock_paused": {
+    "message": "Pause par verrou URL"
+  },
+  "dashboard_event_url_lock_resumed": {
+    "message": "Repris après verrou URL"
+  },
+  "dashboard_event_refresh_completed": {
+    "message": "Refresh terminé"
+  },
+  "dashboard_event_alert_triggered": {
+    "message": "Alerte déclenchée"
+  },
+  "dashboard_event_post_processing_failed": {
+    "message": "Post-traitement échoué"
+  },
+  "dashboard_event_snapshot_failed": {
+    "message": "Snapshot échoué"
+  },
+  "dashboard_event_telegram_skipped": {
+    "message": "Telegram ignoré"
+  },
+  "dashboard_event_telegram_failed": {
+    "message": "Telegram échoué"
+  },
+  "dashboard_event_telegram_sent": {
+    "message": "Telegram envoyé"
+  },
+  "dashboard_event_tab_state_removed": {
+    "message": "État enregistré supprimé"
+  },
+  "dashboard_openHelp": {
+    "message": "Ouvre le tableau de bord complet pour gérer les onglets surveillés et consulter le journal des événements."
+  },
+  "backup_help": {
+    "message": "Exporte ou importe les presets, listes URL, identifiants Telegram, langue et paramètres généraux. Les états temporaires des onglets et le journal ne sont pas inclus."
+  },
+  "backup_description": {
+    "message": "Crée une sauvegarde JSON portable de la configuration de l’extension. Les identifiants Telegram sont inclus s’ils sont enregistrés."
+  },
+  "backup_exportSuccess": {
+    "message": "Configuration exportée."
+  },
+  "backup_exportError": {
+    "message": "Échec de l’export"
+  },
+  "backup_importSuccess": {
+    "message": "Configuration importée."
+  },
+  "backup_importError": {
+    "message": "Échec de l’import"
+  },
+  "backup_confirmImport": {
+    "message": "Importer cette configuration ? Les presets, listes URL, paramètres Telegram, langue et paramètres généraux actuels seront remplacés."
+  },
+  "backup_importCancelled": {
+    "message": "Import annulé."
+  },
+  "backup_invalidFile": {
+    "message": "Fichier de sauvegarde invalide."
   }
 }

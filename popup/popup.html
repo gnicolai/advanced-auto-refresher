@@ -18,9 +18,15 @@
           <path d="M1 20v-6h6"></path>
           <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
         </svg>
-        <h1>Auto Refresh &amp; Page Monitor</h1>
+        <h1 title="Auto Refresh &amp; Page Monitor">Auto Refresh</h1>
       </div>
-      <div id="languageSelector"></div>
+      <div class="header-actions">
+        <button id="openDashboard" class="header-btn" type="button" data-i18n="dashboard.openHelp" data-i18n-attr="title" title="Open the full dashboard to manage monitored tabs and view the event log.">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="8" rx="1"></rect><rect x="14" y="3" width="7" height="5" rx="1"></rect><rect x="14" y="12" width="7" height="9" rx="1"></rect><rect x="3" y="15" width="7" height="6" rx="1"></rect></svg>
+          <span data-i18n="dashboard.openButton">Dashboard</span>
+        </button>
+        <div id="languageSelector"></div>
+      </div>
     </header>
 
     <!-- Refresh (hero) -->
@@ -303,6 +309,53 @@
           </div>
         </div>
       </div>
+
+      <!-- Visual noise filter -->
+      <div class="monitor-card" id="noiseCard">
+        <label class="switch-row" for="noiseFilterEnabled">
+          <span class="monitor-icon" aria-hidden="true">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"></path><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"></path><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"></path><path d="M1 1l22 22"></path></svg>
+          </span>
+          <span class="switch-text">
+            <span class="switch-title" data-i18n="noiseFilter.title">Visual noise filter</span>
+            <span class="switch-desc" data-i18n="noiseFilter.groupHelp">Hide repeated page items when their text contains unwanted keywords.</span>
+          </span>
+          <input type="checkbox" id="noiseFilterEnabled" class="switch">
+        </label>
+
+        <div class="content-watch-options" id="noiseFilterOptions">
+          <div class="field">
+            <label for="noiseFilterKeywords" class="field-label"><span class="substep">a</span><span data-i18n="noiseFilter.keywords">Hide keywords / phrases</span></label>
+            <textarea id="noiseFilterKeywords" class="input-field textarea-field" rows="3"
+              data-i18n-placeholder="noiseFilter.placeholder"
+              placeholder="toner&#10;cartridges&#10;filters"></textarea>
+            <p class="hint" data-i18n="noiseFilter.keywordsHelp">One keyword or phrase per line. Matching is case-insensitive and hidden/accessibility text is included.</p>
+          </div>
+
+          <div class="field">
+            <label for="noiseFilterSelector" class="field-label"><span class="substep">b</span><span data-i18n="noiseFilter.selector">Elements to evaluate</span></label>
+            <input type="text" id="noiseFilterSelector" class="input-field mono" value="">
+            <p class="hint"><span data-i18n="noiseFilter.selectorHelp">CSS selector for each repeated item to hide. Keep it on the product/card container, not on the title.</span> <span data-i18n="noiseFilter.help">For Amazon Vine, the recommended selector is already included and targets each product tile.</span></p>
+          </div>
+
+          <div class="field">
+            <span class="field-label" data-i18n="presets.keywordTitle">Keyword list presets</span>
+            <div class="preset-box" id="keywordPresetBox">
+              <div class="input-row">
+                <select id="keywordPresetSelect" class="select-field" aria-label="Preset"></select>
+                <button id="loadKeywordPreset" class="btn btn-secondary btn-small" type="button" data-i18n="presets.load">Load</button>
+                <button id="deleteKeywordPreset" class="btn btn-ghost btn-small" type="button" data-i18n="presets.delete">Delete</button>
+              </div>
+              <div class="input-row">
+                <input type="text" id="keywordPresetName" class="input-field" placeholder="Preset name" data-i18n-placeholder="presets.namePlaceholder">
+                <button id="saveKeywordPreset" class="btn btn-secondary btn-small" type="button" data-i18n="presets.save">Save</button>
+              </div>
+              <p class="hint" data-i18n="presets.keywordHelp">Saves the current hidden-keyword list and its element selector.</p>
+              <div class="telegram-status hidden" id="keywordPresetStatus"></div>
+            </div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 2. How to alert you -->
@@ -411,6 +464,23 @@
 
           <div class="telegram-status hidden" id="telegramStatus"></div>
           <div class="last-status hidden" id="lastNotificationStatus"></div>
+
+          <div class="field">
+            <span class="field-label" data-i18n="presets.telegramTitle">Telegram profiles</span>
+            <div class="preset-box" id="telegramPresetBox">
+              <div class="input-row">
+                <select id="telegramPresetSelect" class="select-field" aria-label="Preset"></select>
+                <button id="loadTelegramPreset" class="btn btn-secondary btn-small" type="button" data-i18n="presets.load">Load</button>
+                <button id="deleteTelegramPreset" class="btn btn-ghost btn-small" type="button" data-i18n="presets.delete">Delete</button>
+              </div>
+              <div class="input-row">
+                <input type="text" id="telegramPresetName" class="input-field" placeholder="Preset name" data-i18n-placeholder="presets.namePlaceholder">
+                <button id="saveTelegramPreset" class="btn btn-secondary btn-small" type="button" data-i18n="presets.save">Save</button>
+              </div>
+              <p class="hint" data-i18n="presets.telegramHelp">Saves Bot Token, Chat ID, and whether Telegram is enabled.</p>
+              <div class="telegram-status hidden" id="telegramPresetStatus"></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -468,6 +538,32 @@
       </div>
     </section>
 
+    <!-- General presets -->
+    <section class="section collapsible collapsed">
+      <button type="button" class="collapsible-head" id="generalPresetToggle">
+        <span class="collapsible-text">
+          <span class="section-title" data-i18n="presets.generalTitle">General presets</span>
+          <span class="section-desc" data-i18n="presets.generalHelp">Save timer, stochastic, alarm, pause, and URL lock settings.</span>
+        </span>
+        <svg class="collapse-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+      </button>
+
+      <div class="collapsible-content">
+        <div class="preset-box" id="generalPresetBox">
+          <div class="input-row">
+            <select id="generalPresetSelect" class="select-field" aria-label="Preset"></select>
+            <button id="loadGeneralPreset" class="btn btn-secondary btn-small" type="button" data-i18n="presets.load">Load</button>
+            <button id="deleteGeneralPreset" class="btn btn-ghost btn-small" type="button" data-i18n="presets.delete">Delete</button>
+          </div>
+          <div class="input-row">
+            <input type="text" id="generalPresetName" class="input-field" placeholder="Preset name" data-i18n-placeholder="presets.namePlaceholder">
+            <button id="saveGeneralPreset" class="btn btn-secondary btn-small" type="button" data-i18n="presets.save">Save</button>
+          </div>
+            <div class="telegram-status hidden" id="generalPresetStatus"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- URL lists -->
     <section class="section collapsible collapsed">
       <button type="button" class="collapsible-head" id="blacklistToggle">
@@ -510,21 +606,22 @@
     <section class="section collapsible collapsed">
       <button type="button" class="collapsible-head" id="backupToggle">
         <span class="collapsible-text">
-          <span class="section-title" data-i18n="backup.title">Backup and restore</span>
-          <span class="section-desc" data-i18n="backup.desc">Save these settings and the URL lists to a file, or load them from a backup. The Telegram bot token is not included.</span>
+          <span class="section-title" data-i18n="backup.title">Configuration backup</span>
+          <span class="section-desc" data-i18n="backup.help">Export or import presets, URL lists, Telegram credentials, language, and general settings. Runtime tab states and event logs are not included.</span>
         </span>
         <svg class="collapse-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
       </button>
 
       <div class="collapsible-content">
+        <p class="hint" data-i18n="backup.description">Create a portable JSON backup of your extension configuration. Telegram credentials are included if saved.</p>
         <div class="button-pair">
           <button id="exportSettings" class="btn btn-secondary" type="button">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"></path><path d="M7 10l5 5 5-5"></path><path d="M5 21h14"></path></svg>
-            <span data-i18n="backup.export">Export settings</span>
+            <span data-i18n="backup.export">Export configuration</span>
           </button>
           <button id="importSettings" class="btn btn-secondary" type="button">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21V9"></path><path d="M7 14l5-5 5 5"></path><path d="M5 3h14"></path></svg>
-            <span data-i18n="backup.import">Import settings</span>
+            <span data-i18n="backup.import">Import configuration</span>
           </button>
         </div>
         <input type="file" id="importFile" accept="application/json,.json" hidden>
@@ -546,7 +643,7 @@
     <!-- Footer -->
     <footer class="footer">
       <div class="footer-meta">
-        <span class="version" id="versionText">v1.1.0</span>
+        <span class="version" id="versionText">v1.6.0</span>
         <span aria-hidden="true">·</span>
         <a href="https://giulionicolai.com" target="_blank" class="creator-link" data-i18n="footer.createdBy">Created by Giulio Nicolai</a>
       </div>

@@ -657,25 +657,13 @@
     "message": "Die Seite bleibt so, wie sie ist, damit du siehst, was sich geändert hat. Drücke Start zum Fortsetzen."
   },
   "backup_title": {
-    "message": "Sichern und wiederherstellen"
-  },
-  "backup_desc": {
-    "message": "Speichere diese Einstellungen und die URL-Listen in einer Datei oder lade sie aus einer Sicherung. Das Telegram-Bot-Token ist nicht enthalten."
+    "message": "Konfigurationsbackup"
   },
   "backup_export": {
-    "message": "Einstellungen exportieren"
+    "message": "Konfiguration exportieren"
   },
   "backup_import": {
-    "message": "Einstellungen importieren"
-  },
-  "backup_exported": {
-    "message": "Einstellungen exportiert."
-  },
-  "backup_imported": {
-    "message": "Einstellungen importiert."
-  },
-  "backup_invalid": {
-    "message": "Diese Datei ist keine gültige Einstellungssicherung."
+    "message": "Konfiguration importieren"
   },
   "telegram_messageTitleText": {
     "message": "Alarm: überwachter Text hat sich geändert!"
@@ -688,5 +676,341 @@
   },
   "textWatch_alertModeMediaAdded": {
     "message": "Nur neu hinzugefügte Bilder/Videos"
+  },
+  "noiseFilter_title": {
+    "message": "Visueller Stoerfilter"
+  },
+  "noiseFilter_enable": {
+    "message": "Elemente mit Stichwoertern ausblenden"
+  },
+  "noiseFilter_help": {
+    "message": "Fuer Amazon Vine ist der empfohlene Selektor bereits enthalten und zielt auf jede Produktkarte."
+  },
+  "noiseFilter_groupHelp": {
+    "message": "Blendet wiederholte Seitenelemente aus, wenn ihr Text unerwuenschte Stichwoerter enthaelt."
+  },
+  "noiseFilter_selector": {
+    "message": "Zu pruefende Elemente"
+  },
+  "noiseFilter_selectorHelp": {
+    "message": "CSS-Selektor fuer jedes wiederholte Element, das ausgeblendet werden soll. Auf den Produkt-/Kartencontainer zielen, nicht auf den Titel."
+  },
+  "noiseFilter_keywords": {
+    "message": "Stichwoerter / Phrasen ausblenden"
+  },
+  "noiseFilter_placeholder": {
+    "message": "toner\npatronen\nfilter"
+  },
+  "noiseFilter_keywordsHelp": {
+    "message": "Ein Stichwort oder eine Phrase pro Zeile. Die Suche ignoriert Gross-/Kleinschreibung und umfasst versteckten/Barrierefreiheitstext."
+  },
+  "presets_generalTitle": {
+    "message": "Allgemeine Presets"
+  },
+  "presets_keywordTitle": {
+    "message": "Keyword-Listen-Presets"
+  },
+  "presets_telegramTitle": {
+    "message": "Telegram-Profile"
+  },
+  "presets_namePlaceholder": {
+    "message": "Preset-Name"
+  },
+  "presets_save": {
+    "message": "Speichern"
+  },
+  "presets_load": {
+    "message": "Laden"
+  },
+  "presets_delete": {
+    "message": "Löschen"
+  },
+  "presets_generalHelp": {
+    "message": "Speichert Timer, stochastischen Modus, Alarme, Pausen und URL-Sperre."
+  },
+  "presets_keywordHelp": {
+    "message": "Speichert die aktuelle Liste auszublendender Keywords und den Selektor."
+  },
+  "presets_telegramHelp": {
+    "message": "Speichert Bot Token, Chat ID und ob Telegram aktiviert ist."
+  },
+  "presets_emptyKeyword": {
+    "message": "Keine Keyword-Listen gespeichert"
+  },
+  "presets_emptyTelegram": {
+    "message": "Keine Telegram-Profile gespeichert"
+  },
+  "presets_emptyGeneral": {
+    "message": "Keine allgemeinen Presets gespeichert"
+  },
+  "presets_keywordMissing": {
+    "message": "Fügen Sie zuerst mindestens ein Keyword hinzu."
+  },
+  "presets_selectFirst": {
+    "message": "Wählen Sie zuerst ein Preset aus."
+  },
+  "presets_saved": {
+    "message": "Preset gespeichert."
+  },
+  "presets_loaded": {
+    "message": "Preset geladen."
+  },
+  "presets_deleted": {
+    "message": "Preset gelöscht."
+  },
+  "presets_keywordFallback": {
+    "message": "Keyword-Liste"
+  },
+  "presets_telegramFallback": {
+    "message": "Telegram-Profil"
+  },
+  "presets_generalFallback": {
+    "message": "Allgemeines Preset"
+  },
+  "dashboard_openButton": {
+    "message": "Dashboard"
+  },
+  "dashboard_eyebrow": {
+    "message": "Monitor-Zentrale"
+  },
+  "dashboard_title": {
+    "message": "Dashboard"
+  },
+  "dashboard_refresh": {
+    "message": "Aktualisieren"
+  },
+  "dashboard_statsMonitored": {
+    "message": "Überwachte Tabs"
+  },
+  "dashboard_statsActive": {
+    "message": "Aktiv"
+  },
+  "dashboard_statsPaused": {
+    "message": "Pausiert"
+  },
+  "dashboard_statsEvents": {
+    "message": "Ereignisse"
+  },
+  "dashboard_tabsTitle": {
+    "message": "Überwachte Tabs"
+  },
+  "dashboard_tabsSubtitle": {
+    "message": "Aktive Überwachungen und gespeicherte Zustände an einem Ort steuern."
+  },
+  "dashboard_eventsTitle": {
+    "message": "Ereignisprotokoll"
+  },
+  "dashboard_eventsSubtitle": {
+    "message": "Neueste lokale Ereignisse, nur in diesem Browser gespeichert."
+  },
+  "dashboard_clearEvents": {
+    "message": "Log löschen"
+  },
+  "dashboard_filterAll": {
+    "message": "Alle"
+  },
+  "dashboard_filterAlerts": {
+    "message": "Alarme"
+  },
+  "dashboard_filterRefresh": {
+    "message": "Refresh"
+  },
+  "dashboard_filterTelegram": {
+    "message": "Telegram"
+  },
+  "dashboard_filterErrors": {
+    "message": "Fehler"
+  },
+  "dashboard_filterPauses": {
+    "message": "Pausen"
+  },
+  "dashboard_emptyTabs": {
+    "message": "Noch keine überwachten Tabs."
+  },
+  "dashboard_emptyEvents": {
+    "message": "Noch keine Ereignisse."
+  },
+  "dashboard_errorLoad": {
+    "message": "Dashboard konnte nicht geladen werden"
+  },
+  "dashboard_untitledTab": {
+    "message": "Tab ohne Titel"
+  },
+  "dashboard_noUrl": {
+    "message": "Keine URL verfügbar"
+  },
+  "dashboard_closedTab": {
+    "message": "Geschlossen"
+  },
+  "dashboard_monitoringLabel": {
+    "message": "Überwachung"
+  },
+  "dashboard_nextRefresh": {
+    "message": "Nächster"
+  },
+  "dashboard_pendingRefresh": {
+    "message": "Aktualisierung..."
+  },
+  "dashboard_monitoring_number": {
+    "message": "Zahl"
+  },
+  "dashboard_monitoring_media": {
+    "message": "Medien"
+  },
+  "dashboard_monitoring_text": {
+    "message": "Text"
+  },
+  "dashboard_monitoring_noise": {
+    "message": "Störfilter"
+  },
+  "dashboard_monitoring_none": {
+    "message": "Keine"
+  },
+  "dashboard_actionOpen": {
+    "message": "Öffnen"
+  },
+  "dashboard_actionPause": {
+    "message": "Pause"
+  },
+  "dashboard_actionResume": {
+    "message": "Fortsetzen"
+  },
+  "dashboard_actionStop": {
+    "message": "Stop"
+  },
+  "dashboard_actionRemove": {
+    "message": "Entfernen"
+  },
+  "dashboard_statusRefreshing": {
+    "message": "Aktualisiert"
+  },
+  "dashboard_statusActive": {
+    "message": "Aktiv"
+  },
+  "dashboard_statusUrlLocked": {
+    "message": "URL-Sperre"
+  },
+  "dashboard_statusPaused": {
+    "message": "Pausiert"
+  },
+  "dashboard_lastNumber": {
+    "message": "Zahl"
+  },
+  "dashboard_lastText": {
+    "message": "Text"
+  },
+  "dashboard_noiseFilter": {
+    "message": "Störfilter"
+  },
+  "dashboard_lastValue": {
+    "message": "Letzter Wert"
+  },
+  "dashboard_unknownTab": {
+    "message": "Unbekannter Tab"
+  },
+  "dashboard_category_refresh": {
+    "message": "Refresh"
+  },
+  "dashboard_category_pause": {
+    "message": "Pause"
+  },
+  "dashboard_category_alert": {
+    "message": "Alarm"
+  },
+  "dashboard_category_telegram": {
+    "message": "Telegram"
+  },
+  "dashboard_category_error": {
+    "message": "Fehler"
+  },
+  "dashboard_category_info": {
+    "message": "Info"
+  },
+  "dashboard_event_monitor_started": {
+    "message": "Überwachung gestartet"
+  },
+  "dashboard_event_monitor_stopped": {
+    "message": "Überwachung gestoppt"
+  },
+  "dashboard_event_monitor_paused": {
+    "message": "Überwachung pausiert"
+  },
+  "dashboard_event_monitor_resumed": {
+    "message": "Überwachung fortgesetzt"
+  },
+  "dashboard_event_refresh_recovered": {
+    "message": "Refresh wiederhergestellt"
+  },
+  "dashboard_event_tab_closed": {
+    "message": "Tab geschlossen"
+  },
+  "dashboard_event_refresh_skipped": {
+    "message": "Refresh übersprungen"
+  },
+  "dashboard_event_refresh_started": {
+    "message": "Refresh gestartet"
+  },
+  "dashboard_event_refresh_failed": {
+    "message": "Refresh fehlgeschlagen"
+  },
+  "dashboard_event_url_lock_paused": {
+    "message": "Durch URL-Sperre pausiert"
+  },
+  "dashboard_event_url_lock_resumed": {
+    "message": "Nach URL-Sperre fortgesetzt"
+  },
+  "dashboard_event_refresh_completed": {
+    "message": "Refresh abgeschlossen"
+  },
+  "dashboard_event_alert_triggered": {
+    "message": "Alarm ausgelöst"
+  },
+  "dashboard_event_post_processing_failed": {
+    "message": "Nachverarbeitung fehlgeschlagen"
+  },
+  "dashboard_event_snapshot_failed": {
+    "message": "Snapshot fehlgeschlagen"
+  },
+  "dashboard_event_telegram_skipped": {
+    "message": "Telegram übersprungen"
+  },
+  "dashboard_event_telegram_failed": {
+    "message": "Telegram fehlgeschlagen"
+  },
+  "dashboard_event_telegram_sent": {
+    "message": "Telegram gesendet"
+  },
+  "dashboard_event_tab_state_removed": {
+    "message": "Gespeicherter Zustand entfernt"
+  },
+  "dashboard_openHelp": {
+    "message": "Öffnet das vollständige Dashboard zum Verwalten überwachter Tabs und Anzeigen des Ereignisprotokolls."
+  },
+  "backup_help": {
+    "message": "Exportiert oder importiert Presets, URL-Listen, Telegram-Zugangsdaten, Sprache und allgemeine Einstellungen. Laufzeit-Tab-Zustände und Ereignislogs sind nicht enthalten."
+  },
+  "backup_description": {
+    "message": "Erstellt ein portables JSON-Backup der Erweiterungskonfiguration. Telegram-Zugangsdaten werden einbezogen, wenn sie gespeichert sind."
+  },
+  "backup_exportSuccess": {
+    "message": "Konfiguration exportiert."
+  },
+  "backup_exportError": {
+    "message": "Export fehlgeschlagen"
+  },
+  "backup_importSuccess": {
+    "message": "Konfiguration importiert."
+  },
+  "backup_importError": {
+    "message": "Import fehlgeschlagen"
+  },
+  "backup_confirmImport": {
+    "message": "Diese Konfiguration importieren? Aktuelle Presets, URL-Listen, Telegram-Einstellungen, Sprache und allgemeine Einstellungen werden überschrieben."
+  },
+  "backup_importCancelled": {
+    "message": "Import abgebrochen."
+  },
+  "backup_invalidFile": {
+    "message": "Ungültige Backup-Datei."
   }
 }
