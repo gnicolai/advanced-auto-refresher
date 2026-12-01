@@ -38,6 +38,14 @@
         "<all_urls>"
       ],
       "js": [
+        "shared/modes.js",
+        "content/common.js",
+        "content/numbers.js",
+        "content/media.js",
+        "content/snapshot.js",
+        "content/page-alerts.js",
+        "content/picker.js",
+        "content/stop-controls.js",
         "content/content-script.js"
       ],
       "css": [
