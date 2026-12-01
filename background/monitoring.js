@@ -4,6 +4,7 @@
  */
 import '../shared/modes.js';
 import { normalizeKeywords, normalizeMediaSignatures, normalizeNumericCandidates } from '../shared/settings.js';
+import { recordEvent } from './event-log.js';
 
 const { isMediaSourceMode, isSelectorBasedTextSourceMode, normalizeTextSourceMode } = globalThis.AARModes;
 
@@ -60,6 +61,7 @@ export async function captureMonitoringSnapshot(tabId, state) {
         };
     } catch (error) {
         console.log('Snapshot capture failed:', error.message);
+        await recordEvent('error', 'snapshot_failed', tabId, state, { error: error.message || 'Snapshot capture failed' });
         return emptySnapshot(state.contentWatch?.candidateIndex ?? 0);
     }
 }

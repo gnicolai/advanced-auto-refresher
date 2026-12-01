@@ -61,6 +61,23 @@ export async function saveTabStates() {
     });
 }
 
+/**
+ * Loads into memory the saved states of tabs not seen yet by this service
+ * worker instance (the dashboard lists every known tab).
+ */
+export async function hydrateTabStatesFromStorage() {
+    const result = await chrome.storage.local.get([STORAGE_KEYS.tabStatesByTabId]);
+    const savedStates = result[STORAGE_KEYS.tabStatesByTabId] || {};
+
+    for (const [rawTabId, rawState] of Object.entries(savedStates)) {
+        const tabId = Number(rawTabId);
+        if (!Number.isFinite(tabId) || tabStates.has(tabId)) {
+            continue;
+        }
+        tabStates.set(tabId, normalizeSettings(rawState, rawState?.tabUrl || ''));
+    }
+}
+
 export async function loadPersistedStates() {
     const result = await chrome.storage.local.get([
         STORAGE_KEYS.tabStatesByTabId,

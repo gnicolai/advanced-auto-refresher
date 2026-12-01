@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Auto Refresh Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css">
+</head>
+
+<body>
+  <div class="app-shell">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow" data-i18n="dashboard.eyebrow">Monitor center</p>
+        <h1 data-i18n="dashboard.title">Dashboard</h1>
+      </div>
+      <div class="header-actions">
+        <div id="languageSelector"></div>
+        <button id="refreshDashboard" class="btn btn-secondary" data-i18n="dashboard.refresh">Refresh</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="stats-grid" aria-label="Dashboard statistics">
+        <div class="stat">
+          <span class="stat-label" data-i18n="dashboard.statsMonitored">Monitored tabs</span>
+          <strong id="statTotal">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label" data-i18n="dashboard.statsActive">Active</span>
+          <strong id="statActive">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label" data-i18n="dashboard.statsPaused">Paused</span>
+          <strong id="statPaused">0</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label" data-i18n="dashboard.statsEvents">Events</span>
+          <strong id="statEvents">0</strong>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2 data-i18n="dashboard.tabsTitle">Monitored tabs</h2>
+            <p data-i18n="dashboard.tabsSubtitle">Control active and saved monitoring states from one place.</p>
+          </div>
+        </div>
+        <div id="tabList" class="tab-list"></div>
+        <div id="emptyTabs" class="empty-state hidden" data-i18n="dashboard.emptyTabs">No monitored tabs yet.</div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div>
+            <h2 data-i18n="dashboard.eventsTitle">Event log</h2>
+            <p data-i18n="dashboard.eventsSubtitle">Latest local events, kept on this browser only.</p>
+          </div>
+          <button id="clearEvents" class="btn btn-danger" data-i18n="dashboard.clearEvents">Clear log</button>
+        </div>
+        <div class="filter-row" id="eventFilters">
+          <button class="filter active" data-filter="all" data-i18n="dashboard.filterAll">All</button>
+          <button class="filter" data-filter="alert" data-i18n="dashboard.filterAlerts">Alerts</button>
+          <button class="filter" data-filter="refresh" data-i18n="dashboard.filterRefresh">Refresh</button>
+          <button class="filter" data-filter="telegram" data-i18n="dashboard.filterTelegram">Telegram</button>
+          <button class="filter" data-filter="error" data-i18n="dashboard.filterErrors">Errors</button>
+          <button class="filter" data-filter="pause" data-i18n="dashboard.filterPauses">Pauses</button>
+        </div>
+        <div id="eventList" class="event-list"></div>
+        <div id="emptyEvents" class="empty-state hidden" data-i18n="dashboard.emptyEvents">No events recorded yet.</div>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden"></div>
+  </div>
+
+  <script type="module" src="dashboard.js"></script>
+</body>
+
+</html>

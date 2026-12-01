@@ -8,6 +8,7 @@ import '../shared/modes.js';
 import { normalizeNumericCandidates, normalizeSettings } from '../shared/settings.js';
 import { clearBadgeCountdown, startBadgeCountdown } from './badge.js';
 import { showLocalizedPageSummary, syncContentScriptState } from './content-bridge.js';
+import { recordEvent } from './event-log.js';
 import { getRuntimeI18nContext } from './i18n.js';
 import { buildAlertSequence, captureMonitoringSnapshot, evaluateMonitoring, getAlertDisplayOptions } from './monitoring.js';
 import { createBrowserNotification, playAlertSequence, sendTelegramNotification } from './notifications.js';
@@ -56,6 +57,7 @@ async function handleRecoveryAlarm(tabId) {
 
     tabStates.set(tabId, recoveredState);
     await saveTabStates();
+    await recordEvent('error', 'refresh_recovered', tabId, recoveredState, { reason: 'recovery-alarm' });
     await scheduleNextRefresh(tabId, recoveredState, { resetAlarm: true });
     await syncContentScriptState(tabId, recoveredState);
 }
@@ -70,6 +72,7 @@ async function handleRefreshAlarm(tabId) {
 
     const tab = await chrome.tabs.get(tabId).catch(() => null);
     if (!tab) {
+        await recordEvent('pause', 'tab_closed', tabId, state);
         tabStates.delete(tabId);
         clearBadgeCountdown(tabId);
         await saveTabStates();
@@ -82,6 +85,7 @@ async function handleRefreshAlarm(tabId) {
     const isBlacklisted = await checkBlacklist(state.tabUrl);
     if (isBlacklisted) {
         console.log('Tab is blacklisted, skipping refresh:', state.tabUrl);
+        await recordEvent('pause', 'refresh_skipped', tabId, state, { reason: 'blacklist' });
         await scheduleNextRefresh(tabId, state, { resetAlarm: true });
         return;
     }
@@ -99,6 +103,7 @@ async function handleRefreshAlarm(tabId) {
     tabStates.set(tabId, nextState);
     startBadgeCountdown(tabId, nextState);
     await saveTabStates();
+    await recordEvent('refresh', 'refresh_started', tabId, nextState);
 
     try {
         await clearRecoveryAlarm(tabId);
@@ -106,6 +111,7 @@ async function handleRefreshAlarm(tabId) {
         await createRecoveryAlarm(tabId, RELOAD_RECOVERY_DELAY_MS);
     } catch (error) {
         console.error('Failed to refresh tab:', error);
+        await recordEvent('error', 'refresh_failed', tabId, nextState, { error: error.message || 'Refresh failed' });
         const recoveredState = normalizeSettings({
             ...nextState,
             pendingRefresh: null
@@ -134,6 +140,7 @@ export async function handleTabUpdated(tabId, changeInfo, tab) {
         tabStates.set(tabId, nextState);
         await saveTabStates();
         await syncContentScriptState(tabId, nextState);
+        await recordEvent('pause', 'url_lock_paused', tabId, nextState, { reason: 'url-changed', url: currentUrl });
         await showLocalizedPageSummary(tabId, 'urlLock_pausedToast', 'Auto-refresh paused because the tab navigated to another page.');
         return;
     }
@@ -149,7 +156,9 @@ export async function handleTabUpdated(tabId, changeInfo, tab) {
             return;
         }
 
-        await resumeTimer(tabId, buildUrlLockResumedState(state, currentUrl));
+        const resumedState = buildUrlLockResumedState(state, currentUrl);
+        await resumeTimer(tabId, resumedState);
+        await recordEvent('refresh', 'url_lock_resumed', tabId, resumedState, { reason: 'url-restored', url: currentUrl });
         await showLocalizedPageSummary(tabId, 'urlLock_resumedToast', 'Auto-refresh resumed after returning to the monitored page.');
         return;
     }
@@ -176,6 +185,7 @@ export async function handleTabRemoved(tabId) {
     clearBadgeCountdown(tabId);
 
     if (tabStates.has(tabId)) {
+        await recordEvent('pause', 'tab_closed', tabId, tabStates.get(tabId));
         tabStates.delete(tabId);
         await saveTabStates();
     }
@@ -220,9 +230,19 @@ async function finalizeRefreshCycle(tabId, state) {
 
     tabStates.set(tabId, nextState);
     await saveTabStates();
+    await recordEvent('refresh', 'refresh_completed', tabId, nextState, {
+        numericValue: nextState.contentWatch?.lastValue,
+        textPreview: nextState.textWatch?.previewText || ''
+    });
 
     try {
         if (evaluation.shouldNotify) {
+            await recordEvent('alert', 'alert_triggered', tabId, nextState, {
+                numericTriggered: evaluation.numericTriggered,
+                textTriggered: evaluation.textTriggered,
+                message: evaluation.notificationMessage,
+                keywords: evaluation.matchedKeywords || []
+            });
             await notifyAlert(tabId, nextState, evaluation, postSnapshot, i18n);
         }
 
@@ -250,10 +270,12 @@ async function finalizeRefreshCycle(tabId, state) {
         }
     } catch (error) {
         console.error('Refresh-cycle post-processing failed:', error);
+        await recordEvent('error', 'post_processing_failed', tabId, nextState, { error: error.message || 'Post-processing failed' });
     } finally {
         if (evaluation.shouldNotify && nextState.stopOnAlert) {
             // "Stop after an alert": keep the page as it is so the change stays visible.
-            await pauseTimer(tabId, { keepState: true, reason: 'alert' });
+            const pausedState = await pauseTimer(tabId, { keepState: true, reason: 'alert' });
+            await recordEvent('pause', 'monitor_paused', tabId, pausedState, { reason: 'stop-on-alert' });
         } else {
             await scheduleNextRefresh(tabId, nextState, { resetAlarm: true });
             await syncContentScriptState(tabId, nextState);
@@ -271,7 +293,7 @@ async function notifyAlert(tabId, state, evaluation, postSnapshot, i18n) {
     }).catch(() => { });
 
     if (evaluation.numericTriggered || evaluation.textTriggered) {
-        await sendTelegramNotification(state.tabUrl, evaluation, state, postSnapshot, i18n);
+        await sendTelegramNotification(state.tabUrl, evaluation, state, postSnapshot, i18n, tabId);
     }
 
     chrome.runtime.sendMessage({

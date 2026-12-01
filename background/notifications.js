@@ -3,6 +3,7 @@
  * and Telegram messages.
  */
 import '../shared/modes.js';
+import { recordEvent } from './event-log.js';
 import { getRuntimeI18nContext } from './i18n.js';
 
 const { getTextSourceLabel } = globalThis.AARModes;
@@ -232,7 +233,7 @@ async function saveTelegramStatus({ success, ...details }) {
     });
 }
 
-export async function sendTelegramNotification(url, evaluation, state, postSnapshot, i18n = null) {
+export async function sendTelegramNotification(url, evaluation, state, postSnapshot, i18n = null, tabId = null) {
     try {
         const result = await chrome.storage.sync.get(['telegramSettings']);
         const settings = result.telegramSettings;
@@ -246,21 +247,20 @@ export async function sendTelegramNotification(url, evaluation, state, postSnaps
         const data = await postTelegramMessage(settings.botToken, settings.chatId, text);
 
         if (!data.ok) {
-            await saveTelegramStatus({
-                success: false,
-                error: data.description || runtimeI18n.t('telegram_statusUnknownError', 'Unknown error')
-            });
+            const error = data.description || runtimeI18n.t('telegram_statusUnknownError', 'Unknown error');
+            await saveTelegramStatus({ success: false, error });
+            await recordEvent('telegram', 'telegram_failed', tabId, state, { error, url });
         } else {
             await saveTelegramStatus({
                 success: true,
                 messageKey: 'telegram_statusSentSuccessfully'
             });
+            await recordEvent('telegram', 'telegram_sent', tabId, state, { url });
         }
     } catch (error) {
         const runtimeI18n = i18n || await getRuntimeI18nContext();
-        await saveTelegramStatus({
-            success: false,
-            error: error.message || runtimeI18n.t('telegram_statusNetworkError', 'Network error')
-        });
+        const message = error.message || runtimeI18n.t('telegram_statusNetworkError', 'Network error');
+        await saveTelegramStatus({ success: false, error: message });
+        await recordEvent('telegram', 'telegram_failed', tabId, state, { error: message, url });
     }
 }

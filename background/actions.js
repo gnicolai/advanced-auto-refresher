@@ -5,6 +5,7 @@ import '../shared/modes.js';
 import { normalizeNumericCandidates, normalizeSettings } from '../shared/settings.js';
 import { clearBadgeCountdown } from './badge.js';
 import { buildContentScriptState, INACTIVE_CONTENT_SCRIPT_STATE, showLocalizedPageSummary, syncContentScriptState } from './content-bridge.js';
+import { recordEvent } from './event-log.js';
 import { clearRefreshAlarm, scheduleNextRefresh } from './scheduler.js';
 import { getTabSettings, saveTabStates, tabStates } from './state.js';
 import { buildActivatedState, pauseTimer, primeMonitoringState, startTimer } from './timers.js';
@@ -20,6 +21,10 @@ export async function toggleRefresh(tabId, tabUrl, settings) {
         const activatedState = buildActivatedState(nextState, tabUrl, nextState.tabUrl, existing.urlLock?.lockedUrl);
         await primeMonitoringState(tabId, activatedState);
         await startTimer(tabId, activatedState);
+        await recordEvent('refresh', 'monitor_started', tabId, activatedState, {
+            interval: activatedState.interval,
+            stochastic: activatedState.stochastic
+        });
     } else {
         const pausedState = await pauseTimer(tabId, { keepState: true });
         const mergedState = normalizeSettings({
@@ -35,6 +40,7 @@ export async function toggleRefresh(tabId, tabUrl, settings) {
         tabStates.set(tabId, mergedState);
         await saveTabStates();
         await syncContentScriptState(tabId, mergedState);
+        await recordEvent('pause', 'monitor_stopped', tabId, mergedState, { reason: 'popup-toggle' });
     }
 
     return { success: true };
@@ -99,6 +105,7 @@ export async function handleUserPageClick(tabId) {
     }
 
     const pausedState = await pauseTimer(tabId, { keepState: true, reason: 'user-click' });
+    await recordEvent('pause', 'monitor_paused', tabId, pausedState, { reason: 'user-click' });
     await showLocalizedPageSummary(tabId, 'clickStop_pausedToast', 'Auto-refresh paused after click.');
     return { success: true, settings: pausedState };
 }
@@ -116,6 +123,7 @@ export async function handleUserPageShortcut(tabId, tabUrl) {
 
     if (state.isActive) {
         const pausedState = await pauseTimer(tabId, { keepState: true, reason: 'user-shortcut' });
+        await recordEvent('pause', 'monitor_paused', tabId, pausedState, { reason: 'user-shortcut' });
         await showLocalizedPageSummary(tabId, 'clickStop_shortcutPausedToast', 'Auto-refresh paused after keyboard shortcut.');
         return { success: true, settings: pausedState };
     }
@@ -127,6 +135,7 @@ export async function handleUserPageShortcut(tabId, tabUrl) {
 
     await primeMonitoringState(tabId, resumedState);
     await startTimer(tabId, resumedState);
+    await recordEvent('refresh', 'monitor_resumed', tabId, resumedState, { reason: 'user-shortcut' });
     await showLocalizedPageSummary(tabId, 'clickStop_shortcutResumedToast', 'Auto-refresh resumed after keyboard shortcut.');
     return { success: true, settings: resumedState };
 }

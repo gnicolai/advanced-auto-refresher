@@ -10,6 +10,8 @@
  *   timers.js         start / pause / resume / restore of tab timers
  *   refresh-cycle.js  alarm -> reload -> evaluate -> alert loop, URL lock
  *   actions.js        popup and content-script requests
+ *   dashboard.js      dashboard page requests
+ *   event-log.js      local event log shown in the dashboard
  *   monitoring.js     snapshots and change evaluation
  *   notifications.js  sounds, desktop notifications, Telegram
  *   url-rules.js      blacklist/whitelist and URL lock matching
@@ -25,6 +27,14 @@ import {
     toggleRefreshFromCommand,
     updateSettings
 } from './actions.js';
+import {
+    clearDashboardEventLog,
+    getDashboardState,
+    openDashboardTab,
+    removeDashboardTabState,
+    stopDashboardTab,
+    toggleDashboardTab
+} from './dashboard.js';
 import {
     handleNotificationClicked,
     handleNotificationClosed,
@@ -96,6 +106,14 @@ const messageHandlers = {
         await playAlertSound(message.soundType || 'siren', message.volume ?? 0.8, { interrupt: true });
         return { success: true };
     },
+
+    // From the dashboard page.
+    GET_DASHBOARD_STATE: () => getDashboardState(),
+    DASHBOARD_OPEN_TAB: (message) => openDashboardTab(message.tabId),
+    DASHBOARD_TOGGLE_TAB: (message) => toggleDashboardTab(message.tabId),
+    DASHBOARD_STOP_TAB: (message) => stopDashboardTab(message.tabId),
+    DASHBOARD_REMOVE_TAB_STATE: (message) => removeDashboardTabState(message.tabId),
+    DASHBOARD_CLEAR_EVENT_LOG: () => clearDashboardEventLog(),
 
     // From the offscreen document.
     AUDIO_ENDED: () => ({ success: true }),
