@@ -530,6 +530,54 @@ Auto Refresh & Page Monitor with Telegram Alerts
 - Offscreen Document per l'audio
 - Content script con highlighting e debug in-page
 
+## Project structure
+
+No build step: the folder is loaded as-is by Chrome.
+
+```text
+manifest.json
+shared/                 code shared by service worker, popup and content script
+  modes.js              text sources, detect modes, shortcut combos (plain script)
+  settings.js           per-tab settings defaults, normalization, legacy migration
+  languages.js          supported languages and _locales loading
+background/             service worker (ES modules)
+  service-worker.js     entry point: Chrome event wiring only
+  state.js              per-tab state registry and persistence
+  scheduler.js          intervals (fixed / stochastic) and alarms
+  timers.js             start / pause / resume / restore after restart
+  refresh-cycle.js      alarm -> reload -> snapshot -> evaluate -> alert, URL lock
+  actions.js            requests from popup and content scripts
+  monitoring.js         snapshots and change evaluation (pure functions)
+  notifications.js      sounds, desktop notifications, Telegram
+  url-rules.js          blacklist / whitelist and URL lock matching
+  badge.js              toolbar countdown
+  i18n.js               runtime translations
+content/                content script (plain scripts sharing one scope, order in manifest.json)
+  common.js, numbers.js, media.js, snapshot.js, page-alerts.js, picker.js, stop-controls.js
+  content-script.js     entry point: message routing
+popup/                  popup UI (ES modules)
+  popup.js              entry point and event wiring
+  settings-view.js      settings <-> form
+  url-lists.js, telegram.js, i18n.js, dom.js
+offscreen/              audio playback (Web Audio)
+_locales/               translations (also used for the in-popup language switch)
+tests/                  unit tests (node --test)
+scripts/check-locales.mjs  locale catalog validation
+tools/icons/            icon generator (dev only)
+```
+
+## Development
+
+Requires Node.js 18+ only for the dev scripts (the extension itself has no dependencies).
+
+```bash
+npm test                 # unit tests
+npm run check:locales    # every locale has the same keys, no broken text
+npm run fix:locales      # rewrite locale files with canonical formatting
+```
+
+Translations live only in `_locales/<lang>/messages.json`: the popup and the service worker read the same files at runtime, so there is no copy to keep in sync.
+
 ## License
 
 MIT

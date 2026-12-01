@@ -82,7 +82,8 @@ function drawIcon(size) {
 }
 
 // Generate icons
-const assetsDir = __dirname;
+// Writes the PNG icons into the extension assets folder.
+const assetsDir = path.join(__dirname, '..', '..', 'assets');
 
 [16, 48, 128].forEach(size => {
     const canvas = drawIcon(size);
