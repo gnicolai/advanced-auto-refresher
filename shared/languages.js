@@ -16,6 +16,7 @@ export const LANGUAGES = {
     pt: { name: 'Português', flag: '\u{1F1F5}\u{1F1F9}', dir: 'ltr', folder: 'pt_BR', locale: 'pt-BR' },
     pl: { name: 'Polski', flag: '\u{1F1F5}\u{1F1F1}', dir: 'ltr', folder: 'pl', locale: 'pl' },
     uk: { name: 'Українська', flag: '\u{1F1FA}\u{1F1E6}', dir: 'ltr', folder: 'uk', locale: 'uk' },
+    hi: { name: 'हिन्दी', flag: '\u{1F1EE}\u{1F1F3}', dir: 'ltr', folder: 'hi', locale: 'hi' },
     ar: { name: 'العربية', flag: '\u{1F1F8}\u{1F1E6}', dir: 'rtl', folder: 'ar', locale: 'ar' }
 };
 
