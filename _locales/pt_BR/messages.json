@@ -336,7 +336,7 @@
     "message": "Qualquer aparecimento, desaparecimento ou mudança de conteúdo"
   },
   "textWatch_alertModeKeywords": {
-    "message": "Keyword state changes"
+    "message": "Mudanças de estado das palavras-chave"
   },
   "textWatch_alertModeChangeOrKeywords": {
     "message": "Mudanca de texto ou palavras-chave"
@@ -372,49 +372,49 @@
     "message": "O texto monitorado mudou apos o refresh."
   },
   "textWatch_keywordsHelp": {
-    "message": "Insert one keyword or phrase per line."
+    "message": "Insira uma palavra-chave ou frase por linha."
   },
   "textWatch_debug": {
-    "message": "Debug: show captured content after each refresh"
+    "message": "Depuração: mostrar o conteúdo capturado após cada recarga"
   },
   "textWatch_debugHelp": {
-    "message": "Shows the captured text or HTML sample on the page so you can verify what is being monitored."
+    "message": "Mostra na página a amostra de texto ou HTML capturada para você verificar o que está sendo monitorado."
   },
   "textWatch_debugTitle": {
-    "message": "Text monitor debug"
+    "message": "Depuração do monitor de texto"
   },
   "textWatch_debugSource": {
-    "message": "Source"
+    "message": "Fonte"
   },
   "textWatch_debugSelector": {
-    "message": "Selector"
+    "message": "Seletor"
   },
   "textWatch_debugMatches": {
-    "message": "Matched keywords"
+    "message": "Palavras-chave encontradas"
   },
   "textWatch_debugPreview": {
-    "message": "Preview"
+    "message": "Prévia"
   },
   "toast_actionNumber": {
-    "message": "Go to number"
+    "message": "Ir para o número"
   },
   "toast_actionText": {
-    "message": "Go to text"
+    "message": "Ir para o texto"
   },
   "toast_actionDebug": {
-    "message": "Open debug"
+    "message": "Abrir depuração"
   },
   "textWatch_debugClose": {
-    "message": "Close"
+    "message": "Fechar"
   },
   "textWatch_debugEmpty": {
-    "message": "No captured content available."
+    "message": "Nenhum conteúdo capturado."
   },
   "textWatch_alertModeKeywordState": {
     "message": "Aparicao ou desaparecimento de palavras-chave"
   },
   "notification_keywordsGone": {
-    "message": "Keywords disappeared:"
+    "message": "Palavras-chave que sumiram:"
   },
   "telegram_testMissingCredentials": {
     "message": "Insira Bot Token e Chat ID"
@@ -592,5 +592,425 @@
   },
   "clickStop_shortcutResumedToast": {
     "message": "Auto-refresh retomado apos o atalho de teclado."
+  },
+  "status_pausedUrl": {
+    "message": "Pausado: outra página"
+  },
+  "timer_every": {
+    "message": "Recarregar a cada"
+  },
+  "timer_seconds": {
+    "message": "segundos"
+  },
+  "timer_nextRefresh": {
+    "message": "Próxima recarga em"
+  },
+  "timer_refreshing": {
+    "message": "Recarregando..."
+  },
+  "command_toggleRefresh": {
+    "message": "Iniciar ou parar a recarga automática na aba atual"
+  },
+  "command_hint": {
+    "message": "Iniciar ou parar em qualquer página:"
+  },
+  "command_change": {
+    "message": "Alterar"
+  },
+  "command_notSet": {
+    "message": "não definido"
+  },
+  "command_startedToast": {
+    "message": "Recarga automática iniciada."
+  },
+  "command_stoppedToast": {
+    "message": "Recarga automática parada."
+  },
+  "section_watchTitle": {
+    "message": "O que monitorar"
+  },
+  "section_watchDesc": {
+    "message": "Escolha o que precisa mudar na página para avisar você. Sem monitores ativos, a página é apenas recarregada."
+  },
+  "section_alertTitle": {
+    "message": "Como avisar você"
+  },
+  "section_alertDesc": {
+    "message": "Som, destaque na página e, se quiser, uma mensagem no Telegram no seu celular."
+  },
+  "section_stopTitle": {
+    "message": "Quando parar"
+  },
+  "section_stopDesc": {
+    "message": "Pausa a recarga sozinha, para não atrapalhar enquanto você usa a página."
+  },
+  "numericWatch_desc": {
+    "message": "Avisa quando um número muda, por exemplo um preço ou o estoque disponível."
+  },
+  "textWatch_desc": {
+    "message": "Avisa quando uma palavra aparece ou desaparece, ou quando parte da página muda."
+  },
+  "stopOnAlert_enable": {
+    "message": "Parar a recarga após um alerta"
+  },
+  "stopOnAlert_help": {
+    "message": "A página fica como está para você ver o que mudou. Pressione Iniciar para retomar."
+  },
+  "backup_title": {
+    "message": "Backup da configuração"
+  },
+  "backup_export": {
+    "message": "Exportar configuração"
+  },
+  "backup_import": {
+    "message": "Importar configuração"
+  },
+  "telegram_messageTitleText": {
+    "message": "Alerta: o texto monitorado mudou!"
+  },
+  "telegram_messageTitleBoth": {
+    "message": "Alerta: o valor e o texto monitorados mudaram!"
+  },
+  "textWatch_sourceAreaMedia": {
+    "message": "Mídia da área (imagens/vídeos)"
+  },
+  "textWatch_alertModeMediaAdded": {
+    "message": "Apenas novas imagens/vídeos adicionados"
+  },
+  "noiseFilter_title": {
+    "message": "Filtro de ruido visual"
+  },
+  "noiseFilter_enable": {
+    "message": "Ocultar elementos com palavras-chave"
+  },
+  "noiseFilter_help": {
+    "message": "Para Amazon Vine, o seletor recomendado ja esta incluido e mira cada card de produto."
+  },
+  "noiseFilter_groupHelp": {
+    "message": "Oculta itens repetidos da pagina quando o texto contem palavras indesejadas."
+  },
+  "noiseFilter_selector": {
+    "message": "Elementos para avaliar"
+  },
+  "noiseFilter_selectorHelp": {
+    "message": "Seletor CSS de cada item repetido a ocultar. Use no container do produto/card, nao no titulo."
+  },
+  "noiseFilter_keywords": {
+    "message": "Palavras / frases para ocultar"
+  },
+  "noiseFilter_placeholder": {
+    "message": "toner\ncartuchos\nfiltros"
+  },
+  "noiseFilter_keywordsHelp": {
+    "message": "Uma palavra ou frase por linha. A correspondencia ignora maiusculas/minusculas e inclui texto oculto/de acessibilidade."
+  },
+  "presets_generalTitle": {
+    "message": "Predefinições gerais"
+  },
+  "presets_keywordTitle": {
+    "message": "Predefinições de palavras-chave"
+  },
+  "presets_telegramTitle": {
+    "message": "Perfis do Telegram"
+  },
+  "presets_namePlaceholder": {
+    "message": "Nome da predefinição"
+  },
+  "presets_save": {
+    "message": "Salvar"
+  },
+  "presets_load": {
+    "message": "Carregar"
+  },
+  "presets_delete": {
+    "message": "Excluir"
+  },
+  "presets_generalHelp": {
+    "message": "Salva timer, modo estocástico, alarmes, pausa e bloqueio de URL."
+  },
+  "presets_keywordHelp": {
+    "message": "Salva a lista atual de palavras a ocultar e seu seletor."
+  },
+  "presets_telegramHelp": {
+    "message": "Salva Bot Token, Chat ID e se o Telegram está ativado."
+  },
+  "presets_emptyKeyword": {
+    "message": "Nenhuma lista de palavras-chave salva"
+  },
+  "presets_emptyTelegram": {
+    "message": "Nenhum perfil do Telegram salvo"
+  },
+  "presets_emptyGeneral": {
+    "message": "Nenhuma predefinição geral salva"
+  },
+  "presets_keywordMissing": {
+    "message": "Adicione pelo menos uma palavra-chave primeiro."
+  },
+  "presets_selectFirst": {
+    "message": "Selecione uma predefinição primeiro."
+  },
+  "presets_saved": {
+    "message": "Predefinição salva."
+  },
+  "presets_loaded": {
+    "message": "Predefinição carregada."
+  },
+  "presets_deleted": {
+    "message": "Predefinição excluída."
+  },
+  "presets_keywordFallback": {
+    "message": "Lista de palavras-chave"
+  },
+  "presets_telegramFallback": {
+    "message": "Perfil do Telegram"
+  },
+  "presets_generalFallback": {
+    "message": "Predefinição geral"
+  },
+  "dashboard_openButton": {
+    "message": "Dashboard"
+  },
+  "dashboard_eyebrow": {
+    "message": "Central de monitoramento"
+  },
+  "dashboard_title": {
+    "message": "Dashboard"
+  },
+  "dashboard_refresh": {
+    "message": "Atualizar"
+  },
+  "dashboard_statsMonitored": {
+    "message": "Abas monitoradas"
+  },
+  "dashboard_statsActive": {
+    "message": "Ativas"
+  },
+  "dashboard_statsPaused": {
+    "message": "Pausadas"
+  },
+  "dashboard_statsEvents": {
+    "message": "Eventos"
+  },
+  "dashboard_tabsTitle": {
+    "message": "Abas monitoradas"
+  },
+  "dashboard_tabsSubtitle": {
+    "message": "Controle monitoramentos ativos e estados salvos em um só lugar."
+  },
+  "dashboard_eventsTitle": {
+    "message": "Registro de eventos"
+  },
+  "dashboard_eventsSubtitle": {
+    "message": "Últimos eventos locais, mantidos apenas neste navegador."
+  },
+  "dashboard_clearEvents": {
+    "message": "Limpar log"
+  },
+  "dashboard_filterAll": {
+    "message": "Todos"
+  },
+  "dashboard_filterAlerts": {
+    "message": "Alertas"
+  },
+  "dashboard_filterRefresh": {
+    "message": "Refresh"
+  },
+  "dashboard_filterTelegram": {
+    "message": "Telegram"
+  },
+  "dashboard_filterErrors": {
+    "message": "Erros"
+  },
+  "dashboard_filterPauses": {
+    "message": "Pausas"
+  },
+  "dashboard_emptyTabs": {
+    "message": "Nenhuma aba monitorada ainda."
+  },
+  "dashboard_emptyEvents": {
+    "message": "Nenhum evento registrado."
+  },
+  "dashboard_errorLoad": {
+    "message": "Não foi possível carregar a dashboard"
+  },
+  "dashboard_untitledTab": {
+    "message": "Aba sem título"
+  },
+  "dashboard_noUrl": {
+    "message": "URL indisponível"
+  },
+  "dashboard_closedTab": {
+    "message": "Fechada"
+  },
+  "dashboard_monitoringLabel": {
+    "message": "Monitoramento"
+  },
+  "dashboard_nextRefresh": {
+    "message": "Próximo"
+  },
+  "dashboard_pendingRefresh": {
+    "message": "Atualizando..."
+  },
+  "dashboard_monitoring_number": {
+    "message": "Número"
+  },
+  "dashboard_monitoring_media": {
+    "message": "Mídia"
+  },
+  "dashboard_monitoring_text": {
+    "message": "Texto"
+  },
+  "dashboard_monitoring_noise": {
+    "message": "Filtro de ruído"
+  },
+  "dashboard_monitoring_none": {
+    "message": "Nenhum"
+  },
+  "dashboard_actionOpen": {
+    "message": "Abrir"
+  },
+  "dashboard_actionPause": {
+    "message": "Pausar"
+  },
+  "dashboard_actionResume": {
+    "message": "Retomar"
+  },
+  "dashboard_actionStop": {
+    "message": "Stop"
+  },
+  "dashboard_actionRemove": {
+    "message": "Remover"
+  },
+  "dashboard_statusRefreshing": {
+    "message": "Atualizando"
+  },
+  "dashboard_statusActive": {
+    "message": "Ativa"
+  },
+  "dashboard_statusUrlLocked": {
+    "message": "Bloqueio de URL"
+  },
+  "dashboard_statusPaused": {
+    "message": "Pausada"
+  },
+  "dashboard_lastNumber": {
+    "message": "Número"
+  },
+  "dashboard_lastText": {
+    "message": "Texto"
+  },
+  "dashboard_noiseFilter": {
+    "message": "Filtro de ruído"
+  },
+  "dashboard_lastValue": {
+    "message": "Último valor"
+  },
+  "dashboard_unknownTab": {
+    "message": "Aba desconhecida"
+  },
+  "dashboard_category_refresh": {
+    "message": "Refresh"
+  },
+  "dashboard_category_pause": {
+    "message": "Pausa"
+  },
+  "dashboard_category_alert": {
+    "message": "Alerta"
+  },
+  "dashboard_category_telegram": {
+    "message": "Telegram"
+  },
+  "dashboard_category_error": {
+    "message": "Erro"
+  },
+  "dashboard_category_info": {
+    "message": "Info"
+  },
+  "dashboard_event_monitor_started": {
+    "message": "Monitoramento iniciado"
+  },
+  "dashboard_event_monitor_stopped": {
+    "message": "Monitoramento parado"
+  },
+  "dashboard_event_monitor_paused": {
+    "message": "Monitoramento pausado"
+  },
+  "dashboard_event_monitor_resumed": {
+    "message": "Monitoramento retomado"
+  },
+  "dashboard_event_refresh_recovered": {
+    "message": "Refresh recuperado"
+  },
+  "dashboard_event_tab_closed": {
+    "message": "Aba fechada"
+  },
+  "dashboard_event_refresh_skipped": {
+    "message": "Refresh ignorado"
+  },
+  "dashboard_event_refresh_started": {
+    "message": "Refresh iniciado"
+  },
+  "dashboard_event_refresh_failed": {
+    "message": "Refresh falhou"
+  },
+  "dashboard_event_url_lock_paused": {
+    "message": "Pausado pelo bloqueio de URL"
+  },
+  "dashboard_event_url_lock_resumed": {
+    "message": "Retomado após bloqueio de URL"
+  },
+  "dashboard_event_refresh_completed": {
+    "message": "Refresh concluído"
+  },
+  "dashboard_event_alert_triggered": {
+    "message": "Alerta acionado"
+  },
+  "dashboard_event_post_processing_failed": {
+    "message": "Pós-processamento falhou"
+  },
+  "dashboard_event_snapshot_failed": {
+    "message": "Snapshot falhou"
+  },
+  "dashboard_event_telegram_skipped": {
+    "message": "Telegram ignorado"
+  },
+  "dashboard_event_telegram_failed": {
+    "message": "Telegram falhou"
+  },
+  "dashboard_event_telegram_sent": {
+    "message": "Telegram enviado"
+  },
+  "dashboard_event_tab_state_removed": {
+    "message": "Estado salvo removido"
+  },
+  "dashboard_openHelp": {
+    "message": "Abre a dashboard completa para gerenciar abas monitoradas e ver o registro de eventos."
+  },
+  "backup_help": {
+    "message": "Exporta ou importa presets, listas de URL, credenciais do Telegram, idioma e configurações gerais. Estados temporários de abas e registro de eventos não são incluídos."
+  },
+  "backup_description": {
+    "message": "Cria um backup JSON portátil da configuração da extensão. As credenciais do Telegram são incluídas se estiverem salvas."
+  },
+  "backup_exportSuccess": {
+    "message": "Configuração exportada."
+  },
+  "backup_exportError": {
+    "message": "Falha ao exportar"
+  },
+  "backup_importSuccess": {
+    "message": "Configuração importada."
+  },
+  "backup_importError": {
+    "message": "Falha ao importar"
+  },
+  "backup_confirmImport": {
+    "message": "Importar esta configuração? Presets, listas de URL, configurações do Telegram, idioma e configurações gerais atuais serão substituídos."
+  },
+  "backup_importCancelled": {
+    "message": "Importação cancelada."
+  },
+  "backup_invalidFile": {
+    "message": "Arquivo de backup inválido."
   }
 }

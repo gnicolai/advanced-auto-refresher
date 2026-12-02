@@ -1,0 +1,10 @@
+{
+  "name": "advanced-auto-refresher",
+  "private": true,
+  "description": "Development scripts for the Auto Refresh & Page Monitor Chrome extension (no build step).",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "check:locales": "node scripts/check-locales.mjs",
+    "fix:locales": "node scripts/check-locales.mjs --fix"
+  }
+}

@@ -9,9 +9,9 @@
 </p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/version-1.1.0-blue.svg" alt="Version">
+<img src="https://img.shields.io/badge/version-1.6.0-blue.svg" alt="Version">
   <img src="https://img.shields.io/badge/manifest-v3-green.svg" alt="Manifest V3">
-  <img src="https://img.shields.io/badge/languages-9-orange.svg" alt="Languages">
+  <img src="https://img.shields.io/badge/languages-10-orange.svg" alt="Languages">
   <img src="https://img.shields.io/badge/license-MIT-purple.svg" alt="License">
 </p>
 
@@ -86,6 +86,24 @@ Pick a target -> refresh on schedule -> detect a change -> highlight it -> alert
 - Keywords and phrases are entered one per line
 - Separate sound and volume for text alerts when using split alert mode
 
+#### Visual noise filter
+
+- Hide repeated product/card elements when their text contains unwanted keywords
+- Built-in Amazon Vine-friendly selector for product tiles
+- Also works with common search result cards, product cards, and articles
+- Matches visible text plus hidden/accessibility labels such as image alt text
+
+#### Presets
+
+- Save and reload visual-noise keyword lists
+- Save and reload Telegram Bot Token / Chat ID profiles
+- Save and reload general timer, alert, pause, and URL-lock settings
+
+#### Dashboard
+
+- One page with every monitored tab: status, next refresh, last value, and open / pause / stop / remove actions
+- Local event log (refreshes, alerts, Telegram messages, pauses, errors) with filters, kept on this browser only
+
 #### Alert routing
 
 - Shared alert mode: one common sound for all triggers
@@ -120,6 +138,13 @@ Pick a target -> refresh on schedule -> detect a change -> highlight it -> alert
 - Optional keyboard shortcut to pause or resume refresh on the monitored page
 - Shortcut ignores typing inside inputs, selects, textareas, and editors
 - Useful for time-sensitive interactions where refresh should pause immediately
+- Optional "Stop refreshing after an alert": the page stays as it is so the change remains visible
+- Global shortcut (default `Alt+Shift+R`, editable in `chrome://extensions/shortcuts`) to start or stop the current tab from any page
+
+#### Backup
+
+- Export to a JSON file the language, URL lists, Telegram settings (credentials included), presets and the current tab settings, and import them back
+- Runtime tab states and the event log are not included
 
 #### Scope control
 
@@ -140,6 +165,7 @@ Built-in UI language switching:
 - Polish
 - Ukrainian
 - Arabic
+- Hindi
 
 ### Quick vibe check
 
@@ -193,6 +219,12 @@ Built-in UI language switching:
 3. Choose the text detection mode.
 4. Enter keywords or phrases one per line if needed.
 5. Optionally enable debug to show captured content on the page after refresh.
+
+#### Visual noise filter
+
+1. Enable `Visual noise filter` in step 1 of the popup.
+2. Add one unwanted keyword or phrase per line, for example `toner`, `cartucce`, or `filtri`.
+3. Keep the default selector for Amazon Vine, or enter a CSS selector for each repeated card/item.
 
 #### Pause / resume controls
 
@@ -335,6 +367,24 @@ Scegli il target -> fai refresh -> rileva il cambio -> evidenzialo -> avvisa -> 
 - Parole chiave e frasi da inserire una per riga
 - Suono e volume separati per il monitor testuale quando usi gli allarmi separati
 
+#### Filtro disturbo visivo
+
+- Nasconde elementi prodotto/card ripetuti quando il testo contiene parole indesiderate
+- Include un selettore gia pronto per le card prodotto di Amazon Vine
+- Funziona anche con risultati di ricerca, product card comuni e articoli
+- Cerca nel testo visibile e nei label nascosti/accessibili, incluso il testo alt delle immagini
+
+#### Preset
+
+- Salva e ricarica liste keyword per il filtro disturbo visivo
+- Salva e ricarica profili Telegram con Bot Token / Chat ID
+- Salva e ricarica impostazioni generali per timer, allarmi, pausa e blocco URL
+
+#### Dashboard
+
+- Una pagina con tutte le schede monitorate: stato, prossimo refresh, ultimo valore e azioni apri / pausa / ferma / rimuovi
+- Registro eventi locale (refresh, avvisi, messaggi Telegram, pause, errori) con filtri, salvato solo in questo browser
+
 #### Routing allarmi
 
 - Modalita condivisa: un solo suono comune
@@ -369,6 +419,13 @@ Scegli il target -> fai refresh -> rileva il cambio -> evidenzialo -> avvisa -> 
 - Opzione con scorciatoia da tastiera per mettere in pausa o riavviare il refresh nella pagina monitorata
 - La scorciatoia ignora la digitazione dentro input, select, textarea ed editor
 - Utile quando devi interagire velocemente senza rischiare un refresh immediato
+- Opzione `Ferma il refresh dopo un avviso`: la pagina resta com'è e la modifica rimane visibile
+- Scorciatoia globale (predefinita `Alt+Shift+R`, modificabile in `chrome://extensions/shortcuts`) per avviare o fermare la scheda corrente da qualsiasi pagina
+
+#### Backup
+
+- Esporta in un file JSON lingua, liste URL, impostazioni Telegram (credenziali incluse), preset e impostazioni della scheda corrente, e reimportali
+- Lo stato runtime delle schede e il registro eventi non sono inclusi
 
 #### Controllo scope
 
@@ -440,6 +497,12 @@ Scegli il target -> fai refresh -> rileva il cambio -> evidenzialo -> avvisa -> 
 3. Scegli la modalita monitor testo.
 4. Inserisci parole chiave o frasi una per riga se ti servono.
 5. Se vuoi, abilita il debug per vedere in pagina il contenuto catturato dopo il refresh.
+
+#### Filtro disturbo visivo
+
+1. Attiva `Filtro disturbo visivo` nel passo 1 del popup.
+2. Aggiungi una parola o frase indesiderata per riga, per esempio `toner`, `cartucce` o `filtri`.
+3. Su Amazon Vine lascia il selettore predefinito, oppure inserisci il CSS selector di ogni card/item ripetuto.
 
 #### Pausa / ripresa
 
@@ -529,6 +592,54 @@ Auto Refresh & Page Monitor with Telegram Alerts
 - Chrome Alarms API
 - Offscreen Document per l'audio
 - Content script con highlighting e debug in-page
+
+## Project structure
+
+No build step: the folder is loaded as-is by Chrome.
+
+```text
+manifest.json
+shared/                 code shared by service worker, popup and content script
+  modes.js              text sources, detect modes, shortcut combos (plain script)
+  settings.js           per-tab settings defaults, normalization, legacy migration
+  languages.js          supported languages and _locales loading
+background/             service worker (ES modules)
+  service-worker.js     entry point: Chrome event wiring only
+  state.js              per-tab state registry and persistence
+  scheduler.js          intervals (fixed / stochastic) and alarms
+  timers.js             start / pause / resume / restore after restart
+  refresh-cycle.js      alarm -> reload -> snapshot -> evaluate -> alert, URL lock
+  actions.js            requests from popup and content scripts
+  monitoring.js         snapshots and change evaluation (pure functions)
+  notifications.js      sounds, desktop notifications, Telegram
+  url-rules.js          blacklist / whitelist and URL lock matching
+  badge.js              toolbar countdown
+  i18n.js               runtime translations
+content/                content script (plain scripts sharing one scope, order in manifest.json)
+  common.js, numbers.js, media.js, snapshot.js, page-alerts.js, picker.js, stop-controls.js
+  content-script.js     entry point: message routing
+popup/                  popup UI (ES modules)
+  popup.js              entry point and event wiring
+  settings-view.js      settings <-> form
+  url-lists.js, telegram.js, i18n.js, dom.js
+offscreen/              audio playback (Web Audio)
+_locales/               translations (also used for the in-popup language switch)
+tests/                  unit tests (node --test)
+scripts/check-locales.mjs  locale catalog validation
+tools/icons/            icon generator (dev only)
+```
+
+## Development
+
+Requires Node.js 18+ only for the dev scripts (the extension itself has no dependencies).
+
+```bash
+npm test                 # unit tests
+npm run check:locales    # every locale has the same keys, no broken text
+npm run fix:locales      # rewrite locale files with canonical formatting
+```
+
+Translations live only in `_locales/<lang>/messages.json`: the popup and the service worker read the same files at runtime, so there is no copy to keep in sync.
 
 ## License
 

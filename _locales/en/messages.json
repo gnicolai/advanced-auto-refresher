@@ -592,5 +592,425 @@
   },
   "clickStop_shortcutResumedToast": {
     "message": "Auto-refresh resumed after keyboard shortcut."
+  },
+  "status_pausedUrl": {
+    "message": "Paused: different page"
+  },
+  "timer_every": {
+    "message": "Refresh every"
+  },
+  "timer_seconds": {
+    "message": "seconds"
+  },
+  "timer_nextRefresh": {
+    "message": "Next refresh in"
+  },
+  "timer_refreshing": {
+    "message": "Refreshing..."
+  },
+  "command_toggleRefresh": {
+    "message": "Start or stop auto-refresh on the current tab"
+  },
+  "command_hint": {
+    "message": "Start or stop from any page:"
+  },
+  "command_change": {
+    "message": "Change"
+  },
+  "command_notSet": {
+    "message": "not set"
+  },
+  "command_startedToast": {
+    "message": "Auto-refresh started."
+  },
+  "command_stoppedToast": {
+    "message": "Auto-refresh stopped."
+  },
+  "section_watchTitle": {
+    "message": "What to watch"
+  },
+  "section_watchDesc": {
+    "message": "Choose what has to change on the page to alert you. With no monitor on, the page is only refreshed."
+  },
+  "section_alertTitle": {
+    "message": "How to alert you"
+  },
+  "section_alertDesc": {
+    "message": "Sound, on-page highlight and, if you want, a Telegram message on your phone."
+  },
+  "section_stopTitle": {
+    "message": "When to stop"
+  },
+  "section_stopDesc": {
+    "message": "Pause the refresh by itself, so it never gets in the way while you use the page."
+  },
+  "numericWatch_desc": {
+    "message": "Alerts you when a number changes, for example a price or the available stock."
+  },
+  "textWatch_desc": {
+    "message": "Alerts you when a word appears or disappears, or when part of the page changes."
+  },
+  "stopOnAlert_enable": {
+    "message": "Stop refreshing after an alert"
+  },
+  "stopOnAlert_help": {
+    "message": "The page stays as it is so you can see what changed. Press Start to resume."
+  },
+  "backup_title": {
+    "message": "Configuration backup"
+  },
+  "backup_export": {
+    "message": "Export configuration"
+  },
+  "backup_import": {
+    "message": "Import configuration"
+  },
+  "telegram_messageTitleText": {
+    "message": "Alert: monitored text changed!"
+  },
+  "telegram_messageTitleBoth": {
+    "message": "Alert: monitored value and text changed!"
+  },
+  "textWatch_sourceAreaMedia": {
+    "message": "Area media (images/videos)"
+  },
+  "textWatch_alertModeMediaAdded": {
+    "message": "Only new images/videos added"
+  },
+  "noiseFilter_title": {
+    "message": "Visual noise filter"
+  },
+  "noiseFilter_enable": {
+    "message": "Hide elements containing keywords"
+  },
+  "noiseFilter_help": {
+    "message": "For Amazon Vine, the recommended selector is already included and targets each product tile."
+  },
+  "noiseFilter_groupHelp": {
+    "message": "Hide repeated page items when their text contains unwanted keywords."
+  },
+  "noiseFilter_selector": {
+    "message": "Elements to evaluate"
+  },
+  "noiseFilter_selectorHelp": {
+    "message": "CSS selector for each repeated item to hide. Keep it on the product/card container, not on the title."
+  },
+  "noiseFilter_keywords": {
+    "message": "Hide keywords / phrases"
+  },
+  "noiseFilter_placeholder": {
+    "message": "toner\ncartridges\nfilters"
+  },
+  "noiseFilter_keywordsHelp": {
+    "message": "One keyword or phrase per line. Matching is case-insensitive and hidden/accessibility text is included."
+  },
+  "presets_generalTitle": {
+    "message": "General presets"
+  },
+  "presets_keywordTitle": {
+    "message": "Keyword list presets"
+  },
+  "presets_telegramTitle": {
+    "message": "Telegram profiles"
+  },
+  "presets_namePlaceholder": {
+    "message": "Preset name"
+  },
+  "presets_save": {
+    "message": "Save"
+  },
+  "presets_load": {
+    "message": "Load"
+  },
+  "presets_delete": {
+    "message": "Delete"
+  },
+  "presets_generalHelp": {
+    "message": "Save timer, stochastic, alarm, pause, and URL lock settings."
+  },
+  "presets_keywordHelp": {
+    "message": "Saves the current hidden-keyword list and its element selector."
+  },
+  "presets_telegramHelp": {
+    "message": "Saves Bot Token, Chat ID, and whether Telegram is enabled."
+  },
+  "presets_emptyKeyword": {
+    "message": "No keyword lists saved"
+  },
+  "presets_emptyTelegram": {
+    "message": "No Telegram profiles saved"
+  },
+  "presets_emptyGeneral": {
+    "message": "No general presets saved"
+  },
+  "presets_keywordMissing": {
+    "message": "Add at least one keyword first."
+  },
+  "presets_selectFirst": {
+    "message": "Select a preset first."
+  },
+  "presets_saved": {
+    "message": "Preset saved."
+  },
+  "presets_loaded": {
+    "message": "Preset loaded."
+  },
+  "presets_deleted": {
+    "message": "Preset deleted."
+  },
+  "presets_keywordFallback": {
+    "message": "Keyword list"
+  },
+  "presets_telegramFallback": {
+    "message": "Telegram profile"
+  },
+  "presets_generalFallback": {
+    "message": "General preset"
+  },
+  "dashboard_openButton": {
+    "message": "Dashboard"
+  },
+  "dashboard_eyebrow": {
+    "message": "Monitor center"
+  },
+  "dashboard_title": {
+    "message": "Dashboard"
+  },
+  "dashboard_refresh": {
+    "message": "Refresh"
+  },
+  "dashboard_statsMonitored": {
+    "message": "Monitored tabs"
+  },
+  "dashboard_statsActive": {
+    "message": "Active"
+  },
+  "dashboard_statsPaused": {
+    "message": "Paused"
+  },
+  "dashboard_statsEvents": {
+    "message": "Events"
+  },
+  "dashboard_tabsTitle": {
+    "message": "Monitored tabs"
+  },
+  "dashboard_tabsSubtitle": {
+    "message": "Control active and saved monitoring states from one place."
+  },
+  "dashboard_eventsTitle": {
+    "message": "Event log"
+  },
+  "dashboard_eventsSubtitle": {
+    "message": "Latest local events, kept on this browser only."
+  },
+  "dashboard_clearEvents": {
+    "message": "Clear log"
+  },
+  "dashboard_filterAll": {
+    "message": "All"
+  },
+  "dashboard_filterAlerts": {
+    "message": "Alerts"
+  },
+  "dashboard_filterRefresh": {
+    "message": "Refresh"
+  },
+  "dashboard_filterTelegram": {
+    "message": "Telegram"
+  },
+  "dashboard_filterErrors": {
+    "message": "Errors"
+  },
+  "dashboard_filterPauses": {
+    "message": "Pauses"
+  },
+  "dashboard_emptyTabs": {
+    "message": "No monitored tabs yet."
+  },
+  "dashboard_emptyEvents": {
+    "message": "No events recorded yet."
+  },
+  "dashboard_errorLoad": {
+    "message": "Could not load dashboard"
+  },
+  "dashboard_untitledTab": {
+    "message": "Untitled tab"
+  },
+  "dashboard_noUrl": {
+    "message": "No URL available"
+  },
+  "dashboard_closedTab": {
+    "message": "Closed"
+  },
+  "dashboard_monitoringLabel": {
+    "message": "Monitoring"
+  },
+  "dashboard_nextRefresh": {
+    "message": "Next"
+  },
+  "dashboard_pendingRefresh": {
+    "message": "Refreshing..."
+  },
+  "dashboard_monitoring_number": {
+    "message": "Number"
+  },
+  "dashboard_monitoring_media": {
+    "message": "Media"
+  },
+  "dashboard_monitoring_text": {
+    "message": "Text"
+  },
+  "dashboard_monitoring_noise": {
+    "message": "Noise filter"
+  },
+  "dashboard_monitoring_none": {
+    "message": "None"
+  },
+  "dashboard_actionOpen": {
+    "message": "Open"
+  },
+  "dashboard_actionPause": {
+    "message": "Pause"
+  },
+  "dashboard_actionResume": {
+    "message": "Resume"
+  },
+  "dashboard_actionStop": {
+    "message": "Stop"
+  },
+  "dashboard_actionRemove": {
+    "message": "Remove"
+  },
+  "dashboard_statusRefreshing": {
+    "message": "Refreshing"
+  },
+  "dashboard_statusActive": {
+    "message": "Active"
+  },
+  "dashboard_statusUrlLocked": {
+    "message": "URL lock"
+  },
+  "dashboard_statusPaused": {
+    "message": "Paused"
+  },
+  "dashboard_lastNumber": {
+    "message": "Number"
+  },
+  "dashboard_lastText": {
+    "message": "Text"
+  },
+  "dashboard_noiseFilter": {
+    "message": "Noise filter"
+  },
+  "dashboard_lastValue": {
+    "message": "Last value"
+  },
+  "dashboard_unknownTab": {
+    "message": "Unknown tab"
+  },
+  "dashboard_category_refresh": {
+    "message": "Refresh"
+  },
+  "dashboard_category_pause": {
+    "message": "Pause"
+  },
+  "dashboard_category_alert": {
+    "message": "Alert"
+  },
+  "dashboard_category_telegram": {
+    "message": "Telegram"
+  },
+  "dashboard_category_error": {
+    "message": "Error"
+  },
+  "dashboard_category_info": {
+    "message": "Info"
+  },
+  "dashboard_event_monitor_started": {
+    "message": "Monitoring started"
+  },
+  "dashboard_event_monitor_stopped": {
+    "message": "Monitoring stopped"
+  },
+  "dashboard_event_monitor_paused": {
+    "message": "Monitoring paused"
+  },
+  "dashboard_event_monitor_resumed": {
+    "message": "Monitoring resumed"
+  },
+  "dashboard_event_refresh_recovered": {
+    "message": "Refresh recovered"
+  },
+  "dashboard_event_tab_closed": {
+    "message": "Tab closed"
+  },
+  "dashboard_event_refresh_skipped": {
+    "message": "Refresh skipped"
+  },
+  "dashboard_event_refresh_started": {
+    "message": "Refresh started"
+  },
+  "dashboard_event_refresh_failed": {
+    "message": "Refresh failed"
+  },
+  "dashboard_event_url_lock_paused": {
+    "message": "Paused by URL lock"
+  },
+  "dashboard_event_url_lock_resumed": {
+    "message": "Resumed after URL lock"
+  },
+  "dashboard_event_refresh_completed": {
+    "message": "Refresh completed"
+  },
+  "dashboard_event_alert_triggered": {
+    "message": "Alert triggered"
+  },
+  "dashboard_event_post_processing_failed": {
+    "message": "Post-processing failed"
+  },
+  "dashboard_event_snapshot_failed": {
+    "message": "Snapshot failed"
+  },
+  "dashboard_event_telegram_skipped": {
+    "message": "Telegram skipped"
+  },
+  "dashboard_event_telegram_failed": {
+    "message": "Telegram failed"
+  },
+  "dashboard_event_telegram_sent": {
+    "message": "Telegram sent"
+  },
+  "dashboard_event_tab_state_removed": {
+    "message": "Saved state removed"
+  },
+  "dashboard_openHelp": {
+    "message": "Open the full dashboard to manage monitored tabs and view the event log."
+  },
+  "backup_help": {
+    "message": "Export or import presets, URL lists, Telegram credentials, language, and general settings. Runtime tab states and event logs are not included."
+  },
+  "backup_description": {
+    "message": "Create a portable JSON backup of your extension configuration. Telegram credentials are included if saved."
+  },
+  "backup_exportSuccess": {
+    "message": "Configuration exported."
+  },
+  "backup_exportError": {
+    "message": "Export failed"
+  },
+  "backup_importSuccess": {
+    "message": "Configuration imported."
+  },
+  "backup_importError": {
+    "message": "Import failed"
+  },
+  "backup_confirmImport": {
+    "message": "Import this configuration? Current presets, URL lists, Telegram settings, language, and general settings will be overwritten."
+  },
+  "backup_importCancelled": {
+    "message": "Import cancelled."
+  },
+  "backup_invalidFile": {
+    "message": "Invalid backup file."
   }
 }

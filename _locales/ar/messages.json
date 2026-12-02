@@ -1,123 +1,123 @@
 {
   "appDesc": {
-    "message": "Auto-refresh tabs with stochastic timing and content change detection"
+    "message": "تحديث تلقائي لعلامات التبويب بتوقيت عشوائي واكتشاف تغييرات المحتوى"
   },
   "appName": {
     "message": "Auto Refresh & Page Monitor with Telegram Alerts"
   },
   "status_active": {
-    "message": "Active"
+    "message": "نشط"
   },
   "status_inactive": {
-    "message": "Inactive"
+    "message": "غير نشط"
   },
   "timer_title": {
-    "message": "Auto-Refresh Timer"
+    "message": "مؤقت التحديث التلقائي"
   },
   "timer_interval": {
-    "message": "Interval (seconds)"
+    "message": "الفاصل الزمني (ثوانٍ)"
   },
   "timer_start": {
-    "message": "Start"
+    "message": "تشغيل"
   },
   "timer_stop": {
-    "message": "Stop"
+    "message": "إيقاف"
   },
   "stochastic_mode": {
-    "message": "Stochastic mode"
+    "message": "الوضع العشوائي"
   },
   "stochastic_tooltip": {
-    "message": "Randomly varies refresh time to avoid detectable patterns"
+    "message": "يغيّر وقت التحديث عشوائيًا لتجنّب الأنماط القابلة للاكتشاف"
   },
   "stochastic_minLimit": {
-    "message": "Minimum limit (seconds)"
+    "message": "الحد الأدنى (ثوانٍ)"
   },
   "stochastic_distribution": {
-    "message": "Distribution"
+    "message": "التوزيع"
   },
   "stochastic_uniform": {
-    "message": "Uniform"
+    "message": "منتظم"
   },
   "stochastic_uniformTooltip": {
-    "message": "Random time between min and (2×target−min)"
+    "message": "وقت عشوائي بين الحد الأدنى و(2×الهدف−الحد الأدنى)"
   },
   "stochastic_gaussian": {
-    "message": "Gaussian"
+    "message": "غاوسي"
   },
   "stochastic_gaussianTooltip": {
-    "message": "Time centered on target with natural variation"
+    "message": "وقت متمركز حول الهدف مع تفاوت طبيعي"
   },
   "contentWatch_title": {
-    "message": "Change Detection"
+    "message": "اكتشاف التغييرات"
   },
   "contentWatch_enable": {
-    "message": "Monitor content"
+    "message": "مراقبة المحتوى"
   },
   "contentWatch_method": {
-    "message": "Selection method"
+    "message": "طريقة التحديد"
   },
   "contentWatch_select": {
-    "message": "Select"
+    "message": "تحديد"
   },
   "contentWatch_advanced": {
-    "message": "Advanced"
+    "message": "متقدم"
   },
   "contentWatch_pickElement": {
-    "message": "Click to select element"
+    "message": "انقر لتحديد عنصر"
   },
   "contentWatch_cssSelector": {
-    "message": "CSS Selector"
+    "message": "محدد CSS"
   },
   "contentWatch_testSelector": {
-    "message": "Test Selector"
+    "message": "اختبار المحدد"
   },
   "contentWatch_selectedElement": {
-    "message": "Selected element:"
+    "message": "العنصر المحدد:"
   },
   "contentWatch_none": {
-    "message": "None"
+    "message": "لا شيء"
   },
   "contentWatch_currentValue": {
-    "message": "Current value:"
+    "message": "القيمة الحالية:"
   },
   "contentWatch_error": {
-    "message": "Error"
+    "message": "خطأ"
   },
   "contentWatch_alertMode": {
-    "message": "Alert mode"
+    "message": "وضع التنبيه"
   },
   "contentWatch_alertModeIncrease": {
-    "message": "📈 Increase"
+    "message": "📈 زيادة"
   },
   "contentWatch_alertModeDecrease": {
-    "message": "📉 Decrease"
+    "message": "📉 نقصان"
   },
   "contentWatch_alertModeAny": {
-    "message": "🔄 Any change"
+    "message": "🔄 أي تغيير"
   },
   "contentWatch_alertModeAbove": {
-    "message": "⬆️ Above threshold"
+    "message": "⬆️ أعلى من الحد"
   },
   "contentWatch_alertModeBelow": {
-    "message": "⬇️ Below threshold"
+    "message": "⬇️ أقل من الحد"
   },
   "contentWatch_thresholdValue": {
-    "message": "Threshold value"
+    "message": "قيمة الحد"
   },
   "lists_title": {
-    "message": "Blacklist / Whitelist"
+    "message": "القائمة السوداء / البيضاء"
   },
   "lists_blacklist": {
-    "message": "Blacklist"
+    "message": "القائمة السوداء"
   },
   "lists_whitelist": {
-    "message": "Whitelist"
+    "message": "القائمة البيضاء"
   },
   "lists_blacklistDesc": {
-    "message": "🚫 Refresh will be skipped on these URLs (e.g. checkout, login)"
+    "message": "🚫 سيتم تخطي التحديث في هذه الروابط (مثل checkout و login)"
   },
   "lists_whitelistDesc": {
-    "message": "✅ These URLs override the blacklist (has priority)"
+    "message": "✅ هذه الروابط لها أولوية على القائمة السوداء"
   },
   "lists_blacklistPlaceholder": {
     "message": "*checkout*"
@@ -126,457 +126,457 @@
     "message": "*deals*"
   },
   "telegram_title": {
-    "message": "Telegram Notifications"
+    "message": "إشعارات تيليجرام"
   },
   "telegram_howtoTitle": {
-    "message": "📖 How to setup Telegram bot"
+    "message": "📖 كيفية إعداد بوت تيليجرام"
   },
   "telegram_howtoStep1": {
-    "message": "Open Telegram and search for <strong>@BotFather</strong>"
+    "message": "افتح تيليجرام وابحث عن <strong>@BotFather</strong>"
   },
   "telegram_howtoStep2": {
-    "message": "Send <code>/newbot</code> and follow the instructions"
+    "message": "أرسل <code>/newbot</code> واتبع التعليمات"
   },
   "telegram_howtoStep3": {
-    "message": "Copy the <strong>Token</strong> you receive"
+    "message": "انسخ <strong>الرمز</strong> الذي تتلقاه"
   },
   "telegram_howtoStep4": {
-    "message": "Search for <strong>@userinfobot</strong> and send a message"
+    "message": "ابحث عن <strong>@userinfobot</strong> وأرسل رسالة"
   },
   "telegram_howtoStep5": {
-    "message": "Copy your numeric <strong>Chat ID</strong>"
+    "message": "انسخ <strong>Chat ID</strong> الرقمي الخاص بك"
   },
   "telegram_howtoStep6": {
-    "message": "Paste both below and press \"Test\""
+    "message": "الصق القيمتين أدناه واضغط «اختبار»"
   },
   "telegram_botToken": {
-    "message": "Bot Token"
+    "message": "رمز البوت"
   },
   "telegram_botTokenPlaceholder": {
     "message": "123456789:ABCdefGHIjklMNOpqrsTUVwxyz"
   },
   "telegram_chatId": {
-    "message": "Chat ID"
+    "message": "معرّف الدردشة (Chat ID)"
   },
   "telegram_chatIdPlaceholder": {
     "message": "123456789"
   },
   "telegram_testButton": {
-    "message": "Test Notification"
+    "message": "إشعار تجريبي"
   },
   "alert_newContent": {
-    "message": "New content detected!"
+    "message": "تم اكتشاف محتوى جديد!"
   },
   "alert_stopAlarm": {
-    "message": "Stop Alarm"
+    "message": "إيقاف التنبيه"
   },
   "footer_createdBy": {
-    "message": "Created by Giulio Nicolai"
+    "message": "من إنشاء Giulio Nicolai"
   },
   "footer_donate": {
-    "message": "Donate"
+    "message": "تبرّع"
   },
   "footer_donateText": {
-    "message": "Enjoying the extension?"
+    "message": "هل أعجبتك الإضافة؟"
   },
   "picker_title": {
-    "message": "Select an element to monitor"
+    "message": "حدد عنصرًا لمراقبته"
   },
   "picker_hint": {
-    "message": "Press ESC to cancel"
+    "message": "اضغط ESC للإلغاء"
   },
   "picker_selected": {
-    "message": "Element selected!"
+    "message": "تم تحديد العنصر!"
   },
   "picker_initialValue": {
-    "message": "Initial value:"
+    "message": "القيمة الأولية:"
   },
   "alertSound_title": {
-    "message": "Alert Sound"
+    "message": "صوت التنبيه"
   },
   "alertSound_siren": {
-    "message": "🚨 Siren"
+    "message": "🚨 صفارة إنذار"
   },
   "alertSound_beep": {
-    "message": "🔔 Beep"
+    "message": "🔔 صفير"
   },
   "alertSound_chime": {
-    "message": "🎵 Chime"
+    "message": "🎵 رنين"
   },
   "alertSound_alarm": {
-    "message": "⏰ Alarm"
+    "message": "⏰ منبّه"
   },
   "alertSound_bell": {
-    "message": "🔔 Bell"
+    "message": "🔔 جرس"
   },
   "alertSound_digital": {
-    "message": "💻 Digital"
+    "message": "💻 رقمي"
   },
   "alertSound_volume": {
-    "message": "Volume"
+    "message": "مستوى الصوت"
   },
   "alertSound_preview": {
-    "message": "▶ Preview"
+    "message": "▶ استماع"
   },
   "keywordWatch_enable": {
-    "message": "Monitor keywords or phrases"
+    "message": "مراقبة الكلمات أو العبارات المفتاحية"
   },
   "keywordWatch_help": {
-    "message": "If a selector is configured, keywords are checked inside that element. Otherwise the whole page text is scanned after each refresh."
+    "message": "إذا تم تحديد محدد، يتم البحث عن الكلمات داخل ذلك العنصر. وإلا يتم فحص نص الصفحة كاملًا بعد كل تحديث."
   },
   "keywordWatch_list": {
-    "message": "Keywords / phrases"
+    "message": "الكلمات / العبارات المفتاحية"
   },
   "keywordWatch_placeholder": {
-    "message": "one keyword or phrase per line"
+    "message": "كلمة أو عبارة واحدة في كل سطر"
   },
   "clickStop_enable": {
-    "message": "Stop refresh when user clicks on the page"
+    "message": "إيقاف التحديث عند النقر على الصفحة"
   },
   "clickStop_pausedToast": {
-    "message": "Auto-refresh paused after click."
+    "message": "تم إيقاف التحديث التلقائي مؤقتًا بعد النقر."
   },
   "notification_title": {
-    "message": "Auto Refresh alert"
+    "message": "تنبيه Auto Refresh"
   },
   "notification_defaultBody": {
-    "message": "A monitored page changed."
+    "message": "تغيّرت صفحة مراقَبة."
   },
   "notification_numericChanged": {
-    "message": "Numeric value changed."
+    "message": "تغيّرت القيمة الرقمية."
   },
   "notification_keywordsFound": {
-    "message": "Keywords found:"
+    "message": "تم العثور على الكلمات:"
   },
   "notification_valueChanged": {
-    "message": "Value changed"
+    "message": "تغيّرت القيمة"
   },
   "changeHighlight_default": {
-    "message": "Change detected after refresh."
+    "message": "تم اكتشاف تغيير بعد التحديث."
   },
   "changeHighlight_combined": {
-    "message": "Numeric and text changes detected."
+    "message": "تم اكتشاف تغييرات في الرقم والنص."
   },
   "changeHighlight_numeric": {
-    "message": "Monitored value changed after refresh."
+    "message": "تغيّرت القيمة المراقَبة بعد التحديث."
   },
   "changeHighlight_keywords": {
-    "message": "Monitored keywords found after refresh."
+    "message": "تم العثور على الكلمات المراقَبة بعد التحديث."
   },
   "keywordWatch_source": {
-    "message": "Source to scan"
+    "message": "المصدر المراد فحصه"
   },
   "keywordWatch_sourceAuto": {
-    "message": "Selected element text (fallback page text)"
+    "message": "نص العنصر المحدد (أو نص الصفحة كبديل)"
   },
   "keywordWatch_sourcePageText": {
-    "message": "Whole page text"
+    "message": "نص الصفحة كاملًا"
   },
   "keywordWatch_sourcePageHtml": {
-    "message": "Whole page HTML"
+    "message": "HTML الصفحة كاملًا"
   },
   "numericWatch_title": {
-    "message": "Number Monitor"
+    "message": "مراقب الأرقام"
   },
   "numericWatch_enable": {
-    "message": "Monitor number"
+    "message": "مراقبة رقم"
   },
   "textWatch_title": {
-    "message": "Text / Keywords / Area Monitor"
+    "message": "مراقب النص / الكلمات / المنطقة"
   },
   "textWatch_enable": {
-    "message": "Monitor text, keywords, or area changes"
+    "message": "مراقبة النص أو الكلمات أو تغييرات المنطقة"
   },
   "textWatch_help": {
-    "message": "Watch a selected element, a selected DOM area, or the whole page. Area HTML is recommended for cosmetic or hover-revealed changes."
+    "message": "راقب عنصرًا محددًا أو منطقة DOM محددة أو الصفحة كاملة. يُنصح بـ HTML المنطقة للتغييرات الشكلية أو التي تظهر عند التمرير فقط."
   },
   "textWatch_method": {
-    "message": "Selection method"
+    "message": "طريقة التحديد"
   },
   "textWatch_select": {
-    "message": "Select"
+    "message": "تحديد"
   },
   "textWatch_advanced": {
-    "message": "Advanced"
+    "message": "متقدم"
   },
   "textWatch_pickElement": {
-    "message": "Click to select element"
+    "message": "انقر لتحديد عنصر"
   },
   "textWatch_cssSelector": {
-    "message": "CSS selector"
+    "message": "محدد CSS"
   },
   "textWatch_testSelector": {
-    "message": "Test selector"
+    "message": "اختبار المحدد"
   },
   "textWatch_selectedElement": {
-    "message": "Selected element:"
+    "message": "العنصر المحدد:"
   },
   "textWatch_none": {
-    "message": "None"
+    "message": "لا شيء"
   },
   "textWatch_currentPreview": {
-    "message": "Current preview:"
+    "message": "المعاينة الحالية:"
   },
   "textWatch_source": {
-    "message": "Source to scan"
+    "message": "المصدر المراد فحصه"
   },
   "textWatch_sourceSelector": {
-    "message": "Selected element text"
+    "message": "نص العنصر المحدد"
   },
   "textWatch_sourcePageText": {
-    "message": "Page text"
+    "message": "نص الصفحة"
   },
   "textWatch_sourcePageHtml": {
-    "message": "Page HTML"
+    "message": "HTML الصفحة"
   },
   "textWatch_alertMode": {
-    "message": "Text alert mode"
+    "message": "وضع تنبيه النص"
   },
   "textWatch_alertModeChange": {
-    "message": "Any content appearance, disappearance, or change"
+    "message": "أي ظهور أو اختفاء أو تغيير في المحتوى"
   },
   "textWatch_alertModeKeywords": {
-    "message": "Keyword state changes"
+    "message": "تغييرات حالة الكلمات المفتاحية"
   },
   "textWatch_alertModeChangeOrKeywords": {
-    "message": "Text change or keywords"
+    "message": "تغيير النص أو الكلمات المفتاحية"
   },
   "textWatch_keywords": {
-    "message": "Keywords / phrases"
+    "message": "الكلمات / العبارات المفتاحية"
   },
   "textWatch_placeholder": {
-    "message": "one keyword or phrase per line"
+    "message": "كلمة أو عبارة واحدة في كل سطر"
   },
   "textWatch_jumpHint": {
-    "message": "Click to jump to the element."
+    "message": "انقر للانتقال إلى العنصر."
   },
   "alertRouting_mode": {
-    "message": "Alarm setup"
+    "message": "إعداد التنبيه"
   },
   "alertRouting_shared": {
-    "message": "Shared alarm"
+    "message": "تنبيه مشترك"
   },
   "alertRouting_separate": {
-    "message": "Separate alarms"
+    "message": "تنبيهات منفصلة"
   },
   "alertRouting_sharedSound": {
-    "message": "Shared alert sound"
+    "message": "صوت التنبيه المشترك"
   },
   "alertRouting_sharedVolume": {
-    "message": "Shared volume"
+    "message": "مستوى الصوت المشترك"
   },
   "notification_textChanged": {
-    "message": "Text changed."
+    "message": "تغيّر النص."
   },
   "changeHighlight_text": {
-    "message": "Monitored text changed after refresh."
+    "message": "تغيّر النص المراقَب بعد التحديث."
   },
   "textWatch_keywordsHelp": {
-    "message": "Insert one keyword or phrase per line."
+    "message": "أدخل كلمة أو عبارة واحدة في كل سطر."
   },
   "textWatch_debug": {
-    "message": "Debug: show captured content after each refresh"
+    "message": "تصحيح: عرض المحتوى الملتقَط بعد كل تحديث"
   },
   "textWatch_debugHelp": {
-    "message": "Shows the captured text or HTML sample on the page so you can verify what is being monitored."
+    "message": "يعرض عيّنة النص أو HTML الملتقَطة في الصفحة لتتحقق مما تتم مراقبته."
   },
   "textWatch_debugTitle": {
-    "message": "Text monitor debug"
+    "message": "تصحيح مراقب النص"
   },
   "textWatch_debugSource": {
-    "message": "Source"
+    "message": "المصدر"
   },
   "textWatch_debugSelector": {
-    "message": "Selector"
+    "message": "المحدد"
   },
   "textWatch_debugMatches": {
-    "message": "Matched keywords"
+    "message": "الكلمات المطابقة"
   },
   "textWatch_debugPreview": {
-    "message": "Preview"
+    "message": "معاينة"
   },
   "toast_actionNumber": {
-    "message": "Go to number"
+    "message": "الانتقال إلى الرقم"
   },
   "toast_actionText": {
-    "message": "Go to text"
+    "message": "الانتقال إلى النص"
   },
   "toast_actionDebug": {
-    "message": "Open debug"
+    "message": "فتح التصحيح"
   },
   "textWatch_debugClose": {
-    "message": "Close"
+    "message": "إغلاق"
   },
   "textWatch_debugEmpty": {
-    "message": "No captured content available."
+    "message": "لا يوجد محتوى ملتقَط."
   },
   "textWatch_alertModeKeywordState": {
-    "message": "Keyword appearance or disappearance"
+    "message": "ظهور الكلمات المفتاحية أو اختفاؤها"
   },
   "notification_keywordsGone": {
-    "message": "Keywords disappeared:"
+    "message": "اختفت الكلمات:"
   },
   "telegram_testMissingCredentials": {
-    "message": "Insert Bot Token and Chat ID"
+    "message": "أدخل رمز البوت ومعرّف الدردشة"
   },
   "telegram_testSending": {
-    "message": "Sending..."
+    "message": "جارٍ الإرسال..."
   },
   "telegram_testMessage": {
-    "message": "Auto Refresh & Page Monitor\\n\\nTelegram test completed successfully."
+    "message": "Auto Refresh & Page Monitor\n\nاكتمل اختبار تيليجرام بنجاح."
   },
   "telegram_testSuccess": {
-    "message": "Notification sent successfully"
+    "message": "تم إرسال الإشعار بنجاح"
   },
   "telegram_statusAutomaticLast": {
-    "message": "Last automatic Telegram event"
+    "message": "آخر حدث تيليجرام تلقائي"
   },
   "telegram_statusSentSuccessfully": {
-    "message": "Sent successfully"
+    "message": "تم الإرسال بنجاح"
   },
   "telegram_statusFailed": {
-    "message": "Failed"
+    "message": "فشل"
   },
   "telegram_statusUnknownError": {
-    "message": "Unknown error"
+    "message": "خطأ غير معروف"
   },
   "telegram_statusNetworkError": {
-    "message": "Network error"
+    "message": "خطأ في الشبكة"
   },
   "telegram_messageTitle": {
-    "message": "Alert: monitored value changed!"
+    "message": "تنبيه: تغيّرت القيمة المراقَبة!"
   },
   "telegram_messageValue": {
-    "message": "Value"
+    "message": "القيمة"
   },
   "telegram_messageUrl": {
-    "message": "URL"
+    "message": "الرابط"
   },
   "telegram_messageTime": {
-    "message": "Time"
+    "message": "الوقت"
   },
   "telegram_messageUnknownUrl": {
-    "message": "Unknown"
+    "message": "غير معروف"
   },
   "textWatch_alertModeKeywordAppeared": {
-    "message": "Only keyword appearance"
+    "message": "ظهور الكلمة المفتاحية فقط"
   },
   "textWatch_alertModeKeywordDisappeared": {
-    "message": "Only keyword disappearance"
+    "message": "اختفاء الكلمة المفتاحية فقط"
   },
   "urlLock_pausedToast": {
-    "message": "Auto-refresh paused because the tab navigated to another page."
+    "message": "تم إيقاف التحديث التلقائي مؤقتًا لأن علامة التبويب انتقلت إلى صفحة أخرى."
   },
   "contentWatch_numberTarget": {
-    "message": "Number to monitor"
+    "message": "الرقم المراد مراقبته"
   },
   "contentWatch_numberCandidatesEmpty": {
-    "message": "Select or test an element to see all detected numbers."
+    "message": "حدد عنصرًا أو اختبره لرؤية جميع الأرقام المكتشفة."
   },
   "contentWatch_numberCandidatesFound": {
-    "message": "Detected numbers"
+    "message": "الأرقام المكتشفة"
   },
   "contentWatch_numberCandidatesSingle": {
-    "message": "Detected number"
+    "message": "الرقم المكتشف"
   },
   "urlLock_enable": {
-    "message": "Lock monitoring to the current URL scope"
+    "message": "ربط المراقبة بنطاق الرابط الحالي"
   },
   "urlLock_help": {
-    "message": "Choose how strictly auto-refresh should stay attached to the page where monitoring started."
+    "message": "اختر مدى صرامة ارتباط التحديث التلقائي بالصفحة التي بدأت فيها المراقبة."
   },
   "urlLock_mode": {
-    "message": "URL lock mode"
+    "message": "وضع ربط الرابط"
   },
   "urlLock_modeExact": {
-    "message": "Exact URL"
+    "message": "الرابط نفسه تمامًا"
   },
   "urlLock_modePath": {
-    "message": "Same path"
+    "message": "نفس المسار"
   },
   "urlLock_modeOrigin": {
-    "message": "Same domain"
+    "message": "نفس النطاق"
   },
   "urlLock_resumedToast": {
-    "message": "Auto-refresh resumed after returning to the monitored page."
+    "message": "تم استئناف التحديث التلقائي بعد العودة إلى الصفحة المراقَبة."
   },
   "monitoring_title": {
-    "message": "Monitoring"
+    "message": "المراقبة"
   },
   "monitoring_help": {
-    "message": "Monitor numbers, text, keywords, or DOM area changes after each refresh."
+    "message": "راقب الأرقام أو النصوص أو الكلمات أو تغييرات منطقة DOM بعد كل تحديث."
   },
   "monitoring_summary": {
-    "message": "One monitoring section with separate number and text/area tools."
+    "message": "قسم مراقبة واحد بأدوات منفصلة للأرقام والنص/المنطقة."
   },
   "timer_help": {
-    "message": "Configure when the tab refreshes automatically."
+    "message": "اضبط متى يتم تحديث علامة التبويب تلقائيًا."
   },
   "alertRouting_help": {
-    "message": "Use one shared alert for every trigger, or separate alerts for number and text monitoring."
+    "message": "استخدم تنبيهًا مشتركًا لكل المحفزات، أو تنبيهات منفصلة لمراقبة الرقم والنص."
   },
   "numericWatch_help": {
-    "message": "Track a numeric value from a selected page element or selector."
+    "message": "تتبّع قيمة رقمية من عنصر محدد في الصفحة أو من محدد CSS."
   },
   "textWatch_groupHelp": {
-    "message": "Track text, keywords, or DOM area HTML changes inside a selected region or across the page."
+    "message": "تتبّع تغييرات النص أو الكلمات أو HTML المنطقة داخل جزء محدد أو في الصفحة كاملة."
   },
   "textWatch_sourceHelp": {
-    "message": "Choose whether to inspect visible text or raw HTML from a selected element, a DOM area, or the whole page. Area HTML is recommended for cosmetic, hidden, or hover-revealed changes."
+    "message": "اختر فحص النص الظاهر أو HTML الخام لعنصر محدد أو منطقة DOM أو الصفحة كاملة. يُنصح بـ HTML المنطقة للتغييرات الشكلية أو المخفية أو التي تظهر عند التمرير."
   },
   "textWatch_pickArea": {
-    "message": "Click to select area"
+    "message": "انقر لتحديد منطقة"
   },
   "textWatch_selectedArea": {
-    "message": "Selected area:"
+    "message": "المنطقة المحددة:"
   },
   "textWatch_sourceElementText": {
-    "message": "Element text"
+    "message": "نص العنصر"
   },
   "textWatch_sourceAreaText": {
-    "message": "Area text"
+    "message": "نص المنطقة"
   },
   "textWatch_sourceAreaHtml": {
-    "message": "Area HTML"
+    "message": "HTML المنطقة"
   },
   "textWatch_alertModeHelp": {
-    "message": "Choose whether alerts should react to any content change, keyword appearance, disappearance, or both."
+    "message": "اختر ما إذا كانت التنبيهات تستجيب لأي تغيير في المحتوى أو لظهور الكلمة أو اختفائها أو كليهما."
   },
   "clickStop_help": {
-    "message": "Pause auto-refresh as soon as you interact with the monitored page."
+    "message": "يوقف التحديث التلقائي مؤقتًا بمجرد تفاعلك مع الصفحة المراقَبة."
   },
   "telegram_help": {
-    "message": "Send automatic alerts to your phone using your own Telegram bot."
+    "message": "أرسل تنبيهات تلقائية إلى هاتفك عبر بوت تيليجرام الخاص بك."
   },
   "lists_help": {
-    "message": "Use wildcard rules to skip refresh on matching URLs or explicitly allow them."
+    "message": "استخدم قواعد بأحرف بدل لتخطي التحديث في الروابط المطابقة أو للسماح به صراحةً."
   },
   "visualFeedback_duration": {
-    "message": "Alert duration"
+    "message": "مدة التنبيه"
   },
   "visualFeedback_help": {
-    "message": "Choose how long the in-page change toast and highlight remain visible."
+    "message": "اختر مدة بقاء رسالة التغيير والتمييز ظاهرين في الصفحة."
   },
   "visualFeedback_duration5s": {
-    "message": "5 seconds"
+    "message": "5 ثوانٍ"
   },
   "visualFeedback_duration30s": {
-    "message": "30 seconds"
+    "message": "30 ثانية"
   },
   "visualFeedback_durationManual": {
-    "message": "Manual close"
+    "message": "إغلاق يدوي"
   },
   "toast_close": {
-    "message": "Close"
+    "message": "إغلاق"
   },
   "clickStop_shortcutEnable": {
-    "message": "????? ??????? ???????? ?????? ???? ????????"
+    "message": "إيقاف التحديث باختصار لوحة المفاتيح"
   },
   "clickStop_shortcutPausedToast": {
-    "message": "?? ????? ??????? ???????? ?????? ??? ?????? ???? ????????."
+    "message": "تم إيقاف التحديث التلقائي مؤقتًا بعد استخدام اختصار لوحة المفاتيح."
   },
   "clickStop_shortcutLabel": {
-    "message": "?????? ???? ????????"
+    "message": "اختصار لوحة المفاتيح"
   },
   "clickStop_shortcutOptionPrimaryShiftX": {
     "message": "Ctrl+Shift+X / Cmd+Shift+X"
@@ -588,9 +588,429 @@
     "message": "Alt+Shift+S / Option+Shift+S"
   },
   "clickStop_shortcutHelp": {
-    "message": "??? ????? ??????? ???????? ?????? ?? ???????? ??? ????? ??? ???????? ?????? ???? ?????? ???? ??? ????????. ??? ????? ??????? ???? ?????? ?? ????????."
+    "message": "يوقف التحديث التلقائي مؤقتًا أو يستأنفه عند الضغط على الاختصار المحدد في الصفحة المراقبة. يتم تجاهل الكتابة داخل الحقول أو المحررات."
   },
   "clickStop_shortcutResumedToast": {
-    "message": "?? ??????? ??????? ???????? ??? ?????? ???? ????????."
+    "message": "تم استئناف التحديث التلقائي بعد استخدام اختصار لوحة المفاتيح."
+  },
+  "status_pausedUrl": {
+    "message": "متوقف مؤقتًا: صفحة مختلفة"
+  },
+  "timer_every": {
+    "message": "التحديث كل"
+  },
+  "timer_seconds": {
+    "message": "ثانية"
+  },
+  "timer_nextRefresh": {
+    "message": "التحديث التالي خلال"
+  },
+  "timer_refreshing": {
+    "message": "جارٍ التحديث..."
+  },
+  "command_toggleRefresh": {
+    "message": "تشغيل أو إيقاف التحديث التلقائي في علامة التبويب الحالية"
+  },
+  "command_hint": {
+    "message": "التشغيل أو الإيقاف من أي صفحة:"
+  },
+  "command_change": {
+    "message": "تغيير"
+  },
+  "command_notSet": {
+    "message": "غير محدد"
+  },
+  "command_startedToast": {
+    "message": "تم تشغيل التحديث التلقائي."
+  },
+  "command_stoppedToast": {
+    "message": "تم إيقاف التحديث التلقائي."
+  },
+  "section_watchTitle": {
+    "message": "ما الذي تتم مراقبته"
+  },
+  "section_watchDesc": {
+    "message": "اختر ما يجب أن يتغير في الصفحة لتنبيهك. بدون مراقب مفعّل يتم تحديث الصفحة فقط."
+  },
+  "section_alertTitle": {
+    "message": "كيف ننبّهك"
+  },
+  "section_alertDesc": {
+    "message": "صوت وتمييز داخل الصفحة، وإن أردت رسالة تيليجرام على هاتفك."
+  },
+  "section_stopTitle": {
+    "message": "متى يتوقف"
+  },
+  "section_stopDesc": {
+    "message": "أوقف التحديث مؤقتًا تلقائيًا حتى لا يزعجك أثناء استخدام الصفحة."
+  },
+  "numericWatch_desc": {
+    "message": "ينبّهك عندما يتغير رقم، مثل السعر أو الكمية المتوفرة."
+  },
+  "textWatch_desc": {
+    "message": "ينبّهك عند ظهور كلمة أو اختفائها، أو عند تغيّر جزء من الصفحة."
+  },
+  "stopOnAlert_enable": {
+    "message": "إيقاف التحديث بعد التنبيه"
+  },
+  "stopOnAlert_help": {
+    "message": "تبقى الصفحة كما هي لترى ما تغيّر. اضغط تشغيل للاستئناف."
+  },
+  "backup_title": {
+    "message": "نسخ احتياطي للإعدادات"
+  },
+  "backup_export": {
+    "message": "تصدير الإعدادات"
+  },
+  "backup_import": {
+    "message": "استيراد الإعدادات"
+  },
+  "telegram_messageTitleText": {
+    "message": "تنبيه: تغيّر النص المراقَب!"
+  },
+  "telegram_messageTitleBoth": {
+    "message": "تنبيه: تغيّرت القيمة والنص المراقَبان!"
+  },
+  "textWatch_sourceAreaMedia": {
+    "message": "وسائط المنطقة (صور/فيديو)"
+  },
+  "textWatch_alertModeMediaAdded": {
+    "message": "فقط الصور/الفيديوهات الجديدة المضافة"
+  },
+  "noiseFilter_title": {
+    "message": "مرشح الضوضاء المرئية"
+  },
+  "noiseFilter_enable": {
+    "message": "إخفاء العناصر التي تحتوي على كلمات مفتاحية"
+  },
+  "noiseFilter_help": {
+    "message": "بالنسبة إلى Amazon Vine، المحدد الموصى به مضمن بالفعل ويستهدف كل بطاقة منتج."
+  },
+  "noiseFilter_groupHelp": {
+    "message": "يخفي عناصر الصفحة المتكررة عندما يحتوي نصها على كلمات مفتاحية غير مرغوب فيها."
+  },
+  "noiseFilter_selector": {
+    "message": "العناصر المراد فحصها"
+  },
+  "noiseFilter_selectorHelp": {
+    "message": "محدد CSS لكل عنصر متكرر يجب إخفاؤه. اجعله على حاوية المنتج أو البطاقة، وليس على العنوان."
+  },
+  "noiseFilter_keywords": {
+    "message": "كلمات / عبارات للإخفاء"
+  },
+  "noiseFilter_placeholder": {
+    "message": "toner\ncartridges\nfilters"
+  },
+  "noiseFilter_keywordsHelp": {
+    "message": "كلمة مفتاحية أو عبارة واحدة في كل سطر. لا يهم حالة الأحرف، ويشمل الفحص النص المخفي ونص إمكانية الوصول."
+  },
+  "presets_generalTitle": {
+    "message": "إعدادات عامة محفوظة"
+  },
+  "presets_keywordTitle": {
+    "message": "قوائم كلمات محفوظة"
+  },
+  "presets_telegramTitle": {
+    "message": "ملفات Telegram"
+  },
+  "presets_namePlaceholder": {
+    "message": "اسم الإعداد"
+  },
+  "presets_save": {
+    "message": "حفظ"
+  },
+  "presets_load": {
+    "message": "تحميل"
+  },
+  "presets_delete": {
+    "message": "حذف"
+  },
+  "presets_generalHelp": {
+    "message": "يحفظ المؤقت والوضع العشوائي والتنبيهات والإيقاف وقفل الرابط."
+  },
+  "presets_keywordHelp": {
+    "message": "يحفظ قائمة الكلمات الحالية المراد إخفاؤها ومحدد العناصر."
+  },
+  "presets_telegramHelp": {
+    "message": "يحفظ Bot Token و Chat ID وحالة تفعيل Telegram."
+  },
+  "presets_emptyKeyword": {
+    "message": "لا توجد قوائم كلمات محفوظة"
+  },
+  "presets_emptyTelegram": {
+    "message": "لا توجد ملفات Telegram محفوظة"
+  },
+  "presets_emptyGeneral": {
+    "message": "لا توجد إعدادات عامة محفوظة"
+  },
+  "presets_keywordMissing": {
+    "message": "أضف كلمة واحدة على الأقل أولاً."
+  },
+  "presets_selectFirst": {
+    "message": "اختر إعداداً محفوظاً أولاً."
+  },
+  "presets_saved": {
+    "message": "تم حفظ الإعداد."
+  },
+  "presets_loaded": {
+    "message": "تم تحميل الإعداد."
+  },
+  "presets_deleted": {
+    "message": "تم حذف الإعداد."
+  },
+  "presets_keywordFallback": {
+    "message": "قائمة كلمات"
+  },
+  "presets_telegramFallback": {
+    "message": "ملف Telegram"
+  },
+  "presets_generalFallback": {
+    "message": "إعداد عام"
+  },
+  "dashboard_openButton": {
+    "message": "لوحة التحكم"
+  },
+  "dashboard_eyebrow": {
+    "message": "مركز المراقبة"
+  },
+  "dashboard_title": {
+    "message": "لوحة التحكم"
+  },
+  "dashboard_refresh": {
+    "message": "تحديث"
+  },
+  "dashboard_statsMonitored": {
+    "message": "الألسنة المراقبة"
+  },
+  "dashboard_statsActive": {
+    "message": "نشطة"
+  },
+  "dashboard_statsPaused": {
+    "message": "متوقفة مؤقتا"
+  },
+  "dashboard_statsEvents": {
+    "message": "الأحداث"
+  },
+  "dashboard_tabsTitle": {
+    "message": "الألسنة المراقبة"
+  },
+  "dashboard_tabsSubtitle": {
+    "message": "تحكم في المراقبة النشطة والحالات المحفوظة من مكان واحد."
+  },
+  "dashboard_eventsTitle": {
+    "message": "سجل الأحداث"
+  },
+  "dashboard_eventsSubtitle": {
+    "message": "أحدث الأحداث المحلية، محفوظة في هذا المتصفح فقط."
+  },
+  "dashboard_clearEvents": {
+    "message": "مسح السجل"
+  },
+  "dashboard_filterAll": {
+    "message": "الكل"
+  },
+  "dashboard_filterAlerts": {
+    "message": "التنبيهات"
+  },
+  "dashboard_filterRefresh": {
+    "message": "Refresh"
+  },
+  "dashboard_filterTelegram": {
+    "message": "Telegram"
+  },
+  "dashboard_filterErrors": {
+    "message": "الأخطاء"
+  },
+  "dashboard_filterPauses": {
+    "message": "الإيقافات"
+  },
+  "dashboard_emptyTabs": {
+    "message": "لا توجد ألسنة مراقبة بعد."
+  },
+  "dashboard_emptyEvents": {
+    "message": "لا توجد أحداث مسجلة."
+  },
+  "dashboard_errorLoad": {
+    "message": "تعذر تحميل لوحة التحكم"
+  },
+  "dashboard_untitledTab": {
+    "message": "لسان بلا عنوان"
+  },
+  "dashboard_noUrl": {
+    "message": "الرابط غير متاح"
+  },
+  "dashboard_closedTab": {
+    "message": "مغلق"
+  },
+  "dashboard_monitoringLabel": {
+    "message": "المراقبة"
+  },
+  "dashboard_nextRefresh": {
+    "message": "التالي"
+  },
+  "dashboard_pendingRefresh": {
+    "message": "جار التحديث..."
+  },
+  "dashboard_monitoring_number": {
+    "message": "رقم"
+  },
+  "dashboard_monitoring_media": {
+    "message": "وسائط"
+  },
+  "dashboard_monitoring_text": {
+    "message": "نص"
+  },
+  "dashboard_monitoring_noise": {
+    "message": "فلتر التشويش"
+  },
+  "dashboard_monitoring_none": {
+    "message": "لا شيء"
+  },
+  "dashboard_actionOpen": {
+    "message": "فتح"
+  },
+  "dashboard_actionPause": {
+    "message": "إيقاف مؤقت"
+  },
+  "dashboard_actionResume": {
+    "message": "استئناف"
+  },
+  "dashboard_actionStop": {
+    "message": "إيقاف"
+  },
+  "dashboard_actionRemove": {
+    "message": "إزالة"
+  },
+  "dashboard_statusRefreshing": {
+    "message": "جار التحديث"
+  },
+  "dashboard_statusActive": {
+    "message": "نشط"
+  },
+  "dashboard_statusUrlLocked": {
+    "message": "قفل الرابط"
+  },
+  "dashboard_statusPaused": {
+    "message": "متوقف مؤقتا"
+  },
+  "dashboard_lastNumber": {
+    "message": "رقم"
+  },
+  "dashboard_lastText": {
+    "message": "نص"
+  },
+  "dashboard_noiseFilter": {
+    "message": "فلتر التشويش"
+  },
+  "dashboard_lastValue": {
+    "message": "آخر قيمة"
+  },
+  "dashboard_unknownTab": {
+    "message": "لسان غير معروف"
+  },
+  "dashboard_category_refresh": {
+    "message": "Refresh"
+  },
+  "dashboard_category_pause": {
+    "message": "إيقاف مؤقت"
+  },
+  "dashboard_category_alert": {
+    "message": "تنبيه"
+  },
+  "dashboard_category_telegram": {
+    "message": "Telegram"
+  },
+  "dashboard_category_error": {
+    "message": "خطأ"
+  },
+  "dashboard_category_info": {
+    "message": "معلومة"
+  },
+  "dashboard_event_monitor_started": {
+    "message": "بدأت المراقبة"
+  },
+  "dashboard_event_monitor_stopped": {
+    "message": "توقفت المراقبة"
+  },
+  "dashboard_event_monitor_paused": {
+    "message": "تم إيقاف المراقبة مؤقتا"
+  },
+  "dashboard_event_monitor_resumed": {
+    "message": "تم استئناف المراقبة"
+  },
+  "dashboard_event_refresh_recovered": {
+    "message": "تم استرداد التحديث"
+  },
+  "dashboard_event_tab_closed": {
+    "message": "تم إغلاق اللسان"
+  },
+  "dashboard_event_refresh_skipped": {
+    "message": "تم تخطي التحديث"
+  },
+  "dashboard_event_refresh_started": {
+    "message": "بدأ التحديث"
+  },
+  "dashboard_event_refresh_failed": {
+    "message": "فشل التحديث"
+  },
+  "dashboard_event_url_lock_paused": {
+    "message": "إيقاف مؤقت بسبب قفل الرابط"
+  },
+  "dashboard_event_url_lock_resumed": {
+    "message": "استئناف بعد قفل الرابط"
+  },
+  "dashboard_event_refresh_completed": {
+    "message": "اكتمل التحديث"
+  },
+  "dashboard_event_alert_triggered": {
+    "message": "تم تشغيل التنبيه"
+  },
+  "dashboard_event_post_processing_failed": {
+    "message": "فشلت المعالجة اللاحقة"
+  },
+  "dashboard_event_snapshot_failed": {
+    "message": "فشل الالتقاط"
+  },
+  "dashboard_event_telegram_skipped": {
+    "message": "تم تخطي Telegram"
+  },
+  "dashboard_event_telegram_failed": {
+    "message": "فشل Telegram"
+  },
+  "dashboard_event_telegram_sent": {
+    "message": "تم إرسال Telegram"
+  },
+  "dashboard_event_tab_state_removed": {
+    "message": "تمت إزالة الحالة المحفوظة"
+  },
+  "dashboard_openHelp": {
+    "message": "افتح لوحة التحكم الكاملة لإدارة الألسنة المراقبة وعرض سجل الأحداث."
+  },
+  "backup_help": {
+    "message": "تصدير أو استيراد الإعدادات المسبقة وقوائم الروابط وبيانات Telegram واللغة والإعدادات العامة. لا يتم تضمين حالات الألسنة المؤقتة أو سجل الأحداث."
+  },
+  "backup_description": {
+    "message": "ينشئ نسخة JSON قابلة للنقل من إعدادات الإضافة. يتم تضمين بيانات Telegram إذا كانت محفوظة."
+  },
+  "backup_exportSuccess": {
+    "message": "تم تصدير الإعدادات."
+  },
+  "backup_exportError": {
+    "message": "فشل التصدير"
+  },
+  "backup_importSuccess": {
+    "message": "تم استيراد الإعدادات."
+  },
+  "backup_importError": {
+    "message": "فشل الاستيراد"
+  },
+  "backup_confirmImport": {
+    "message": "هل تريد استيراد هذه الإعدادات؟ سيتم استبدال الإعدادات المسبقة وقوائم الروابط وإعدادات Telegram واللغة والإعدادات العامة الحالية."
+  },
+  "backup_importCancelled": {
+    "message": "تم إلغاء الاستيراد."
+  },
+  "backup_invalidFile": {
+    "message": "ملف النسخ الاحتياطي غير صالح."
   }
 }

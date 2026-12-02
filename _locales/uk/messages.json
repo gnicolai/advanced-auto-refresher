@@ -1,123 +1,123 @@
 {
   "appDesc": {
-    "message": "Auto-refresh tabs with stochastic timing and content change detection"
+    "message": "Автоматичне оновлення вкладок із випадковими інтервалами та виявленням змін вмісту"
   },
   "appName": {
     "message": "Auto Refresh & Page Monitor with Telegram Alerts"
   },
   "status_active": {
-    "message": "Active"
+    "message": "Активно"
   },
   "status_inactive": {
-    "message": "Inactive"
+    "message": "Неактивно"
   },
   "timer_title": {
-    "message": "Auto-Refresh Timer"
+    "message": "Таймер автооновлення"
   },
   "timer_interval": {
-    "message": "Interval (seconds)"
+    "message": "Інтервал (секунди)"
   },
   "timer_start": {
-    "message": "Start"
+    "message": "Старт"
   },
   "timer_stop": {
-    "message": "Stop"
+    "message": "Стоп"
   },
   "stochastic_mode": {
-    "message": "Stochastic mode"
+    "message": "Випадковий режим"
   },
   "stochastic_tooltip": {
-    "message": "Randomly varies refresh time to avoid detectable patterns"
+    "message": "Випадково змінює час оновлення, щоб уникнути помітних закономірностей"
   },
   "stochastic_minLimit": {
-    "message": "Minimum limit (seconds)"
+    "message": "Мінімальна межа (секунди)"
   },
   "stochastic_distribution": {
-    "message": "Distribution"
+    "message": "Розподіл"
   },
   "stochastic_uniform": {
-    "message": "Uniform"
+    "message": "Рівномірний"
   },
   "stochastic_uniformTooltip": {
-    "message": "Random time between min and (2×target−min)"
+    "message": "Випадковий час між мінімумом і (2×ціль−мінімум)"
   },
   "stochastic_gaussian": {
-    "message": "Gaussian"
+    "message": "Гаусів"
   },
   "stochastic_gaussianTooltip": {
-    "message": "Time centered on target with natural variation"
+    "message": "Час навколо цільового значення з природними коливаннями"
   },
   "contentWatch_title": {
-    "message": "Change Detection"
+    "message": "Виявлення змін"
   },
   "contentWatch_enable": {
-    "message": "Monitor content"
+    "message": "Відстежувати вміст"
   },
   "contentWatch_method": {
-    "message": "Selection method"
+    "message": "Спосіб вибору"
   },
   "contentWatch_select": {
-    "message": "Select"
+    "message": "Вибрати"
   },
   "contentWatch_advanced": {
-    "message": "Advanced"
+    "message": "Розширений"
   },
   "contentWatch_pickElement": {
-    "message": "Click to select element"
+    "message": "Натисніть, щоб вибрати елемент"
   },
   "contentWatch_cssSelector": {
-    "message": "CSS Selector"
+    "message": "CSS-селектор"
   },
   "contentWatch_testSelector": {
-    "message": "Test Selector"
+    "message": "Перевірити селектор"
   },
   "contentWatch_selectedElement": {
-    "message": "Selected element:"
+    "message": "Вибраний елемент:"
   },
   "contentWatch_none": {
-    "message": "None"
+    "message": "Немає"
   },
   "contentWatch_currentValue": {
-    "message": "Current value:"
+    "message": "Поточне значення:"
   },
   "contentWatch_error": {
-    "message": "Error"
+    "message": "Помилка"
   },
   "contentWatch_alertMode": {
-    "message": "Alert mode"
+    "message": "Режим сповіщення"
   },
   "contentWatch_alertModeIncrease": {
-    "message": "📈 Increase"
+    "message": "📈 Зростання"
   },
   "contentWatch_alertModeDecrease": {
-    "message": "📉 Decrease"
+    "message": "📉 Зменшення"
   },
   "contentWatch_alertModeAny": {
-    "message": "🔄 Any change"
+    "message": "🔄 Будь-яка зміна"
   },
   "contentWatch_alertModeAbove": {
-    "message": "⬆️ Above threshold"
+    "message": "⬆️ Вище порогу"
   },
   "contentWatch_alertModeBelow": {
-    "message": "⬇️ Below threshold"
+    "message": "⬇️ Нижче порогу"
   },
   "contentWatch_thresholdValue": {
-    "message": "Threshold value"
+    "message": "Порогове значення"
   },
   "lists_title": {
-    "message": "Blacklist / Whitelist"
+    "message": "Чорний / білий список"
   },
   "lists_blacklist": {
-    "message": "Blacklist"
+    "message": "Чорний список"
   },
   "lists_whitelist": {
-    "message": "Whitelist"
+    "message": "Білий список"
   },
   "lists_blacklistDesc": {
-    "message": "🚫 Refresh will be skipped on these URLs (e.g. checkout, login)"
+    "message": "🚫 Оновлення пропускатиметься на цих URL (напр. checkout, login)"
   },
   "lists_whitelistDesc": {
-    "message": "✅ These URLs override the blacklist (has priority)"
+    "message": "✅ Ці URL мають пріоритет над чорним списком"
   },
   "lists_blacklistPlaceholder": {
     "message": "*checkout*"
@@ -126,31 +126,31 @@
     "message": "*deals*"
   },
   "telegram_title": {
-    "message": "Telegram Notifications"
+    "message": "Сповіщення Telegram"
   },
   "telegram_howtoTitle": {
-    "message": "📖 How to setup Telegram bot"
+    "message": "📖 Як налаштувати бота Telegram"
   },
   "telegram_howtoStep1": {
-    "message": "Open Telegram and search for <strong>@BotFather</strong>"
+    "message": "Відкрийте Telegram і знайдіть <strong>@BotFather</strong>"
   },
   "telegram_howtoStep2": {
-    "message": "Send <code>/newbot</code> and follow the instructions"
+    "message": "Надішліть <code>/newbot</code> і дотримуйтеся інструкцій"
   },
   "telegram_howtoStep3": {
-    "message": "Copy the <strong>Token</strong> you receive"
+    "message": "Скопіюйте отриманий <strong>токен</strong>"
   },
   "telegram_howtoStep4": {
-    "message": "Search for <strong>@userinfobot</strong> and send a message"
+    "message": "Знайдіть <strong>@userinfobot</strong> і надішліть повідомлення"
   },
   "telegram_howtoStep5": {
-    "message": "Copy your numeric <strong>Chat ID</strong>"
+    "message": "Скопіюйте свій числовий <strong>Chat ID</strong>"
   },
   "telegram_howtoStep6": {
-    "message": "Paste both below and press \"Test\""
+    "message": "Вставте обидва значення нижче й натисніть «Тест»"
   },
   "telegram_botToken": {
-    "message": "Bot Token"
+    "message": "Токен бота"
   },
   "telegram_botTokenPlaceholder": {
     "message": "123456789:ABCdefGHIjklMNOpqrsTUVwxyz"
@@ -162,421 +162,421 @@
     "message": "123456789"
   },
   "telegram_testButton": {
-    "message": "Test Notification"
+    "message": "Тестове сповіщення"
   },
   "alert_newContent": {
-    "message": "New content detected!"
+    "message": "Виявлено новий вміст!"
   },
   "alert_stopAlarm": {
-    "message": "Stop Alarm"
+    "message": "Зупинити сигнал"
   },
   "footer_createdBy": {
-    "message": "Created by Giulio Nicolai"
+    "message": "Автор: Giulio Nicolai"
   },
   "footer_donate": {
-    "message": "Donate"
+    "message": "Підтримати"
   },
   "footer_donateText": {
-    "message": "Enjoying the extension?"
+    "message": "Подобається розширення?"
   },
   "picker_title": {
-    "message": "Select an element to monitor"
+    "message": "Виберіть елемент для відстеження"
   },
   "picker_hint": {
-    "message": "Press ESC to cancel"
+    "message": "Натисніть ESC, щоб скасувати"
   },
   "picker_selected": {
-    "message": "Element selected!"
+    "message": "Елемент вибрано!"
   },
   "picker_initialValue": {
-    "message": "Initial value:"
+    "message": "Початкове значення:"
   },
   "alertSound_title": {
-    "message": "Alert Sound"
+    "message": "Звук сповіщення"
   },
   "alertSound_siren": {
-    "message": "🚨 Siren"
+    "message": "🚨 Сирена"
   },
   "alertSound_beep": {
-    "message": "🔔 Beep"
+    "message": "🔔 Сигнал"
   },
   "alertSound_chime": {
-    "message": "🎵 Chime"
+    "message": "🎵 Дзвін"
   },
   "alertSound_alarm": {
-    "message": "⏰ Alarm"
+    "message": "⏰ Будильник"
   },
   "alertSound_bell": {
-    "message": "🔔 Bell"
+    "message": "🔔 Дзвоник"
   },
   "alertSound_digital": {
-    "message": "💻 Digital"
+    "message": "💻 Цифровий"
   },
   "alertSound_volume": {
-    "message": "Volume"
+    "message": "Гучність"
   },
   "alertSound_preview": {
-    "message": "▶ Preview"
+    "message": "▶ Прослухати"
   },
   "keywordWatch_enable": {
-    "message": "Monitor keywords or phrases"
+    "message": "Відстежувати ключові слова або фрази"
   },
   "keywordWatch_help": {
-    "message": "If a selector is configured, keywords are checked inside that element. Otherwise the whole page text is scanned after each refresh."
+    "message": "Якщо задано селектор, ключові слова перевіряються в цьому елементі. Інакше після кожного оновлення сканується весь текст сторінки."
   },
   "keywordWatch_list": {
-    "message": "Keywords / phrases"
+    "message": "Ключові слова / фрази"
   },
   "keywordWatch_placeholder": {
-    "message": "one keyword or phrase per line"
+    "message": "одне слово або фраза в рядку"
   },
   "clickStop_enable": {
-    "message": "Stop refresh when user clicks on the page"
+    "message": "Зупиняти оновлення, коли користувач клацає на сторінці"
   },
   "clickStop_pausedToast": {
-    "message": "Auto-refresh paused after click."
+    "message": "Автооновлення призупинено після кліку."
   },
   "notification_title": {
-    "message": "Auto Refresh alert"
+    "message": "Сповіщення Auto Refresh"
   },
   "notification_defaultBody": {
-    "message": "A monitored page changed."
+    "message": "Відстежувана сторінка змінилася."
   },
   "notification_numericChanged": {
-    "message": "Numeric value changed."
+    "message": "Числове значення змінилося."
   },
   "notification_keywordsFound": {
-    "message": "Keywords found:"
+    "message": "Знайдено ключові слова:"
   },
   "notification_valueChanged": {
-    "message": "Value changed"
+    "message": "Значення змінилося"
   },
   "changeHighlight_default": {
-    "message": "Change detected after refresh."
+    "message": "Після оновлення виявлено зміну."
   },
   "changeHighlight_combined": {
-    "message": "Numeric and text changes detected."
+    "message": "Виявлено зміни числа й тексту."
   },
   "changeHighlight_numeric": {
-    "message": "Monitored value changed after refresh."
+    "message": "Після оновлення відстежуване значення змінилося."
   },
   "changeHighlight_keywords": {
-    "message": "Monitored keywords found after refresh."
+    "message": "Після оновлення знайдено відстежувані ключові слова."
   },
   "keywordWatch_source": {
-    "message": "Source to scan"
+    "message": "Джерело для сканування"
   },
   "keywordWatch_sourceAuto": {
-    "message": "Selected element text (fallback page text)"
+    "message": "Текст вибраного елемента (або текст сторінки)"
   },
   "keywordWatch_sourcePageText": {
-    "message": "Whole page text"
+    "message": "Увесь текст сторінки"
   },
   "keywordWatch_sourcePageHtml": {
-    "message": "Whole page HTML"
+    "message": "Увесь HTML сторінки"
   },
   "numericWatch_title": {
-    "message": "Number Monitor"
+    "message": "Монітор числа"
   },
   "numericWatch_enable": {
-    "message": "Monitor number"
+    "message": "Відстежувати число"
   },
   "textWatch_title": {
-    "message": "Text / Keywords / Area Monitor"
+    "message": "Монітор тексту / ключових слів / області"
   },
   "textWatch_enable": {
-    "message": "Monitor text, keywords, or area changes"
+    "message": "Відстежувати текст, ключові слова або зміни області"
   },
   "textWatch_help": {
-    "message": "Watch a selected element, a selected DOM area, or the whole page. Area HTML is recommended for cosmetic or hover-revealed changes."
+    "message": "Відстежуйте вибраний елемент, вибрану область DOM або всю сторінку. HTML області рекомендовано для косметичних змін або тих, що видно лише при наведенні."
   },
   "textWatch_method": {
-    "message": "Selection method"
+    "message": "Спосіб вибору"
   },
   "textWatch_select": {
-    "message": "Select"
+    "message": "Вибрати"
   },
   "textWatch_advanced": {
-    "message": "Advanced"
+    "message": "Розширений"
   },
   "textWatch_pickElement": {
-    "message": "Click to select element"
+    "message": "Натисніть, щоб вибрати елемент"
   },
   "textWatch_cssSelector": {
-    "message": "CSS selector"
+    "message": "CSS-селектор"
   },
   "textWatch_testSelector": {
-    "message": "Test selector"
+    "message": "Перевірити селектор"
   },
   "textWatch_selectedElement": {
-    "message": "Selected element:"
+    "message": "Вибраний елемент:"
   },
   "textWatch_none": {
-    "message": "None"
+    "message": "Немає"
   },
   "textWatch_currentPreview": {
-    "message": "Current preview:"
+    "message": "Поточний перегляд:"
   },
   "textWatch_source": {
-    "message": "Source to scan"
+    "message": "Джерело для сканування"
   },
   "textWatch_sourceSelector": {
-    "message": "Selected element text"
+    "message": "Текст вибраного елемента"
   },
   "textWatch_sourcePageText": {
-    "message": "Page text"
+    "message": "Текст сторінки"
   },
   "textWatch_sourcePageHtml": {
-    "message": "Page HTML"
+    "message": "HTML сторінки"
   },
   "textWatch_alertMode": {
-    "message": "Text alert mode"
+    "message": "Режим сповіщення для тексту"
   },
   "textWatch_alertModeChange": {
-    "message": "Any content appearance, disappearance, or change"
+    "message": "Будь-яка поява, зникнення або зміна вмісту"
   },
   "textWatch_alertModeKeywords": {
-    "message": "Keyword state changes"
+    "message": "Зміни стану ключових слів"
   },
   "textWatch_alertModeChangeOrKeywords": {
-    "message": "Text change or keywords"
+    "message": "Зміна тексту або ключові слова"
   },
   "textWatch_keywords": {
-    "message": "Keywords / phrases"
+    "message": "Ключові слова / фрази"
   },
   "textWatch_placeholder": {
-    "message": "one keyword or phrase per line"
+    "message": "одне слово або фраза в рядку"
   },
   "textWatch_jumpHint": {
-    "message": "Click to jump to the element."
+    "message": "Натисніть, щоб перейти до елемента."
   },
   "alertRouting_mode": {
-    "message": "Alarm setup"
+    "message": "Налаштування сигналу"
   },
   "alertRouting_shared": {
-    "message": "Shared alarm"
+    "message": "Спільний сигнал"
   },
   "alertRouting_separate": {
-    "message": "Separate alarms"
+    "message": "Окремі сигнали"
   },
   "alertRouting_sharedSound": {
-    "message": "Shared alert sound"
+    "message": "Спільний звук сповіщення"
   },
   "alertRouting_sharedVolume": {
-    "message": "Shared volume"
+    "message": "Спільна гучність"
   },
   "notification_textChanged": {
-    "message": "Text changed."
+    "message": "Текст змінився."
   },
   "changeHighlight_text": {
-    "message": "Monitored text changed after refresh."
+    "message": "Після оновлення відстежуваний текст змінився."
   },
   "textWatch_keywordsHelp": {
-    "message": "Insert one keyword or phrase per line."
+    "message": "Вводьте одне ключове слово або фразу в рядку."
   },
   "textWatch_debug": {
-    "message": "Debug: show captured content after each refresh"
+    "message": "Налагодження: показувати захоплений вміст після кожного оновлення"
   },
   "textWatch_debugHelp": {
-    "message": "Shows the captured text or HTML sample on the page so you can verify what is being monitored."
+    "message": "Показує на сторінці зразок захопленого тексту або HTML, щоб ви могли перевірити, що саме відстежується."
   },
   "textWatch_debugTitle": {
-    "message": "Text monitor debug"
+    "message": "Налагодження монітора тексту"
   },
   "textWatch_debugSource": {
-    "message": "Source"
+    "message": "Джерело"
   },
   "textWatch_debugSelector": {
-    "message": "Selector"
+    "message": "Селектор"
   },
   "textWatch_debugMatches": {
-    "message": "Matched keywords"
+    "message": "Знайдені ключові слова"
   },
   "textWatch_debugPreview": {
-    "message": "Preview"
+    "message": "Перегляд"
   },
   "toast_actionNumber": {
-    "message": "Go to number"
+    "message": "До числа"
   },
   "toast_actionText": {
-    "message": "Go to text"
+    "message": "До тексту"
   },
   "toast_actionDebug": {
-    "message": "Open debug"
+    "message": "Відкрити налагодження"
   },
   "textWatch_debugClose": {
-    "message": "Close"
+    "message": "Закрити"
   },
   "textWatch_debugEmpty": {
-    "message": "No captured content available."
+    "message": "Немає захопленого вмісту."
   },
   "textWatch_alertModeKeywordState": {
-    "message": "Keyword appearance or disappearance"
+    "message": "Поява або зникнення ключових слів"
   },
   "notification_keywordsGone": {
-    "message": "Keywords disappeared:"
+    "message": "Ключові слова зникли:"
   },
   "telegram_testMissingCredentials": {
-    "message": "Insert Bot Token and Chat ID"
+    "message": "Введіть токен бота і Chat ID"
   },
   "telegram_testSending": {
-    "message": "Sending..."
+    "message": "Надсилання..."
   },
   "telegram_testMessage": {
-    "message": "Auto Refresh & Page Monitor\\n\\nTelegram test completed successfully."
+    "message": "Auto Refresh & Page Monitor\n\nТест Telegram успішно завершено."
   },
   "telegram_testSuccess": {
-    "message": "Notification sent successfully"
+    "message": "Сповіщення успішно надіслано"
   },
   "telegram_statusAutomaticLast": {
-    "message": "Last automatic Telegram event"
+    "message": "Остання автоматична подія Telegram"
   },
   "telegram_statusSentSuccessfully": {
-    "message": "Sent successfully"
+    "message": "Успішно надіслано"
   },
   "telegram_statusFailed": {
-    "message": "Failed"
+    "message": "Помилка"
   },
   "telegram_statusUnknownError": {
-    "message": "Unknown error"
+    "message": "Невідома помилка"
   },
   "telegram_statusNetworkError": {
-    "message": "Network error"
+    "message": "Помилка мережі"
   },
   "telegram_messageTitle": {
-    "message": "Alert: monitored value changed!"
+    "message": "Сповіщення: відстежуване значення змінилося!"
   },
   "telegram_messageValue": {
-    "message": "Value"
+    "message": "Значення"
   },
   "telegram_messageUrl": {
     "message": "URL"
   },
   "telegram_messageTime": {
-    "message": "Time"
+    "message": "Час"
   },
   "telegram_messageUnknownUrl": {
-    "message": "Unknown"
+    "message": "Невідомо"
   },
   "textWatch_alertModeKeywordAppeared": {
-    "message": "Only keyword appearance"
+    "message": "Лише поява ключового слова"
   },
   "textWatch_alertModeKeywordDisappeared": {
-    "message": "Only keyword disappearance"
+    "message": "Лише зникнення ключового слова"
   },
   "urlLock_pausedToast": {
-    "message": "Auto-refresh paused because the tab navigated to another page."
+    "message": "Автооновлення призупинено, бо вкладка перейшла на іншу сторінку."
   },
   "contentWatch_numberTarget": {
-    "message": "Number to monitor"
+    "message": "Число для відстеження"
   },
   "contentWatch_numberCandidatesEmpty": {
-    "message": "Select or test an element to see all detected numbers."
+    "message": "Виберіть або перевірте елемент, щоб побачити всі знайдені числа."
   },
   "contentWatch_numberCandidatesFound": {
-    "message": "Detected numbers"
+    "message": "Знайдені числа"
   },
   "contentWatch_numberCandidatesSingle": {
-    "message": "Detected number"
+    "message": "Знайдене число"
   },
   "urlLock_enable": {
-    "message": "Lock monitoring to the current URL scope"
+    "message": "Прив'язати відстеження до поточної області URL"
   },
   "urlLock_help": {
-    "message": "Choose how strictly auto-refresh should stay attached to the page where monitoring started."
+    "message": "Оберіть, наскільки суворо автооновлення має залишатися прив'язаним до сторінки, де почалося відстеження."
   },
   "urlLock_mode": {
-    "message": "URL lock mode"
+    "message": "Режим прив'язки URL"
   },
   "urlLock_modeExact": {
-    "message": "Exact URL"
+    "message": "Точний URL"
   },
   "urlLock_modePath": {
-    "message": "Same path"
+    "message": "Той самий шлях"
   },
   "urlLock_modeOrigin": {
-    "message": "Same domain"
+    "message": "Той самий домен"
   },
   "urlLock_resumedToast": {
-    "message": "Auto-refresh resumed after returning to the monitored page."
+    "message": "Автооновлення відновлено після повернення на відстежувану сторінку."
   },
   "monitoring_title": {
-    "message": "Monitoring"
+    "message": "Відстеження"
   },
   "monitoring_help": {
-    "message": "Monitor numbers, text, keywords, or DOM area changes after each refresh."
+    "message": "Відстежуйте числа, текст, ключові слова або зміни області DOM після кожного оновлення."
   },
   "monitoring_summary": {
-    "message": "One monitoring section with separate number and text/area tools."
+    "message": "Один розділ відстеження з окремими інструментами для чисел і тексту/області."
   },
   "timer_help": {
-    "message": "Configure when the tab refreshes automatically."
+    "message": "Налаштуйте, коли вкладка автоматично оновлюється."
   },
   "alertRouting_help": {
-    "message": "Use one shared alert for every trigger, or separate alerts for number and text monitoring."
+    "message": "Використовуйте один спільний сигнал для всіх спрацювань або окремі сигнали для числа й тексту."
   },
   "numericWatch_help": {
-    "message": "Track a numeric value from a selected page element or selector."
+    "message": "Відстежуйте числове значення з вибраного елемента сторінки або селектора."
   },
   "textWatch_groupHelp": {
-    "message": "Track text, keywords, or DOM area HTML changes inside a selected region or across the page."
+    "message": "Відстежуйте текст, ключові слова або зміни HTML області у вибраній ділянці чи на всій сторінці."
   },
   "textWatch_sourceHelp": {
-    "message": "Choose whether to inspect visible text or raw HTML from a selected element, a DOM area, or the whole page. Area HTML is recommended for cosmetic, hidden, or hover-revealed changes."
+    "message": "Оберіть, що перевіряти: видимий текст чи сирий HTML вибраного елемента, області DOM або всієї сторінки. HTML області рекомендовано для косметичних, прихованих змін або тих, що видно лише при наведенні."
   },
   "textWatch_pickArea": {
-    "message": "Click to select area"
+    "message": "Натисніть, щоб вибрати область"
   },
   "textWatch_selectedArea": {
-    "message": "Selected area:"
+    "message": "Вибрана область:"
   },
   "textWatch_sourceElementText": {
-    "message": "Element text"
+    "message": "Текст елемента"
   },
   "textWatch_sourceAreaText": {
-    "message": "Area text"
+    "message": "Текст області"
   },
   "textWatch_sourceAreaHtml": {
-    "message": "Area HTML"
+    "message": "HTML області"
   },
   "textWatch_alertModeHelp": {
-    "message": "Choose whether alerts should react to any content change, keyword appearance, disappearance, or both."
+    "message": "Оберіть, чи реагувати на будь-яку зміну вмісту, появу ключового слова, його зникнення або обидва випадки."
   },
   "clickStop_help": {
-    "message": "Pause auto-refresh as soon as you interact with the monitored page."
+    "message": "Призупиняє автооновлення, щойно ви взаємодієте з відстежуваною сторінкою."
   },
   "telegram_help": {
-    "message": "Send automatic alerts to your phone using your own Telegram bot."
+    "message": "Надсилайте автоматичні сповіщення на телефон через власного бота Telegram."
   },
   "lists_help": {
-    "message": "Use wildcard rules to skip refresh on matching URLs or explicitly allow them."
+    "message": "Використовуйте правила з символами підстановки, щоб пропускати оновлення на відповідних URL або явно дозволяти його."
   },
   "visualFeedback_duration": {
-    "message": "Alert duration"
+    "message": "Тривалість сповіщення"
   },
   "visualFeedback_help": {
-    "message": "Choose how long the in-page change toast and highlight remain visible."
+    "message": "Оберіть, як довго на сторінці показуються повідомлення про зміну та підсвічування."
   },
   "visualFeedback_duration5s": {
-    "message": "5 seconds"
+    "message": "5 секунд"
   },
   "visualFeedback_duration30s": {
-    "message": "30 seconds"
+    "message": "30 секунд"
   },
   "visualFeedback_durationManual": {
-    "message": "Manual close"
+    "message": "Закрити вручну"
   },
   "toast_close": {
-    "message": "Close"
+    "message": "Закрити"
   },
   "clickStop_shortcutEnable": {
-    "message": "???????? refresh ??????????? ??????"
+    "message": "Зупиняти оновлення комбінацією клавіш"
   },
   "clickStop_shortcutPausedToast": {
-    "message": "Auto-refresh ??????????? ????? ?????????? ??????."
+    "message": "Автооновлення призупинено після натискання комбінації клавіш."
   },
   "clickStop_shortcutLabel": {
-    "message": "?????????? ??????"
+    "message": "Комбінація клавіш"
   },
   "clickStop_shortcutOptionPrimaryShiftX": {
     "message": "Ctrl+Shift+X / Cmd+Shift+X"
@@ -588,9 +588,429 @@
     "message": "Alt+Shift+S / Option+Shift+S"
   },
   "clickStop_shortcutHelp": {
-    "message": "?????????? ??? ????????? auto-refresh, ???? ?? ?????????? ??????? ?????????? ?????? ?? ???????? ???????????. ???????? ? ????? ?? ?????????? ???????????."
+    "message": "Призупиняє або відновлює автооновлення, коли ви натискаєте вибрану комбінацію клавіш на сторінці, що відстежується. Введення тексту в полях або редакторах ігнорується."
   },
   "clickStop_shortcutResumedToast": {
-    "message": "Auto-refresh ?????????? ????? ?????????? ??????."
+    "message": "Автооновлення відновлено після натискання комбінації клавіш."
+  },
+  "status_pausedUrl": {
+    "message": "Призупинено: інша сторінка"
+  },
+  "timer_every": {
+    "message": "Оновлювати кожні"
+  },
+  "timer_seconds": {
+    "message": "секунд"
+  },
+  "timer_nextRefresh": {
+    "message": "Наступне оновлення через"
+  },
+  "timer_refreshing": {
+    "message": "Оновлення..."
+  },
+  "command_toggleRefresh": {
+    "message": "Запустити або зупинити автооновлення поточної вкладки"
+  },
+  "command_hint": {
+    "message": "Запуск або зупинка з будь-якої сторінки:"
+  },
+  "command_change": {
+    "message": "Змінити"
+  },
+  "command_notSet": {
+    "message": "не задано"
+  },
+  "command_startedToast": {
+    "message": "Автооновлення запущено."
+  },
+  "command_stoppedToast": {
+    "message": "Автооновлення зупинено."
+  },
+  "section_watchTitle": {
+    "message": "Що відстежувати"
+  },
+  "section_watchDesc": {
+    "message": "Оберіть, що має змінитися на сторінці, щоб отримати сповіщення. Без увімкненого монітора сторінка лише оновлюється."
+  },
+  "section_alertTitle": {
+    "message": "Як вас сповістити"
+  },
+  "section_alertDesc": {
+    "message": "Звук, підсвічування на сторінці та, за бажанням, повідомлення в Telegram на телефон."
+  },
+  "section_stopTitle": {
+    "message": "Коли зупинятися"
+  },
+  "section_stopDesc": {
+    "message": "Автоматично призупиняйте оновлення, щоб воно не заважало під час роботи зі сторінкою."
+  },
+  "numericWatch_desc": {
+    "message": "Сповіщає, коли змінюється число, наприклад ціна або наявність на складі."
+  },
+  "textWatch_desc": {
+    "message": "Сповіщає, коли слово з'являється або зникає чи змінюється частина сторінки."
+  },
+  "stopOnAlert_enable": {
+    "message": "Зупиняти оновлення після сповіщення"
+  },
+  "stopOnAlert_help": {
+    "message": "Сторінка залишається як є, щоб ви побачили зміни. Натисніть «Старт», щоб продовжити."
+  },
+  "backup_title": {
+    "message": "Резервна копія конфігурації"
+  },
+  "backup_export": {
+    "message": "Експортувати конфігурацію"
+  },
+  "backup_import": {
+    "message": "Імпортувати конфігурацію"
+  },
+  "telegram_messageTitleText": {
+    "message": "Сповіщення: відстежуваний текст змінився!"
+  },
+  "telegram_messageTitleBoth": {
+    "message": "Сповіщення: відстежувані значення і текст змінилися!"
+  },
+  "textWatch_sourceAreaMedia": {
+    "message": "Медіа області (зображення/відео)"
+  },
+  "textWatch_alertModeMediaAdded": {
+    "message": "Лише нові додані зображення/відео"
+  },
+  "noiseFilter_title": {
+    "message": "Фільтр візуального шуму"
+  },
+  "noiseFilter_enable": {
+    "message": "Приховувати елементи з ключовими словами"
+  },
+  "noiseFilter_help": {
+    "message": "Для Amazon Vine рекомендований селектор уже додано: він охоплює кожну картку товару."
+  },
+  "noiseFilter_groupHelp": {
+    "message": "Приховує повторювані елементи сторінки, якщо їхній текст містить небажані ключові слова."
+  },
+  "noiseFilter_selector": {
+    "message": "Елементи для перевірки"
+  },
+  "noiseFilter_selectorHelp": {
+    "message": "CSS-селектор для кожного повторюваного елемента, який треба приховати. Вказуйте контейнер товару або картки, а не заголовок."
+  },
+  "noiseFilter_keywords": {
+    "message": "Ключові слова / фрази для приховування"
+  },
+  "noiseFilter_placeholder": {
+    "message": "тонер\nкартриджі\nфільтри"
+  },
+  "noiseFilter_keywordsHelp": {
+    "message": "Одне ключове слово або фраза в рядку. Регістр не враховується, прихований текст і текст доступності також перевіряються."
+  },
+  "presets_generalTitle": {
+    "message": "Загальні пресети"
+  },
+  "presets_keywordTitle": {
+    "message": "Пресети списків ключових слів"
+  },
+  "presets_telegramTitle": {
+    "message": "Профілі Telegram"
+  },
+  "presets_namePlaceholder": {
+    "message": "Назва пресета"
+  },
+  "presets_save": {
+    "message": "Зберегти"
+  },
+  "presets_load": {
+    "message": "Завантажити"
+  },
+  "presets_delete": {
+    "message": "Видалити"
+  },
+  "presets_generalHelp": {
+    "message": "Зберігає таймер, стохастичний режим, сповіщення, паузу та блокування URL."
+  },
+  "presets_keywordHelp": {
+    "message": "Зберігає поточний список слів для приховування та його селектор."
+  },
+  "presets_telegramHelp": {
+    "message": "Зберігає Bot Token, Chat ID і стан Telegram."
+  },
+  "presets_emptyKeyword": {
+    "message": "Немає збережених списків ключових слів"
+  },
+  "presets_emptyTelegram": {
+    "message": "Немає збережених профілів Telegram"
+  },
+  "presets_emptyGeneral": {
+    "message": "Немає збережених загальних пресетів"
+  },
+  "presets_keywordMissing": {
+    "message": "Спочатку додайте хоча б одне ключове слово."
+  },
+  "presets_selectFirst": {
+    "message": "Спочатку виберіть пресет."
+  },
+  "presets_saved": {
+    "message": "Пресет збережено."
+  },
+  "presets_loaded": {
+    "message": "Пресет завантажено."
+  },
+  "presets_deleted": {
+    "message": "Пресет видалено."
+  },
+  "presets_keywordFallback": {
+    "message": "Список ключових слів"
+  },
+  "presets_telegramFallback": {
+    "message": "Профіль Telegram"
+  },
+  "presets_generalFallback": {
+    "message": "Загальний пресет"
+  },
+  "dashboard_openButton": {
+    "message": "Панель"
+  },
+  "dashboard_eyebrow": {
+    "message": "Центр моніторингу"
+  },
+  "dashboard_title": {
+    "message": "Панель"
+  },
+  "dashboard_refresh": {
+    "message": "Оновити"
+  },
+  "dashboard_statsMonitored": {
+    "message": "Відстежувані вкладки"
+  },
+  "dashboard_statsActive": {
+    "message": "Активні"
+  },
+  "dashboard_statsPaused": {
+    "message": "На паузі"
+  },
+  "dashboard_statsEvents": {
+    "message": "Події"
+  },
+  "dashboard_tabsTitle": {
+    "message": "Відстежувані вкладки"
+  },
+  "dashboard_tabsSubtitle": {
+    "message": "Керуйте активним моніторингом і збереженими станами в одному місці."
+  },
+  "dashboard_eventsTitle": {
+    "message": "Журнал подій"
+  },
+  "dashboard_eventsSubtitle": {
+    "message": "Останні локальні події, збережені лише в цьому браузері."
+  },
+  "dashboard_clearEvents": {
+    "message": "Очистити журнал"
+  },
+  "dashboard_filterAll": {
+    "message": "Усі"
+  },
+  "dashboard_filterAlerts": {
+    "message": "Сповіщення"
+  },
+  "dashboard_filterRefresh": {
+    "message": "Refresh"
+  },
+  "dashboard_filterTelegram": {
+    "message": "Telegram"
+  },
+  "dashboard_filterErrors": {
+    "message": "Помилки"
+  },
+  "dashboard_filterPauses": {
+    "message": "Паузи"
+  },
+  "dashboard_emptyTabs": {
+    "message": "Поки немає відстежуваних вкладок."
+  },
+  "dashboard_emptyEvents": {
+    "message": "Подій ще немає."
+  },
+  "dashboard_errorLoad": {
+    "message": "Не вдалося завантажити панель"
+  },
+  "dashboard_untitledTab": {
+    "message": "Вкладка без назви"
+  },
+  "dashboard_noUrl": {
+    "message": "URL недоступний"
+  },
+  "dashboard_closedTab": {
+    "message": "Закрита"
+  },
+  "dashboard_monitoringLabel": {
+    "message": "Моніторинг"
+  },
+  "dashboard_nextRefresh": {
+    "message": "Наступне"
+  },
+  "dashboard_pendingRefresh": {
+    "message": "Оновлення..."
+  },
+  "dashboard_monitoring_number": {
+    "message": "Число"
+  },
+  "dashboard_monitoring_media": {
+    "message": "Медіа"
+  },
+  "dashboard_monitoring_text": {
+    "message": "Текст"
+  },
+  "dashboard_monitoring_noise": {
+    "message": "Фільтр шуму"
+  },
+  "dashboard_monitoring_none": {
+    "message": "Немає"
+  },
+  "dashboard_actionOpen": {
+    "message": "Відкрити"
+  },
+  "dashboard_actionPause": {
+    "message": "Пауза"
+  },
+  "dashboard_actionResume": {
+    "message": "Продовжити"
+  },
+  "dashboard_actionStop": {
+    "message": "Stop"
+  },
+  "dashboard_actionRemove": {
+    "message": "Видалити"
+  },
+  "dashboard_statusRefreshing": {
+    "message": "Оновлення"
+  },
+  "dashboard_statusActive": {
+    "message": "Активна"
+  },
+  "dashboard_statusUrlLocked": {
+    "message": "Блокування URL"
+  },
+  "dashboard_statusPaused": {
+    "message": "На паузі"
+  },
+  "dashboard_lastNumber": {
+    "message": "Число"
+  },
+  "dashboard_lastText": {
+    "message": "Текст"
+  },
+  "dashboard_noiseFilter": {
+    "message": "Фільтр шуму"
+  },
+  "dashboard_lastValue": {
+    "message": "Останнє значення"
+  },
+  "dashboard_unknownTab": {
+    "message": "Невідома вкладка"
+  },
+  "dashboard_category_refresh": {
+    "message": "Refresh"
+  },
+  "dashboard_category_pause": {
+    "message": "Пауза"
+  },
+  "dashboard_category_alert": {
+    "message": "Сповіщення"
+  },
+  "dashboard_category_telegram": {
+    "message": "Telegram"
+  },
+  "dashboard_category_error": {
+    "message": "Помилка"
+  },
+  "dashboard_category_info": {
+    "message": "Info"
+  },
+  "dashboard_event_monitor_started": {
+    "message": "Моніторинг запущено"
+  },
+  "dashboard_event_monitor_stopped": {
+    "message": "Моніторинг зупинено"
+  },
+  "dashboard_event_monitor_paused": {
+    "message": "Моніторинг на паузі"
+  },
+  "dashboard_event_monitor_resumed": {
+    "message": "Моніторинг продовжено"
+  },
+  "dashboard_event_refresh_recovered": {
+    "message": "Refresh відновлено"
+  },
+  "dashboard_event_tab_closed": {
+    "message": "Вкладку закрито"
+  },
+  "dashboard_event_refresh_skipped": {
+    "message": "Refresh пропущено"
+  },
+  "dashboard_event_refresh_started": {
+    "message": "Refresh запущено"
+  },
+  "dashboard_event_refresh_failed": {
+    "message": "Refresh не вдався"
+  },
+  "dashboard_event_url_lock_paused": {
+    "message": "Пауза через блокування URL"
+  },
+  "dashboard_event_url_lock_resumed": {
+    "message": "Продовжено після блокування URL"
+  },
+  "dashboard_event_refresh_completed": {
+    "message": "Refresh завершено"
+  },
+  "dashboard_event_alert_triggered": {
+    "message": "Сповіщення спрацювало"
+  },
+  "dashboard_event_post_processing_failed": {
+    "message": "Post-processing не вдався"
+  },
+  "dashboard_event_snapshot_failed": {
+    "message": "Snapshot не вдався"
+  },
+  "dashboard_event_telegram_skipped": {
+    "message": "Telegram пропущено"
+  },
+  "dashboard_event_telegram_failed": {
+    "message": "Telegram не вдався"
+  },
+  "dashboard_event_telegram_sent": {
+    "message": "Telegram надіслано"
+  },
+  "dashboard_event_tab_state_removed": {
+    "message": "Збережений стан видалено"
+  },
+  "dashboard_openHelp": {
+    "message": "Відкриває повну панель для керування відстежуваними вкладками та перегляду журналу подій."
+  },
+  "backup_help": {
+    "message": "Експортує або імпортує пресети, списки URL, облікові дані Telegram, мову та загальні налаштування. Тимчасові стани вкладок і журнал подій не включаються."
+  },
+  "backup_description": {
+    "message": "Створює переносну JSON-копію конфігурації розширення. Облікові дані Telegram включаються, якщо вони збережені."
+  },
+  "backup_exportSuccess": {
+    "message": "Конфігурацію експортовано."
+  },
+  "backup_exportError": {
+    "message": "Не вдалося експортувати"
+  },
+  "backup_importSuccess": {
+    "message": "Конфігурацію імпортовано."
+  },
+  "backup_importError": {
+    "message": "Не вдалося імпортувати"
+  },
+  "backup_confirmImport": {
+    "message": "Імпортувати цю конфігурацію? Поточні пресети, списки URL, налаштування Telegram, мову та загальні налаштування буде перезаписано."
+  },
+  "backup_importCancelled": {
+    "message": "Імпорт скасовано."
+  },
+  "backup_invalidFile": {
+    "message": "Недійсний файл резервної копії."
   }
 }
