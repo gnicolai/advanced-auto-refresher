@@ -11,7 +11,7 @@
 <p align="center">
 <img src="https://img.shields.io/badge/version-1.6.0-blue.svg" alt="Version">
   <img src="https://img.shields.io/badge/manifest-v3-green.svg" alt="Manifest V3">
-  <img src="https://img.shields.io/badge/languages-9-orange.svg" alt="Languages">
+  <img src="https://img.shields.io/badge/languages-10-orange.svg" alt="Languages">
   <img src="https://img.shields.io/badge/license-MIT-purple.svg" alt="License">
 </p>
 
@@ -165,6 +165,7 @@ Built-in UI language switching:
 - Polish
 - Ukrainian
 - Arabic
+- Hindi
 
 ### Quick vibe check
 
